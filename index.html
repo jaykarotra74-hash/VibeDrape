@@ -1,0 +1,97 @@
+
+          window.addEventListener("resize", onWinResize);
+
+          const onVisChange = () => {
+            if (!document.hidden) {
+              kick();
+              if (playing) {
+                restartAutoBar();
+                scheduleAuto();
+              }
+            }
+          };
+          document.addEventListener("visibilitychange", onVisChange);
+
+          const ro = new ResizeObserver(() => measure());
+          ro.observe(stage);
+
+          const visIO = new IntersectionObserver(
+            (entries) => {
+              for (const ent of entries) {
+                visible = ent.isIntersecting;
+                if (visible) {
+                  kick();
+                  if (playing) {
+                    restartAutoBar();
+                    scheduleAuto();
+                  }
+                }
+              }
+            },
+            { threshold: 0 }
+          );
+          visIO.observe(this);
+
+          // Intro Reveal
+          this.classList.add("rw--js");
+          let revealIO = null;
+          if (isReduced()) {
+            this.classList.add("is-revealed");
+          } else {
+            revealIO = new IntersectionObserver(
+              (entries) => {
+                for (const ent of entries) {
+                  if (ent.isIntersecting) {
+                    requestAnimationFrame(() => {
+                      requestAnimationFrame(() => {
+                        this.classList.add("is-revealed");
+                      });
+                    });
+                    revealIO.disconnect();
+                  }
+                }
+              },
+              { threshold: 0, rootMargin: "0px 0px -22% 0px" }
+            );
+            revealIO.observe(this);
+          }
+
+          // Initial Measure, Silent Index, & Autoplay
+          setIndex(0, true);
+          measure();
+          kick();
+
+          const designMode = Boolean(window.Shopify && window.Shopify.designMode);
+          if (designMode) this.classList.add("rw--design");
+          if (this.dataset.autoplay === "true" && !isReduced() && !designMode) {
+            play(true);
+          }
+
+          this._cleanup = () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            if (cursorRaf) cancelAnimationFrame(cursorRaf);
+            if (autoTimer) clearTimeout(autoTimer);
+            if (resizeTimer) clearTimeout(resizeTimer);
+            if (closeLbTimer) clearTimeout(closeLbTimer);
+            ro.disconnect();
+            visIO.disconnect();
+            if (revealIO) revealIO.disconnect();
+            window.removeEventListener("resize", onWinResize);
+            document.removeEventListener("visibilitychange", onVisChange);
+            this.removeEventListener("click", onCaptureClick, true);
+            if (activeSheetPicker) dockPicker(activeSheetPicker);
+            if (sheetHost) {
+              sheetHost.remove();
+              sheetHost = null;
+            }
+          };
+        }
+      }
+
+      if (!customElements.get("runway-section")) {
+        customElements.define("runway-section", RunwaySection);
+      }
+    })();
+  </script>
+</body>
+</html>
