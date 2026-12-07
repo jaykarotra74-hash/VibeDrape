@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><style>
+<html lang="en"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -21,331 +20,196 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>treehouse.js - ASCII Treehouse</title>
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELVET & CO. — Premium Clothing | Glass Store</title>
+<meta name="description" content="Premium clothing store with glass effect. Login with Gmail, shop oversized tees, hoodies, cargos & more.">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#000;overflow:hidden}
-body{font-family:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;color:#e6edf3;display:flex;flex-direction:column}
-header{padding:10px 14px 8px;display:flex;justify-content:space-between;align-items:flex-start;font-size:11px;line-height:1.55;color:#8b949e;background:#000;z-index:5}
-header b{color:#fff;font-size:14px;letter-spacing:.3px}
-header .right{text-align:right}
-#stage{flex:1;position:relative;background:#000;overflow:hidden;cursor:crosshair;min-height:0}
-canvas{width:100%;height:100%;display:block}
-.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.4px;color:#9aa7b3;background:rgba(0,0,0,.65);border:1px solid #222;padding:5px 12px;border-radius:20px;white-space:nowrap;z-index:5}
-.badge{position:absolute;top:10px;right:12px;font-size:10px;color:#fbbf24;background:rgba(0,0,0,.6);border:1px solid #333;padding:4px 9px;border-radius:20px;z-index:5}
-.editor{height:32vh;min-height:200px;background:#0d1117;border-top:1px solid #21262d;display:flex;flex-direction:column;overflow:hidden}
-.bar{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #21262d;flex-shrink:0}
-.dot{width:11px;height:11px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
-.fname{font-size:12px;color:#c9d1d9;margin-left:4px}
-.run{margin-left:auto;font-size:11px;color:#3fb950;display:flex;gap:6px;align-items:center}
-.run i{width:8px;height:8px;background:#3fb950;border-radius:50%;display:block;box-shadow:0 0 10px #3fb950}
-.code{flex:1;overflow:hidden;padding:8px 0;font-size:12.5px;line-height:20px}
-.line{display:flex;white-space:nowrap;padding:0 12px}.line.active{background:#1c2a1a;border-left:3px solid #3fb950}
-.ln{width:34px;color:#484f58;text-align:right;padding-right:14px;flex-shrink:0}
-.kw{color:#ff7b72}.fn{color:#d2a8ff}.cm{color:#7d8590}.num{color:#79c0ff}.str{color:#a5d6a7}
-@media(max-width:600px){header{font-size:9px}.code{font-size:10px;line-height:17px}.hint{display:none}}
-</style>
-</head>
-<body>
-<header>
-<div><b>treehouse.js</b><br>branches <span id="bCount">1021</span> &nbsp; leaves 5,294 &nbsp; fireflies 170<br>lights <span id="lightCount">000</span> of 46 &nbsp; wind <span id="windTxt">2.0</span> m/s &nbsp; fps <span id="fpsTxt">60</span></div>
-<div class="right">t <span id="timer">00.00</span>s<br><span style="color:#6e7681">ASCII • LIVE • CANVAS</span></div>
-</header>
-<div id="stage"><canvas id="cv"></canvas><div class="badge">🌕 ASCII TREEHOUSE</div><div class="hint">Click = Lights ON/OFF &nbsp;•&nbsp; Mouse Move = Wind &nbsp;•&nbsp; Space = Fireflies Boost</div></div>
-<div class="editor"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">treehouse.js</span><span class="run"><i></i> running <span style="color:#8b949e">60 fps</span></span></div><div class="code" id="codeBox"></div></div>
+*{margin:0;padding:0;box-sizing:border-box} :root{--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.35);--border:rgba(255,255,255,.65);--dark:#0f0f12;--mut:#6b6b78;--acc:#111;--pink:#ff3d7f;--gold:#d4a017}
+body{font-family:Inter,sans-serif;background:#f3eefc;color:var(--dark);overflow-x:hidden}
+a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer;border:0}
+/* animated bg */
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#ffe8f3,#e8e0ff,#d6f0ff,#fff3d6);background-size:300% 300%;animation:bg 14s ease infinite}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1}.b1{width:420px;height:420px;background:#ff9ecf;top:-80px;left:-80px;animation:float 8s infinite}.b2{width:380px;height:380px;background:#9ec5ff;bottom:-60px;right:-40px;animation:float 10s infinite}.b3{width:280px;height:280px;background:#ffe08a;top:40%;left:45%;animation:float 12s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.10)}
+/* topbar + nav */
+.topbar{background:#111;color:#fff;text-align:center;font-size:12px;letter-spacing:.4px;padding:9px 10px}.topbar b{color:#ffd166}
+nav{position:sticky;top:0;z-index:50;margin:12px 14px 0;border-radius:20px;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.logo{font-family:"Playfair Display",serif;font-size:26px;font-weight:900;letter-spacing:-.5px}.logo span{color:var(--pink)}
+.search{flex:1;display:flex;background:rgba(255,255,255,.85);border:1px solid #eee;border-radius:999px;overflow:hidden;max-width:520px}.search input{flex:1;border:0;outline:0;padding:12px 16px;background:transparent;font-size:14px}.search button{background:#111;color:#fff;padding:0 18px}
+.navlinks{display:flex;gap:18px;font-size:13px;font-weight:600}.navlinks a:hover{color:var(--pink)}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #eee;display:grid;place-items:center;font-size:18px;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.loginbtn{background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}.loginbtn img{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}
+.userchip{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #eee;padding:5px 10px 5px 5px;border-radius:999px;font-size:13px;font-weight:600}.userchip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+/* hero */
+.hero{margin:16px 14px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.hero-card{border-radius:28px;padding:34px;position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.hero-card h1{font-family:"Playfair Display",serif;font-size:54px;line-height:.95;letter-spacing:-1px}.hero-card h1 em{color:var(--pink);font-style:normal}
+.hero-card p{color:var(--mut);margin:14px 0 20px;max-width:440px;line-height:1.6;font-size:15px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.btn{padding:14px 22px;border-radius:999px;font-weight:800;font-size:14px}.btn-dark{background:#111;color:#fff}.btn-glass{background:rgba(255,255,255,.8);border:1px solid #fff}
+.stats{display:flex;gap:22px;margin-top:26px}.stats b{font-size:22px;display:block}.stats span{font-size:12px;color:var(--mut)}
+.hero-img{border-radius:28px;overflow:hidden;position:relative;min-height:420px}.hero-img img{width:100%;height:100%;object-fit:cover;display:block}.float-card{position:absolute;left:16px;bottom:16px;right:16px;border-radius:20px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.price-tag{background:#111;color:#fff;padding:8px 12px;border-radius:999px;font-weight:800}
+/* filters */
+.toolbar{margin:6px 14px 14px;padding:14px;border-radius:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #eee;font-weight:600;font-size:13px}.chip.on{background:#111;color:#fff}
+select{padding:10px 12px;border-radius:999px;border:1px solid #eee;background:#fff;font-weight:600}
+/* grid */
+.section{margin:0 14px 18px}.section h2{font-size:26px;letter-spacing:-.5px;margin:6px 0 2px}.section p{color:var(--mut);font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border-radius:24px;overflow:hidden;transition:.3s;position:relative}.card:hover{transform:translateY(-6px);box-shadow:0 28px 50px rgba(0,0,0,.16)}
+.card-img{height:290px;position:relative;overflow:hidden;background:#eee}.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .card-img img{transform:scale(1.07)}
+.tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:16px}.wish.on{color:#ff3d7f}
+.card-body{padding:14px 14px 16px}.card-body h3{font-size:15px;line-height:1.3}.card-body small{color:var(--mut)}.stars{color:#f5a623;font-size:12px;margin:5px 0}.price{display:flex;gap:8px;align-items:center}.price b{font-size:18px}.price s{color:#999;font-size:13px}.price i{color:#0a9d4d;font-style:normal;font-weight:700;font-size:12px}
+.sizes{display:flex;gap:6px;margin:10px 0}.sizes button{width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid #ddd;font-weight:700;font-size:12px}.sizes button.on{background:#111;color:#fff}
+.add{width:100%;padding:12px;border-radius:12px;background:#111;color:#fff;font-weight:800;margin-top:2px}.add:hover{background:var(--pink)}
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 14px 18px}.perk{border-radius:20px;padding:18px;display:flex;gap:12px;align-items:center}.perk b{display:block;font-size:14px}.perk span{font-size:12px;color:var(--mut)}
+/* footer */
+footer{margin:14px;border-radius:24px;padding:26px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:20px}footer h4{margin-bottom:10px}footer a{display:block;color:var(--mut);font-size:13px;margin:6px 0}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);display:none;z-index:80}.overlay.show{display:block}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);z-index:90;transition:.35s;padding:18px;display:flex;flex-direction:column}.drawer.open{right:0}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.cart-item img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;background:#eee;font-weight:800}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:100;padding:16px}.modal.show{display:grid}.modal-card{width:440px;max-width:100%;border-radius:28px;padding:28px;max-height:92vh;overflow:auto}
+.input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid #e5e5e5;background:#fff;outline:0;margin:7px 0;font-size:14px}.input:focus{border-color:#111}
+.googlebtn{width:100%;padding:13px;border-radius:14px;background:#fff;border:1px solid #ddd;display:flex;gap:10px;justify-content:center;align-items:center;font-weight:700}
+.divider{display:flex;align-items:center;gap:10px;color:#999;font-size:12px;margin:14px 0}.divider:before,.divider:after{content:"";flex:1;height:1px;background:#e5e5e5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;z-index:200;transition:.3s;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}.toast.show{transform:translateX(-50%) translateY(0)}
+.promo{display:flex;gap:8px}.promo input{flex:1}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.perks{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr 1fr}.navlinks,.search{display:none}.hero-card h1{font-size:38px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.card-img{height:190px}}
+</style></head>
+<body><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="topbar">🔥 <b>FLAT 40% OFF</b> — Code <b>VELVET40</b> &nbsp;•&nbsp; Free Delivery ₹999+ &nbsp;•&nbsp; COD Available</div>
 
+<nav class="glass"><div class="logo">VELVET<span>&amp;</span>CO.</div>
+<div class="search"><input id="searchInput" placeholder="Search oversized tee, hoodie, cargo..."><button onclick="doSearch()">Search</button></div>
+<div class="navlinks"><a href="#shop" onclick="setCat('all')">New</a><a href="#shop" onclick="setCat('men')">Men</a><a href="#shop" onclick="setCat('women')">Women</a><a href="#shop" onclick="setCat('hoodie')">Hoodies</a><a href="#shop" onclick="setCat('tee')">Tees</a></div>
+<button class="iconbtn" onclick="toggleWishView()" title="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+<button class="iconbtn" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
+<span id="authArea"><button class="loginbtn" onclick="openLogin()"> <span style="background:#fff;border-radius:50%;padding:2px">G</span> Login with Gmail</button></span>
+</nav>
+
+<section class="hero"><div class="hero-card glass"><span style="background:#ffe0ec;color:#c2185b;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;width:fit-content">✨ NEW DROP — WINTER 2026</span>
+<h1>Wear The<br><em>Confidence.</em><br>Own Every Street.</h1><p>Premium oversized tees, heavy hoodies & cargos. 240 GSM cotton, perfect fit, COD + easy 7-day return. India ka sabse stylish glass store.</p>
+<div class="cta"><button class="btn btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button><button class="btn btn-glass" onclick="setCat('hoodie')">Hoodies ₹999 se</button></div>
+<div class="stats"><div><b>12,400+</b><span>Happy Customers</span></div><div><b>4.9 ★</b><span>2,300 Reviews</span></div><div><b>48 hrs</b><span>Fast Delivery</span></div></div></div>
+<div class="hero-img glass"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=80" alt="Fashion"><div class="float-card glass"><div><b>Oversized Street Tee</b><br><small>⭐ 4.9 • 1,240 sold</small></div><div class="price-tag">₹599 <s style="opacity:.6;font-weight:400">₹999</s></div></div></div></section>
+
+<div class="toolbar glass" id="shop"><div class="chips">
+<button class="chip on" data-cat="all" onclick="setCat('all')">All</button><button class="chip" data-cat="men" onclick="setCat('men')">Men</button><button class="chip" data-cat="women" onclick="setCat('women')">Women</button><button class="chip" data-cat="tee" onclick="setCat('tee')">T-Shirts</button><button class="chip" data-cat="hoodie" onclick="setCat('hoodie')">Hoodies</button><button class="chip" data-cat="cargo" onclick="setCat('cargo')">Cargos</button><button class="chip" data-cat="shirt" onclick="setCat('shirt')">Shirts</button></div>
+<select id="sortSel" onchange="render()"><option value="pop">Sort: Popular</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="rating">Top Rated</option></select></div>
+
+<section class="section"><h2 id="shopTitle">🔥 Trending Now</h2><p>Handpicked bestsellers — stock jaldi khatam hota hai.</p><div class="grid" id="grid"></div>
+<div style="text-align:center;margin:18px 0"><button class="btn btn-dark" onclick="toast('New drop har Sunday 10 AM ko aata hai!')">Load More Styles →</button></div></section>
+
+<section class="perks"><div class="perk glass"><span style="font-size:26px">🚚</span><div><b>Free Delivery ₹999+</b><span>All over India, 2-4 days</span></div></div><div class="perk glass"><span style="font-size:26px">↩️</span><div><b>7-Day Easy Return</b><span>No question asked</span></div></div><div class="perk glass"><span style="font-size:26px">💵</span><div><b>COD Available</b><span>Cash on Delivery</span></div></div><div class="perk glass"><span style="font-size:26px">🛡️</span><div><b>100% Secure</b><span>UPI, Card, Gmail Login</span></div></div></section>
+
+<section class="section"><div class="glass" style="border-radius:24px;padding:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><div><h2 style="margin:0">Get ₹100 OFF on First Order</h2><p style="margin:4px 0 0">Gmail se login karo, coupon auto-apply ho jayega.</p></div><button class="btn btn-dark" onclick="openLogin()">Login with Gmail →</button></div></section>
+
+<footer class="glass"><div><div class="logo">VELVET<span>&amp;</span>CO.</div><p style="color:var(--mut);font-size:13px;line-height:1.6;margin-top:8px">Premium streetwear made in India. Quality jo dikhe, price jo pocket ko suit kare.<br><br>📍 Rajkot, Gujarat, India<br>📞 +91 98765 43210<br>✉️ hello@velvetandco.in</p></div><div><h4>Shop</h4><a href="#" onclick="setCat('men')">Men</a><a href="#" onclick="setCat('women')">Women</a><a href="#" onclick="setCat('hoodie')">Hoodies</a><a href="#" onclick="setCat('tee')">T-Shirts</a></div><div><h4>Help</h4><a href="#" onclick="toast('Track Order: WhatsApp karo 98765 43210')">Track Order</a><a href="#" onclick="toast('Size Guide: Oversized me 1 size down lo')">Size Guide</a><a href="#" onclick="toast('Return: 7 din me WhatsApp pe message karo')">Returns</a><a href="#" onclick="toast('COD + UPI dono available hai')">Payment</a></div><div><h4>Follow</h4><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp Channel</a></div></footer>
+<p style="text-align:center;color:#888;font-size:12px;padding-bottom:18px">© 2026 Velvet & Co. • Made with ❤️ in Rajkot • <span onclick="openLogin()" style="cursor:pointer;text-decoration:underline">Login with Gmail</span></p>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="cartDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🛒 Your Cart (<span id="cartN">0</span>)</h3><button onclick="closeAll()" style="background:#eee;width:34px;height:34px;border-radius:50%;font-size:16px">✕</button></div>
+<div id="cartItems" style="flex:1;overflow:auto;margin-top:10px"></div>
+<div style="border-top:1px solid #eee;padding-top:12px"><div class="promo"><input class="input" id="promoInput" placeholder="Promo code: VELVET40" style="margin:0"><button class="btn btn-dark" style="padding:12px 16px" onclick="applyPromo()">Apply</button></div>
+<div style="display:flex;justify-content:space-between;margin:12px 0;font-size:14px"><span>Subtotal</span><b id="subTotal">₹0</b></div><div style="display:flex;justify-content:space-between;margin:4px 0;font-size:14px;color:green"><span>Discount</span><b id="discTotal">- ₹0</b></div><div style="display:flex;justify-content:space-between;margin:4px 0;font-size:14px"><span>Delivery</span><b id="delTotal">₹49</b></div><div style="display:flex;justify-content:space-between;margin:10px 0;font-size:18px"><span>Total</span><b id="grandTotal">₹0</b></div>
+<button class="btn btn-dark" style="width:100%;padding:15px" onclick="checkout()">Checkout Securely →</button><p style="text-align:center;font-size:11px;color:#888;margin-top:8px">🔒 UPI • Card • COD • NetBanking</p></div></div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal"><div class="modal-card glass"><div style="display:flex;justify-content:space-between"><h2 style="font-size:22px">Welcome Back 👋</h2><button onclick="closeAll()" style="background:#eee;width:32px;height:32px;border-radius:50%">✕</button></div><p style="color:var(--mut);font-size:13px;margin:6px 0 14px">Gmail se login karo — order track karo, wishlist save karo, ₹100 OFF pao.</p>
+<button class="googlebtn" onclick="googleLogin()"><span style="font-size:18px;font-weight:900"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></span> Continue with Google</button>
+<div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com" data-callback="onGoogleSignIn" data-auto_prompt="false"></div><div id="g_id_signin" style="margin-top:10px"></div>
+<div class="divider">OR LOGIN WITH GMAIL ID</div>
+<input class="input" id="gmailInput" placeholder="tumhara@gmail.com" type="email"><input class="input" id="nameInput" placeholder="Tumhara naam (optional)">
+<button class="btn btn-dark" style="width:100%;padding:14px" onclick="gmailLogin()">Continue with Gmail →</button>
+<p style="font-size:11px;color:#888;text-align:center;margin-top:12px">Login karke aap Terms & Privacy Policy se agree karte ho. Password kabhi share mat karo — Google se hi login hota hai.</p>
+<div style="background:#fff3cd;border:1px solid #ffe08a;padding:10px;border-radius:12px;font-size:12px;margin-top:10px">⚙️ <b>Seller Note:</b> Real Google Login ke liye <b>console.cloud.google.com</b> me Client ID banao aur upar <code>YOUR_GOOGLE_CLIENT_ID</code> ki jagah daalo. Tab tak demo Gmail login kaam karega.</div></div></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal"><div class="modal-card glass"><div style="display:flex;justify-content:space-between"><h2>Checkout</h2><button onclick="closeAll()" style="background:#eee;width:32px;height:32px;border-radius:50%">✕</button></div>
+<input class="input" id="coName" placeholder="Full Name *"><input class="input" id="coPhone" placeholder="Phone * 98765 43210"><input class="input" id="coAddr" placeholder="Full Address, City, Pincode *">
+<select class="input" id="payMethod"><option>Cash on Delivery (COD)</option><option>UPI (GPay / PhonePe / Paytm)</option><option>Card (Credit / Debit)</option><option>NetBanking</option></select>
+<div id="orderSummary" style="background:#fff;padding:12px;border-radius:12px;font-size:13px;margin:8px 0"></div>
+<button class="btn btn-dark" style="width:100%;padding:15px" onclick="placeOrder()">Place Order • <span id="coTotal">₹0</span></button></div></div>
+
+<div class="toast" id="toast"></div>
 <script>
-/* =====================================================================
-   treehouse.js - FULL ASCII TREEHOUSE SIMULATION
-   Video jaisa : Moon + Tree + Treehouse + Fireflies + Lights + Grass
-   + Code Editor. Sirf ek hi file - index.html me paste karo.
-   ===================================================================== */
-
-// ---------- 1. SEEDED RANDOM (har baar same tree bane) ----------
-let _seed = 1234567;
-function rnd(){ _seed = (_seed*16807)%2147483647; return (_seed-1)/2147483646; }
-function rand(a,b){ return a + rnd()*(b-a); }
-function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
-function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-function lerp(a,b,t){ return a+(b-a)*t; }
-
-// ---------- 2. SIMPLE VALUE NOISE ----------
-function hash(x,y){ let n = Math.sin(x*127.1+y*311.7)*43758.5453; return n-Math.floor(n); }
-function noise(x,y){
-  let xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
-  let u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
-  return lerp(lerp(hash(xi,yi),hash(xi+1,yi),u), lerp(hash(xi,yi+1),hash(xi+1,yi+1),u), v);
-}
-function fbm(x,y){ return noise(x,y)*0.6 + noise(x*2.1,y*2.1)*0.28 + noise(x*4.3,y*4.3)*0.12; }
-
-// ---------- 3. EDITOR CODE LINES (neeche dikhne wala code) ----------
-const CODE_LINES = [
-"// treehouse.js - ascii night scene",
-"const W = 1200, H = 1200, FPS = 60;",
-"const noise = (x,y) => Math.sin(x*12.9898+y*78.233)*43758.5453 % 1;",
-"let branches = [], leaves = [], fireflies = [], lights = [];",
-"let wind = 2.0, t = 0, lightsOn = false;",
-"",
-"function grow(x,y,ang,len,depth){ // recursive tree",
-"  const x2 = x + Math.cos(ang)*len;",
-"  const y2 = y + Math.sin(ang)*len;",
-"  branches.push({x1:x,y1:y,x2,y2,depth});",
-"  if(depth<=0 || len<10) return;",
-"  const n = depth>3 ? 2 : 3;",
-"  for(let i=0;i<n;i++){",
-"    const a = ang + (rnd()-.5)*1.18;",
-"    grow(x2,y2,a,len*.69,depth-1);",
-"  }",
-"  // leaves at the tip",
-"  for(let i=0;i<6;i++) leaves.push({x:x2,y:y2});",
-"}",
-"",
-"function hang(ax,ay,bx,by,sag,out){ // curve between 2 points",
-"  const n = Math.max(8,Math.round(Math.hypot(bx-ax,by-ay)/20));",
-"  for(let i=0;i<=n;i++){",
-"    const q=i/n;",
-"    out.push([ax+(bx-ax)*q, ay+(by-ay)*q + Math.sin(q*Math.PI)*sag]);",
-"  }",
-"}",
-"",
-"function flit(f,dt,t){ // firefly wanders on slow noise",
-"  const s = noise(f.x*.004, f.y*.004 + t*.12);",
-"  f.ph += (s-.5)*.08;",
-"  f.x += Math.cos(f.ph)*f.spd*dt;",
-"  f.y += Math.sin(f.ph)*f.spd*dt*0.6;",
-"  if(f.x<10) f.ph=0; if(f.x>1090) f.ph=Math.PI;",
-"  if(f.y<430) f.ph=Math.PI/2; if(f.y>1160) f.ph=-Math.PI/2;",
-"}",
-"",
-"function drawMoon(ctx,cx,cy,r,t){",
-"  for(let y=-r;y<r;y+=9) for(let x=-r;x<r;x+=6){",
-"    if(x*x+y*y < r*r){",
-"      const d=Math.sqrt(x*x+y*y)/r;",
-"      ctx.fillStyle = d<.6 ? '#ffe9a8' : d<.85 ? '#f5d76e' : '#c9a86a';",
-"      ctx.fillText(d<.6?'@':d<.85?'#':'.', cx+x, cy+y);",
-"    }",
-"  }",
-"}",
-"",
-"function drawTreehouse(ctx,x,y,t,sway){",
-"  ctx.fillStyle='#f59e0b'; ctx.fillText('________________',x,y);",
-"  ctx.fillStyle='#a16207';",
-"  for(let r=0;r<6;r++) ctx.fillText('|  |  |  |  |  |',x,y+10+r*9);",
-"  ctx.fillStyle='#fde68a'; // glowing windows",
-"  ctx.fillText('  ##      ##  ',x,y+18);",
-"  ctx.fillText('  ##      ##  ',x,y+27);",
-"}",
-"",
-"function drawGrass(ctx,W,H,t,wind){",
-"  for(let i=0;i<W/7;i++){",
-"    const sway = Math.sin(t*1.4 + i*.3)*wind;",
-"    ctx.fillStyle = i%3 ? '#166534' : '#22c55e';",
-"    ctx.fillText(i%2?'|':'/', i*7+sway, H-16);",
-"  }",
-"}",
-"",
-"function animate(){ t+=1/60; wind=1.8+Math.sin(t*.3)*.6; requestAnimationFrame(animate); }",
-"grow(600,1100,-Math.PI/2,220,7); // start growing!",
-"animate(); // <3 ascii night",
+/* ================= ULTRA PRO STORE JS ================= */
+const PRODUCTS=[
+{id:1,name:"Oversized Street Tee - Black",cat:"tee",gender:"men",price:599,old:999,rating:4.9,reviews:1240,tag:"BESTSELLER",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80"},
+{id:2,name:"Heavy Hoodie - Cream 400 GSM",cat:"hoodie",gender:"men",price:999,old:1799,rating:4.8,reviews:980,tag:"NEW",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80"},
+{id:3,name:"Baggy Cargo Pants - Olive",cat:"cargo",gender:"men",price:1099,old:1999,rating:4.7,reviews:720,tag:"HOT",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"},
+{id:4,name:"Oversized Tee - White Angel",cat:"tee",gender:"women",price:549,old:899,rating:4.9,reviews:2100,tag:"BESTSELLER",img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80"},
+{id:5,name:"Crop Hoodie - Pink",cat:"hoodie",gender:"women",price:899,old:1499,rating:4.8,reviews:640,tag:"NEW",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"},
+{id:6,name:"Linen Shirt - Beige",cat:"shirt",gender:"men",price:799,old:1299,rating:4.6,reviews:430,tag:"",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80"},
+{id:7,name:"Denim Jacket - Vintage Wash",cat:"shirt",gender:"women",price:1499,old:2499,rating:4.9,reviews:890,tag:"LIMITED",img:"https://images.unsplash.com/photo-1551537482-f2075a1d96f2?w=800&q=80"},
+{id:8,name:"Graphic Tee - Tokyo Drift",cat:"tee",gender:"men",price:649,old:1099,rating:4.7,reviews:1550,tag:"HOT",img:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=80"},
+{id:9,name:"Wide Leg Jeans - Blue",cat:"cargo",gender:"women",price:1199,old:1999,rating:4.8,reviews:1120,tag:"",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80"},
+{id:10,name:"Zip Hoodie - Black Pro",cat:"hoodie",gender:"men",price:1199,old:2199,rating:4.9,reviews:760,tag:"PREMIUM",img:"https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=800&q=80"},
+{id:11,name:"Satin Shirt - Lavender",cat:"shirt",gender:"women",price:899,old:1599,rating:4.6,reviews:380,tag:"NEW",img:"https://images.unsplash.com/photo-1583496661160-fb5886a13d44?w=800&q=80"},
+{id:12,name:"Oversized Tee - Forest Green",cat:"tee",gender:"women",price:599,old:999,rating:4.8,reviews:920,tag:"",img:"https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80"},
 ];
-const codeBox=document.getElementById('codeBox');
-codeBox.innerHTML = CODE_LINES.map((l,i)=>{
-  let esc=l.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  esc=esc.replace(/\b(const|let|function|for|if|return|new)\b/g,'<span class="kw">$1</span>');
-  esc=esc.replace(/\b(grow|hang|flit|drawMoon|drawTreehouse|drawGrass|animate|noise|fbm)\b/g,'<span class="fn">$1</span>');
-  esc=esc.replace(/(\/\/.*)/,'<span class="cm">$1</span>');
-  esc=esc.replace(/(\d+\.?\d*)/g,'<span class="num">$1</span>');
-  return `<div class="line" data-i="${i}"><span class="ln">${i+1}</span><span>${esc||'&nbsp;'}</span></div>`;
-}).join('');
-let activeLine=0;
-setInterval(()=>{
-  document.querySelectorAll('.line').forEach(e=>e.classList.remove('active'));
-  activeLine=(activeLine+1)%CODE_LINES.length;
-  const el=document.querySelector(`.line[data-i="${activeLine}"]`);
-  if(el){ el.classList.add('active'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
-},850);
-
-// ---------- 4. CANVAS SETUP ----------
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-let W=0,H=0, mouseX=0.5, mouseY=0.5, wind=2.0, lightsOn=true, lightProg=0, boost=1;
-let frame=0, lastFpsTime=performance.now(), fps=60;
-function resize(){
-  W=cv.clientWidth; H=cv.clientHeight;
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
-  cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+let cart=JSON.parse(localStorage.getItem('velvet_cart')||'[]');
+let wishlist=JSON.parse(localStorage.getItem('velvet_wish')||'[]');
+let user=JSON.parse(localStorage.getItem('velvet_user')||'null');
+let curCat='all', curQuery='', promo=0, wishOnly=false;
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+function save(){localStorage.setItem('velvet_cart',JSON.stringify(cart));localStorage.setItem('velvet_wish',JSON.stringify(wishlist));localStorage.setItem('velvet_user',JSON.stringify(user));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function setCat(c){curCat=c;wishOnly=false;document.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===c));document.getElementById('shopTitle').textContent=c==='all'?'🔥 Trending Now':c.charAt(0).toUpperCase()+c.slice(1)+' Collection';render();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+function doSearch(){curQuery=document.getElementById('searchInput').value.toLowerCase();render();}
+document.getElementById('searchInput').addEventListener('input',e=>{curQuery=e.target.value.toLowerCase();render();});
+function render(){
+ let list=PRODUCTS.filter(p=> (curCat==='all'||p.cat===curCat||p.gender===curCat) && p.name.toLowerCase().includes(curQuery));
+ if(wishOnly) list=list.filter(p=>wishlist.includes(p.id));
+ const s=document.getElementById('sortSel').value;
+ if(s==='low') list.sort((a,b)=>a.price-b.price); if(s==='high') list.sort((a,b)=>b.price-a.price); if(s==='rating') list.sort((a,b)=>b.rating-a.rating);
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>`
+ <div class="card glass"><div class="card-img"><img src="${p.img}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80'">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id},this)">${wishlist.includes(p.id)?'♥':'♡'}</button></div>
+ <div class="card-body"><h3>${p.name}</h3><small>${p.gender==='men'?'Men':'Women'} • ${p.cat.toUpperCase()} • 240 GSM Cotton</small><div class="stars">★ ${p.rating} (${p.reviews.toLocaleString()})</div>
+ <div class="price"><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s><i>${Math.round((1-p.price/p.old)*100)}% OFF</i></div>
+ <div class="sizes" data-id="${p.id}">${['S','M','L','XL'].map((sz,i)=>`<button class="${i===1?'on':''}" onclick="pickSize(this)">${sz}</button>`).join('')}</div>
+ <button class="add" onclick="addToCart(${p.id},this)">Add to Cart • ${fmt(p.price)}</button></div></div>`).join(''):'<p style="grid-column:1/-1;text-align:center;padding:30px">Kuch nahi mila 😔 — Search ya filter change karo.</p>';
+ updateCounts();
 }
-window.addEventListener('resize',resize); resize();
-const stage=document.getElementById('stage');
-stage.addEventListener('mousemove',e=>{ const r=stage.getBoundingClientRect(); mouseX=(e.clientX-r.left)/r.width; mouseY=(e.clientY-r.top)/r.height; wind=1.2+mouseX*1.8; });
-stage.addEventListener('click',()=>{ lightsOn=!lightsOn; });
-window.addEventListener('keydown',e=>{ if(e.code==='Space'){ boost=3; setTimeout(()=>boost=1,1200); e.preventDefault(); } });
-
-// ---------- 5. WORLD GENERATION ----------
-_seed=987654321;
-let BRANCHES=[]; let LEAVES=[]; let LIGHT_POINTS=[];
-function grow(x,y,ang,len,depth){
-  const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
-  BRANCHES.push({x1:x,y1:y,x2,y2,depth});
-  if(depth<=0||len<12) { for(let i=0;i<7;i++) LEAVES.push({x:x2+rand(-18,18),y:y2+rand(-12,12),s:rand(0,1)}); return; }
-  const n=depth>3?2:3;
-  for(let i=0;i<n;i++){ grow(x2,y2, ang+(rnd()-.5)*1.15, len*.70, depth-1); }
+function pickSize(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function toggleWish(id,el){ if(wishlist.includes(id)) wishlist=wishlist.filter(x=>x!==id); else wishlist.push(id); save(); render(); toast(wishlist.includes(id)?'Wishlist me add ho gaya ❤️':'Wishlist se hataya'); }
+function toggleWishView(){wishOnly=!wishOnly;document.getElementById('shopTitle').textContent=wishOnly?'❤️ Your Wishlist':'🔥 Trending Now';render();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+function addToCart(id,btn){ const size=btn.closest('.card-body').querySelector('.sizes .on')?.textContent||'M'; const ex=cart.find(c=>c.id===id&&c.size===size); if(ex) ex.qty++; else cart.push({id,size,qty:1}); save(); render(); toast('Cart me add ho gaya 🛒 — Size '+size); openCart(); }
+function updateCounts(){document.getElementById('cartCount').textContent=cart.reduce((a,c)=>a+c.qty,0);document.getElementById('wishCount').textContent=wishlist.length;document.getElementById('cartN').textContent=cart.reduce((a,c)=>a+c.qty,0);}
+function openCart(){renderCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeAll(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));}
+function renderCart(){
+ const box=document.getElementById('cartItems');
+ if(!cart.length){box.innerHTML='<p style="text-align:center;padding:40px;color:#888">Cart khali hai 🛍️<br>Shop se kuch add karo</p>';}
+ else box.innerHTML=cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b style="font-size:13px">${p.name}</b><div style="font-size:12px;color:#888">Size ${c.size} • ${fmt(p.price)}</div><div class="qty" style="margin-top:6px"><button onclick="changeQty(${i},-1)">-</button><b>${c.qty}</b><button onclick="changeQty(${i},1)">+</button><button onclick="removeItem(${i})" style="background:none;color:red;margin-left:8px;font-size:12px">Remove</button></div></div><b>${fmt(p.price*c.qty)}</b></div>`}).join('');
+ const sub=cart.reduce((a,c)=>a+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0); const disc=Math.round(sub*promo); const del=sub>999||sub===0?0:49; const total=sub-disc+del;
+ document.getElementById('subTotal').textContent=fmt(sub);document.getElementById('discTotal').textContent='- '+fmt(disc);document.getElementById('delTotal').textContent=del===0?'FREE':fmt(del);document.getElementById('grandTotal').textContent=fmt(total);document.getElementById('coTotal').textContent=fmt(total);
+ document.getElementById('orderSummary').innerHTML=cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `${p.name} (${c.size}) x ${c.qty} — ${fmt(p.price*c.qty)}`}).join('<br>')||'Cart khali hai';
 }
-function buildTree(){ BRANCHES=[]; LEAVES=[]; _seed=987654321; grow(0.5,0.92,-Math.PI/2,0.20,7); }
-buildTree();
-document.getElementById('bCount').textContent=BRANCHES.length;
-
-// stars
-const STARS=Array.from({length:140},()=>({x:rnd(),y:rnd()*0.55,tw:rnd()*6.28, s:rnd()}));
-// fireflies 170
-const FLIES=Array.from({length:170},()=>({x:rnd(),y:0.25+rnd()*0.65,ph:rnd()*6.28,spd:0.00025+rnd()*0.00055, tw:rnd()*6}));
-// grass blades
-const GRASS=Array.from({length:260},(_,i)=>({x:i/260, h:rand(0.5,1), ph:rnd()*6}));
-// string lights along a curve
-for(let i=0;i<46;i++){ const q=i/45; LIGHT_POINTS.push({x:0.16+q*0.68, y:0.42+Math.sin(q*Math.PI)*0.06, ph:rnd()*6}); }
-
-// ---------- 6. DRAW HELPERS ----------
-const LEAF_CHARS=['#','*','+','%','@','&','*'];
-const LEAF_COLORS=['#22c55e','#16a34a','#4ade80','#86efac','#15803d','#2fbf71'];
-const BRANCH_CHARS=['|','/','\\','-','|','X','+'];
-function drawStars(t){
-  STARS.forEach(s=>{
-    const a=0.15+0.65*Math.abs(Math.sin(t*0.7+s.tw));
-    ctx.fillStyle=`rgba(255,255,255,${a})`;
-    ctx.fillText('.', s.x*W, s.y*H);
-  });
-}
-function drawMoon(cx,cy,r,t){
-  for(let y=-r;y<r;y+=9){ for(let x=-r;x<r;x+=6){
-    if(x*x+y*y<r*r){
-      const d=Math.sqrt(x*x+y*y)/r;
-      ctx.fillStyle = d<0.55 ? '#ffedb0' : d<0.8 ? '#ffe9a8' : d<0.92 ? '#f5d76e' : '#c9a86a';
-      ctx.fillText(d<0.55?'@':d<0.8?'#':d<0.92?'*':'.', cx+x+Math.sin(t*.2)*1.5, cy+y);
-    }
-  }}
-  // moon glow ring
-  ctx.fillStyle='rgba(255,233,168,0.08)';
-  for(let a=0;a<6.28;a+=0.2){ ctx.fillText('.', cx+Math.cos(a)*(r+14), cy+Math.sin(a)*(r+14)); }
-}
-function drawBranches(sway){
-  BRANCHES.forEach((b,idx)=>{
-    const steps=Math.max(2,Math.floor(Math.hypot(b.x2-b.x1,b.y2-b.y1)/9));
-    for(let i=0;i<steps;i++){
-      const q=i/steps;
-      const px=(b.x1+(b.x2-b.x1)*q)*W + sway*(1-q)*0.35;
-      const py=(b.y1+(b.y2-b.y1)*q)*H;
-      ctx.fillStyle = b.depth>4 ? '#a8a29e' : b.depth>2 ? '#d6d3d1' : '#f5f5f4';
-      ctx.fillText(BRANCH_CHARS[(i+b.depth+idx)%BRANCH_CHARS.length], px, py);
-    }
-  });
-}
-function drawCanopy(t,sway){
-  LEAVES.forEach((L,i)=>{
-    const wob = Math.sin(t*1.2+L.s*6)*wind*0.7;
-    const x=L.x*W + sway*0.7 + wob;
-    const y=L.y*H + Math.cos(t*0.9+L.s*5)*1.2;
-    ctx.fillStyle=LEAF_COLORS[i%LEAF_COLORS.length];
-    ctx.fillText(LEAF_CHARS[i%LEAF_CHARS.length], x, y);
-  });
-  // extra canopy puff - dense top
-  for(let i=0;i<260;i++){
-    const a=rnd()*Math.PI*2, rr=Math.pow(rnd(),0.5);
-    const ex=0.5+Math.cos(a)*rr*0.36 + sway*0.005;
-    const ey=0.36+Math.sin(a)*rr*0.20;
-    ctx.fillStyle=LEAF_COLORS[(i*7)%LEAF_COLORS.length];
-    ctx.fillText(LEAF_CHARS[(i*3)%LEAF_CHARS.length], ex*W, ey*H);
-  }
-}
-function drawTreehouse(x,y,t,sway){
-  const hx=x+sway*0.4, hy=y;
-  ctx.fillStyle='#f59e0b'; ctx.fillText(' ________________ ',hx,hy);
-  ctx.fillStyle='#92400e'; ctx.fillText('/                \\',hx,hy+9);
-  for(let r=0;r<6;r++){ ctx.fillStyle= r%2 ? '#a16207' : '#854d0e'; ctx.fillText('|  |  |  |  |  |  |  |',hx,hy+18+r*9); }
-  // glowing windows - flicker thoda
-  const flick = 0.85+0.15*Math.sin(t*7);
-  ctx.fillStyle=`rgba(253,230,138,${flick})`;
-  ctx.fillText('  ##      ##  ',hx,hy+26); ctx.fillText('  ##      ##  ',hx,hy+35);
-  ctx.fillStyle='#fde68a'; ctx.fillText('  --      --  ',hx,hy+44);
-  // door + railing
-  ctx.fillStyle='#78350f'; ctx.fillText('  ___________  ',hx,hy+56);
-  // ladder
-  for(let r=0;r<11;r++){ ctx.fillStyle='#e7e5e4'; ctx.fillText('| |',hx+10,hy+66+r*9); ctx.fillText('-',hx+10,hy+66+r*9+4); }
-}
-function drawSwing(cx,hy,t){
-  const sx=cx+W*0.22+Math.sin(t*1.25)*9, sy=hy+4;
-  ctx.fillStyle='#e7e5e4';
-  ctx.fillText('|',sx,sy); ctx.fillText('|',sx+20,sy);
-  ctx.fillText('|',sx,sy+9); ctx.fillText('|',sx+20,sy+9);
-  ctx.fillText(' _____ ',sx-2,sy+18);
-}
-function drawLights(t){
-  if(lightsOn) lightProg=Math.min(46,lightProg+0.6); else lightProg=Math.max(0,lightProg-1.2);
-  document.getElementById('lightCount').textContent=String(Math.floor(lightProg)).padStart(3,'0');
-  LIGHT_POINTS.forEach((p,i)=>{
-    if(i>lightProg) return;
-    const lx=p.x*W, ly=p.y*H+Math.sin(t*2+p.ph)*2;
-    ctx.fillStyle = Math.sin(t*4+p.ph)>0 ? '#fbbf24' : '#f97316';
-    ctx.fillText('o',lx,ly);
-    ctx.fillStyle='rgba(251,191,36,0.25)'; ctx.fillText('.',lx,ly-4);
-  });
-}
-function drawGrass(t){
-  GRASS.forEach((g,i)=>{
-    const sway=Math.sin(t*1.5+g.ph)*wind*1.4;
-    ctx.fillStyle= i%3 ? '#166534' : '#22c55e';
-    ctx.fillText(i%2?'|':'/', g.x*W+sway, H-16);
-    ctx.fillStyle='#14532d'; ctx.fillText('.', g.x*W, H-6);
-  });
-}
-function drawFireflies(t,dt){
-  FLIES.forEach(f=>{
-    const s=noise(f.x*4, f.y*4 + t*0.12);
-    f.ph += (s-0.5)*0.09;
-    f.x += Math.cos(f.ph)*f.spd*dt*60*boost;
-    f.y += Math.sin(f.ph)*f.spd*dt*60*boost*0.6;
-    if(f.x<0.02) f.ph=0; if(f.x>0.98) f.ph=Math.PI;
-    if(f.y<0.2) f.ph=Math.PI/2; if(f.y>0.92) f.ph=-Math.PI/2;
-    const a=0.35+0.65*Math.abs(Math.sin(t*2.5+f.tw));
-    ctx.fillStyle=`rgba(250,204,21,${a})`;
-    ctx.fillText('*', f.x*W, f.y*H);
-    ctx.fillStyle='rgba(250,204,21,0.2)'; ctx.fillText('.', f.x*W+2, f.y*H);
-  });
-}
-
-// ---------- 7. MAIN LOOP - 60 FPS ----------
-const start=performance.now();
-let prev=performance.now();
-function loop(now){
-  const dt=Math.min(0.05,(now-prev)/1000); prev=now;
-  const t=(now-start)/1000;
-  frame++;
-  if(now-lastFpsTime>500){ fps=Math.round(frame/((now-lastFpsTime)/1000)); frame=0; lastFpsTime=now; document.getElementById('fpsTxt').textContent=fps; }
-  document.getElementById('timer').textContent=t.toFixed(2).padStart(5,'0');
-  wind += (1.2+mouseX*1.8 - wind)*0.02 + Math.sin(t*0.3)*0.002;
-  document.getElementById('windTxt').textContent=wind.toFixed(1);
-  ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-  ctx.font='700 9px "JetBrains Mono",monospace'; ctx.textBaseline='top';
-  const sway = Math.sin(t*0.9)*wind*1.6 + (mouseX-0.5)*12;
-  drawStars(t);
-  drawMoon(W*0.78, H*0.28, Math.min(W,H)*0.31, t);
-  drawBranches(sway);
-  drawCanopy(t, sway);
-  const houseX = W*0.5-58, houseY=H*0.52;
-  drawTreehouse(houseX, houseY, t, sway);
-  drawSwing(W*0.5, houseY, t);
-  drawLights(t);
-  drawGrass(t);
-  drawFireflies(t, dt);
-  requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-// ---------- 8. EXTRA : RESIZE PAR TREE REBUILD NA HO, BAS SCALE HO ----------
-// ---------- 9. CONSOLE EASTER EGG ----------
-console.log("%c treehouse.js loaded - ASCII night 🌕 ","background:#111;color:#fbbf24;padding:6px 10px;border-radius:6px");
-console.log("branches:",BRANCHES.length,"leaves:",LEAVES.length,"fireflies:",FLIES.length);
-</script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
-</html>
+function changeQty(i,d){cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); save(); renderCart(); render();}
+function removeItem(i){cart.splice(i,1);save();renderCart();render();}
+function applyPromo(){const v=document.getElementById('promoInput').value.trim().toUpperCase(); if(v==='VELVET40'){promo=.40;toast('VELVET40 applied! 40% OFF 🎉');} else if(v==='FIRST100'){promo=.15;toast('FIRST100 applied! 15% OFF');} else {promo=0;toast('Galat code hai');} renderCart();}
+function checkout(){ if(!cart.length) return toast('Pehle cart me kuch add karo'); if(!user){toast('Pehle Gmail se login karo'); openLogin(); return;} closeAll(); document.getElementById('checkoutModal').classList.add('show'); document.getElementById('coName').value=user.name||''; document.getElementById('coPhone').value=''; renderCart(); }
+function placeOrder(){ const n=document.getElementById('coName').value.trim(), ph=document.getElementById('coPhone').value.trim(), ad=document.getElementById('coAddr').value.trim(); if(!n||!ph||!ad) return toast('Naam, Phone aur Address bharo'); const orderId='VC'+Math.floor(100000+Math.random()*900000); cart=[]; promo=0; save(); render(); closeAll(); toast('Order Placed! 🎉 ID: '+orderId+' — WhatsApp pe track karo'); setTimeout(()=>alert('✅ Order Successful!\n\nOrder ID: '+orderId+'\nPayment: '+document.getElementById('payMethod').value+'\n\nHum tumhe WhatsApp/SMS pe update denge.\nThank you for shopping with VELVET & CO. ❤️'),400); }
+/* ---------- GMAIL / GOOGLE LOGIN ---------- */
+function openLogin(){document.getElementById('loginModal').classList.add('show');}
+function renderAuth(){ const a=document.getElementById('authArea'); if(user){ a.innerHTML=`<div class="userchip"><img src="${user.pic||'https://ui-avatars.com/api/?name='+encodeURIComponent(user.name)+'&background=111&color=fff'}"><span>${user.name.split(' ')[0]}</span><button onclick="logout()" style="background:#eee;padding:5px 10px;border-radius:999px;font-size:12px">Logout</button></div>`;} else { a.innerHTML=`<button class="loginbtn" onclick="openLogin()"><span style="background:#fff;border-radius:50%;padding:2px">G</span> Login with Gmail</button>`; } }
+function gmailLogin(){ const email=document.getElementById('gmailInput').value.trim().toLowerCase(); const name=document.getElementById('nameInput').value.trim()||email.split('@')[0]; if(!email||!email.includes('@')||!email.includes('.')) return toast('Sahi Gmail ID daalo, jaise naam@gmail.com'); if(!email.endsWith('@gmail.com') && !confirm('Ye Gmail nahi lag raha, phir bhi continue karein?')) return; user={name:name.charAt(0).toUpperCase()+name.slice(1),email,pic:''}; save(); renderAuth(); closeAll(); toast('Welcome '+user.name+'! 🎉 ₹100 OFF unlock ho gaya'); }
+function googleLogin(){ // Real Google Identity Services - agar Client ID dala hai to ye chalega, warna demo
+ try{ if(window.google && document.querySelector('#g_id_onload').dataset.client_id!=='YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com'){ google.accounts.id.initialize({client_id:document.querySelector('#g_id_onload').dataset.client_id,callback:onGoogleSignIn}); google.accounts.id.prompt(); } else { toast('Demo mode: neeche apni Gmail ID likh ke login karo 👇'); document.getElementById('gmailInput').focus(); } }catch(e){ toast('Demo mode: Gmail ID se login karo'); } }
+function onGoogleSignIn(resp){ try{ const payload=JSON.parse(atob(resp.credential.split('.')[1])); user={name:payload.name,email:payload.email,pic:payload.picture}; save(); renderAuth(); closeAll(); toast('Welcome '+user.name+'! Google se login ho gaya 🎉'); }catch(e){ toast('Google login fail — Gmail ID se try karo'); } }
+function logout(){ user=null; save(); renderAuth(); toast('Logout ho gaya, phir aana 👋'); }
+renderAuth(); render(); updateCounts();
+// Auto promo hint
+setTimeout(()=>{ if(!user) toast('👋 Gmail se login karo — ₹100 OFF milega!'); },2500);
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
