@@ -3,2178 +3,1328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIBEDROP — Glass Lookbook</title>
+  <title>VIBEDROP — Editorial & Catalog Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f7f5;
-      --glass: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.85);
+      --bg-bliss: #e8edf2;
+      --surface: #ffffff;
       --ink: #111111;
-      --muted: #66666b;
-      --line: rgba(17, 17, 17, 0.08);
-      --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --muted: #6b6e76;
+      --line: rgba(17, 17, 17, 0.09);
+      --pink-a: #f6b8c6;
+      --pink-b: #f3c6cf;
+      --dark-lux: #0d0d0f;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
-    html, body {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.95), transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(235, 238, 245, 0.9), transparent 50%),
-        var(--bg);
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-bliss);
       color: var(--ink);
-      min-height: 100vh;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* iPhone Glass Tap Bubble */
-    .vd-glass-ripple {
+    /* ==================== ENTRY CURTAIN: CLOTHES SURROUND -> DISSOLVE INTO GRAINS ==================== */
+    #entryCurtain {
       position: fixed;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      pointer-events: none;
+      inset: 0;
       z-index: 9999;
-      transform: translate(-50%, -50%) scale(0.2);
-      background: radial-gradient(
-        circle at 30% 30%,
-        rgba(255, 255, 255, 0.95),
-        rgba(255, 255, 255, 0.32) 60%,
-        rgba(255, 255, 255, 0.05) 100%
-      );
-      backdrop-filter: blur(10px) saturate(170%);
-      -webkit-backdrop-filter: blur(10px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.12),
-        inset 0 1px 1px rgba(255, 255, 255, 1);
-      animation: vdGlassRippleAnim 0.64s var(--ease-liquid) forwards;
+      background: radial-gradient(circle at 50% 45%, #1f1b24 0%, #0b0b0d 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s var(--ease-smooth), visibility 0.55s ease;
     }
 
-    @keyframes vdGlassRippleAnim {
-      0% {
-        opacity: 0.96;
-        transform: translate(-50%, -50%) scale(0.2);
-      }
-      55% {
-        opacity: 0.78;
-        transform: translate(-50%, -50%) scale(2.8);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(3.9);
-      }
+    #entryCurtain.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    /* Glass Topbar */
-    .vd-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: 66px;
-      padding: 0 28px;
-      background: var(--glass);
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-      border-bottom: 1px solid var(--line);
+    .garment-ring {
+      position: relative;
+      width: min(92vw, 980px);
+      height: min(82vh, 620px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-card {
+      position: absolute;
+      width: 145px;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.55);
+      opacity: 0;
+      transition:
+        transform 0.78s var(--ease-smooth),
+        opacity 0.55s ease;
+    }
+
+    .garment-card.surround {
+      opacity: 1;
+      transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1);
+    }
+
+    .garment-card.scatter-out {
+      opacity: 0;
+      transform: translate(calc(var(--tx) * 1.45), calc(var(--ty) * 1.45)) rotate(calc(var(--rot) + 18deg)) scale(0.75);
+      transition:
+        transform 0.48s var(--ease-smooth),
+        opacity 0.36s ease;
+    }
+
+    .garment-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .entry-center-tag {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      color: #ffffff;
+      padding: 18px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .entry-center-tag.fade {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .entry-center-tag span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .entry-center-tag strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    #grainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10000;
+      pointer-events: none;
+    }
+
+    /* ==================== PHOTO 3: BLISS HEADER & CATALOG ==================== */
+    .bliss-shell {
+      max-width: 1320px;
+      margin: 26px auto 0;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(17, 17, 17, 0.07);
+      overflow: hidden;
+    }
+
+    .bliss-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
     }
 
-    .vd-logo {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      text-decoration: none;
+    .bliss-brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .bliss-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bliss-pill {
+      border: none;
+      background: #f3f4f6;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .bliss-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .bliss-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bliss-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      background: #fafafa;
+      font-size: 12px;
+    }
+
+    .bliss-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 12px;
+      width: 110px;
       color: var(--ink);
     }
 
-    .vd-tabs {
-      display: none;
-      gap: 10px;
-      background: rgba(17, 17, 17, 0.04);
-      padding: 4px;
-      border-radius: 999px;
+    .bliss-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
-    @media (min-width: 780px) {
-      .vd-tabs {
-        display: flex;
-      }
+    .bliss-cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
     }
 
-    .vd-tabs button {
+    .bliss-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .bliss-cats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .bliss-cat-btn {
       border: none;
-      background: transparent;
-      color: var(--muted);
+      background: none;
       font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .bliss-cat-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .bliss-filter-chip {
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11.5px;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.2s ease;
     }
 
-    .vd-tabs button.active {
-      background: var(--glass-strong);
-      color: var(--ink);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    .vd-bag-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-strong);
-      backdrop-filter: blur(12px);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-      transition: transform 0.3s var(--ease-liquid);
-    }
-
-    .vd-bag-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .vd-bag-num {
-      background: var(--ink);
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    /* Main Grid */
-    .vd-container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 24px 28px 115px;
+    .bliss-grid {
       display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      padding: 22px 28px 28px;
     }
 
-    @media (max-width: 980px) {
-      .vd-container {
-        grid-template-columns: 1fr;
-        padding: 16px 14px 115px;
+    @media (max-width: 1100px) {
+      .bliss-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    /* Glass Runway Stage */
-    .vd-glass-stage {
-      position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 22px 20px 18px;
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.04),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    @media (max-width: 680px) {
+      .bliss-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 16px;
+        gap: 12px;
+      }
+    }
+
+    .bliss-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bliss-media {
+      aspect-ratio: 3 / 4.2;
+      border-radius: 10px;
       overflow: hidden;
+      background: #f4f4f4;
     }
 
-    .vd-stage-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 25;
-    }
-
-    .vd-stage-head h1 {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
-
-    .vd-stage-head p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .vd-arrows {
-      display: flex;
-      gap: 8px;
-    }
-
-    .vd-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-strong);
-      color: var(--ink);
-      font-size: 16px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      transition: transform 0.35s var(--ease-liquid), background 0.2s ease, color 0.2s ease;
-    }
-
-    .vd-arrow:hover {
-      background: var(--ink);
-      color: #fff;
-      transform: scale(1.07);
-    }
-
-    /* Clean White Cutout-Style Viewport */
-    .vd-cutout-stage {
-      position: relative;
-      height: 510px;
-      border-radius: 20px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 17, 0.06);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .vd-cutout-stage {
-        height: 420px;
-      }
-    }
-
-    .vd-model-cutout {
-      position: absolute;
-      bottom: 14px;
-      width: 270px;
-      height: 465px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      transition:
-        transform 0.72s var(--ease-liquid),
-        opacity 0.55s ease,
-        filter 0.55s ease;
-      user-select: none;
-    }
-
-    @media (max-width: 600px) {
-      .vd-model-cutout {
-        width: 215px;
-        height: 375px;
-      }
-    }
-
-    /* Background-removed / cutout visual treatment */
-    .vd-model-cutout img.cutout-person {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    .bliss-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.14));
-      -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 78%, rgba(0, 0, 0, 0.65) 92%, transparent 100%);
-      mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 78%, rgba(0, 0, 0, 0.65) 92%, transparent 100%);
+      transition: transform 0.5s var(--ease-smooth);
     }
 
-    .vd-model-cutout.is-center {
-      z-index: 12;
-      opacity: 1;
-      filter: blur(0);
-      transform: translateX(0) scale(1);
+    .bliss-card:hover .bliss-media img {
+      transform: scale(1.04);
     }
 
-    .vd-model-cutout.is-left {
-      z-index: 7;
-      opacity: 0.36;
-      filter: blur(2.4px);
-      transform: translateX(-220px) scale(0.82);
-      cursor: pointer;
+    .bliss-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .vd-model-cutout.is-right {
-      z-index: 7;
-      opacity: 0.36;
-      filter: blur(2.4px);
-      transform: translateX(220px) scale(0.82);
-      cursor: pointer;
-    }
-
-    .vd-model-cutout.is-far {
-      z-index: 1;
-      opacity: 0;
-      transform: scale(0.68);
-      pointer-events: none;
-    }
-
-    /* Glass Pins on Model */
-    .vd-pin {
-      position: absolute;
+    .bliss-arrow-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      z-index: 20;
-      transition: transform 0.3s var(--ease-liquid), background 0.2s ease, color 0.2s ease;
-    }
-
-    .vd-pin:hover,
-    .vd-pin.active {
-      transform: translate(-50%, -50%) scale(1.18);
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .vd-pin-tip {
-      position: absolute;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(17, 17, 17, 0.9);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .vd-pin:hover .vd-pin-tip,
-    .vd-pin.active .vd-pin-tip {
-      opacity: 1;
-    }
-
-    .vd-stage-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .vd-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .vd-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
       border: none;
-      background: #cfcfc9;
-      cursor: pointer;
-      transition: width 0.35s var(--ease-liquid), background 0.2s ease;
-    }
-
-    .vd-dot.active {
-      width: 22px;
       background: var(--ink);
-    }
-
-    /* Glass Right Panel */
-    .vd-glass-panel {
-      background: var(--glass);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 22px 20px;
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.04),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95);
-      position: sticky;
-      top: 90px;
-    }
-
-    @media (max-width: 980px) {
-      .vd-glass-panel {
-        position: static;
-      }
-    }
-
-    .vd-panel-top {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
-    }
-
-    .vd-panel-top h2 {
-      font-size: 18px;
-      font-weight: 600;
-    }
-
-    .vd-panel-top p {
+      color: #ffffff;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .vd-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .vd-row {
-      display: grid;
-      grid-template-columns: 58px 1fr 34px;
-      gap: 12px;
-      align-items: center;
-      padding: 8px;
-      border-radius: 16px;
-      background: var(--glass-strong);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-      transition: transform 0.3s var(--ease-liquid), border-color 0.2s ease;
-    }
-
-    .vd-row.focused {
-      border-color: var(--ink);
-      transform: translateX(3px);
-    }
-
-    .vd-thumb {
-      width: 58px;
-      height: 68px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #f3f3f0;
-    }
-
-    .vd-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .vd-meta {
-      min-width: 0;
-    }
-
-    .vd-cat {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .vd-name {
-      font-size: 13px;
-      font-weight: 600;
+    .bliss-buy-pill {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #ffffff;
       color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .vd-price {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .vd-add {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.3s var(--ease-liquid), background 0.2s ease, color 0.2s ease;
-    }
-
-    .vd-add:hover {
+    .bliss-buy-pill.featured {
       background: var(--ink);
-      color: #fff;
-      transform: scale(1.08);
-    }
-
-    .vd-panel-foot {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .vd-total-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .vd-total-line strong {
-      font-size: 15px;
-    }
-
-    .vd-full-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: none;
-      background: var(--ink);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.3s var(--ease-liquid), opacity 0.2s ease;
-    }
-
-    .vd-full-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    /* Small Colorful VIBEDROP Bag that rises & slides off-side */
-    .vd-mini-bag {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      z-index: 80;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px 8px 10px;
-      border-radius: 999px;
-      background: linear-gradient(125deg, #ff4d4d 0%, #ff8a00 48%, #7b2cbf 100%);
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 14px 32px rgba(123, 44, 191, 0.32);
-      cursor: pointer;
-      transform: translate(115vw, 12px) scale(0.84);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.6s var(--ease-liquid), opacity 0.35s ease;
+      border-color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .vd-mini-bag.show {
-      transform: translate(-50%, 0) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .vd-mini-bag.hide-side {
-      transform: translate(125vw, 6px) scale(0.85);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.55s cubic-bezier(0.36, 0, 0.66, -0.2), opacity 0.35s ease;
-    }
-
-    .vd-mini-bag.bump {
-      transform: translate(-50%, -4px) scale(1.08);
-    }
-
-    .vd-flyer {
-      position: fixed;
-      z-index: 9995;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      overflow: hidden;
+    .bliss-price-tag {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
       background: #ffffff;
-      border: 2px solid #ff8a00;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      pointer-events: none;
-      transition:
-        left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        top 0.62s cubic-bezier(0.32, 0, 0.24, 1),
-        width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.62s ease;
+      white-space: nowrap;
     }
 
-    .vd-flyer img {
+    /* ==================== PHOTO 2: MADE TO STAND OUT PINK HERO ==================== */
+    .pink-hero-wrap {
+      max-width: 1320px;
+      margin: 28px auto 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(105deg, #f9cfd8 0%, #f5b6c4 52%, #e99ab0 100%);
+      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.08);
+      display: grid;
+      grid-template-columns: 190px 1fr 360px;
+      align-items: center;
+      min-height: 460px;
+      padding: 24px 32px;
+      gap: 20px;
+      position: relative;
+    }
+
+    @media (max-width: 980px) {
+      .pink-hero-wrap {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+      }
+    }
+
+    .pink-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 980px) {
+      .pink-thumbs {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .pink-thumb-card {
+      width: 112px;
+      height: 152px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 24px rgba(130, 35, 65, 0.16);
+      background: #fff;
+    }
+
+    .pink-thumb-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    /* Glass Cart Drawer */
-    .vd-drawer-bg {
+    .pink-center h2 {
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height: 0.98;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(160, 45, 80, 0.2);
+    }
+
+    .pink-center p {
+      margin-top: 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 380px;
+    }
+
+    @media (max-width: 980px) {
+      .pink-center p {
+        margin: 12px auto 0;
+      }
+    }
+
+    .pink-cta-row {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pink-shop-btn {
+      border: 1.5px solid #ffffff;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pink-round-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pink-model-box {
+      height: 410px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .pink-model-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    /* ==================== PHOTO 1: MARBLE SPLIT EDITORIAL + SLIDE CART ==================== */
+    .marble-wrap {
+      max-width: 1320px;
+      margin: 28px auto 0;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.08);
+    }
+
+    .marble-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .marble-brand {
+      font-size: 14px;
+      letter-spacing: 0.28em;
+      font-weight: 700;
+    }
+
+    .marble-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      min-height: 450px;
+    }
+
+    @media (max-width: 900px) {
+      .marble-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .marble-main-img {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    .marble-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .marble-caption {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .marble-caption h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    .marble-side-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      background: #f5f5f5;
+    }
+
+    .marble-side-stack img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Slide Cart Drawer (Photo 1 style) */
+    .cart-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 900;
       opacity: 0;
-      pointer-events: none;
-      z-index: 85;
-      transition: opacity 0.28s ease;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    .vd-drawer-bg.open {
+    .cart-backdrop.open {
       opacity: 1;
-      pointer-events: auto;
+      visibility: visible;
     }
 
-    .vd-drawer {
+    .cart-drawer {
       position: fixed;
       top: 0;
       right: 0;
-      width: 100%;
-      max-width: 390px;
+      width: min(100vw, 410px);
       height: 100vh;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
-      border-left: 1px solid var(--glass-border);
-      z-index: 95;
-      padding: 20px;
+      background: #ffffff;
+      z-index: 950;
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.5s var(--ease-liquid);
-      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.14);
+      transition: transform 0.38s var(--ease-smooth);
+      box-shadow: -16px 0 45px rgba(0, 0, 0, 0.16);
     }
 
-    .vd-drawer.open {
+    .cart-drawer.open {
       transform: translateX(0);
     }
 
-    .vd-drawer-head {
+    .cart-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
+      justify-content: space-between;
+      padding: 18px 20px;
       border-bottom: 1px solid var(--line);
     }
 
-    .vd-drawer-list {
+    .cart-promo {
+      background: #f4f4f5;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 8px 14px;
+      color: #333333;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-body {
       flex: 1;
       overflow-y: auto;
-      padding: 12px 0;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .vd-cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 14px;
-      background: var(--glass-strong);
-      border: 1px solid var(--line);
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .vd-cart-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .vd-cart-item-left img {
-      width: 44px;
-      height: 52px;
-      border-radius: 8px;
+    .cart-item img {
+      width: 64px;
+      height: 82px;
       object-fit: cover;
+      border-radius: 6px;
     }
 
-    .vd-drawer-foot {
-      padding-top: 12px;
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    .qty-box button {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .qty-box span {
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cart-foot {
+      padding: 16px 20px 22px;
       border-top: 1px solid var(--line);
+      background: #fafafa;
+    }
+
+    .cart-foot-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* ==================== PHOTO 4: ÉTOILE & CO. DARK EDITORIAL ==================== */
+    .etoile-wrap {
+      max-width: 1320px;
+      margin: 28px auto 48px;
+      background: var(--dark-lux);
+      color: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 28px 34px 42px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+    }
+
+    .etoile-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .etoile-logo {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.16em;
+      font-size: 18px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .etoile-links {
+      display: flex;
+      gap: 22px;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .etoile-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .etoile-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .etoile-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .etoile-hero h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: 0.03em;
+    }
+
+    .etoile-hero p {
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 390px;
+    }
+
+    .etoile-outline-btn {
+      margin-top: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #ffffff;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .etoile-outline-btn:hover {
+      background: #ffffff;
+      color: #0d0d0f;
+    }
+
+    .etoile-img-box {
+      height: 360px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .etoile-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
     }
   </style>
 </head>
 <body>
 
-  <header class="vd-header">
-    <a href="#" class="vd-logo">VIBEDROP</a>
-    <div class="vd-tabs">
-      <button class="active" onclick="filterLooks('all', this)">All Looks</button>
-      <button onclick="filterLooks('Streetwear', this)">Streetwear</button>
-      <button onclick="filterLooks('Essentials', this)">Essentials</button>
+  <!-- Entry Curtain: Clothes surround screen -> scatter into fine grains -->
+  <div id="entryCurtain" aria-hidden="true">
+    <div class="garment-ring" id="garmentRing">
+      <div class="entry-center-tag" id="entryTag">
+        <span>Entering Studio</span>
+        <strong>VIBEDROP</strong>
+      </div>
     </div>
-    <button class="vd-bag-btn" onclick="openCart()">
-      Bag <span class="vd-bag-num" id="vdTopCount">0</span>
-    </button>
-  </header>
-
-  <main class="vd-container">
-    <section class="vd-glass-stage">
-      <div class="vd-stage-head">
-        <div>
-          <h1>Shop the look.</h1>
-          <p>Clean cutout lookbook • Tap pins (1–3) or + to drop into VIBEDROP bag</p>
-        </div>
-        <div class="vd-arrows">
-          <button class="vd-arrow" onclick="prevLook()" aria-label="Previous">&#8592;</button>
-          <button class="vd-arrow" onclick="nextLook()" aria-label="Next">&#8594;</button>
-        </div>
-      </div>
-
-      <div class="vd-cutout-stage" id="vdStage"></div>
-
-      <div class="vd-stage-foot">
-        <span id="vdCounter">01 / 03</span>
-        <div class="vd-dots" id="vdDots"></div>
-        <span>Glass Lookbook</span>
-      </div>
-    </section>
-
-    <aside class="vd-glass-panel">
-      <div class="vd-panel-top">
-        <h2>Complete the look</h2>
-        <p id="vdSubtitle">Relaxed knit, baggy denim &amp; low sneakers</p>
-      </div>
-
-      <div class="vd-list" id="vdList"></div>
-
-      <div class="vd-panel-foot">
-        <div class="vd-total-line">
-          <span>Full look total</span>
-          <strong id="vdLookTotal">₹0</strong>
-        </div>
-        <button class="vd-full-btn" id="vdFullBtn" onclick="addFullLook()">
-          Add full look to bag
-        </button>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Colorful Mini VIBEDROP Bag -->
-  <div class="vd-mini-bag" id="vdMiniBag" onclick="openCart()">
-    <span style="font-size:15px;">🛍️</span>
-    <div style="display:flex;flex-direction:column;line-height:1.15;">
-      <span style="font-size:9px;font-weight:900;letter-spacing:0.14em;">VIBEDROP</span>
-      <span id="vdMiniLabel" style="font-size:11px;font-weight:700;max-width:135px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Added</span>
-    </div>
-    <span id="vdMiniBadge" style="background:#ffffff;color:#111111;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;">0</span>
   </div>
+  <canvas id="grainCanvas"></canvas>
 
-  <!-- Glass Cart Drawer -->
-  <div class="vd-drawer-bg" id="vdDrawerBg" onclick="closeCart()"></div>
-  <aside class="vd-drawer" id="vdDrawer">
-    <div class="vd-drawer-head">
-      <strong>VIBEDROP Bag</strong>
-      <button style="background:none;border:none;font-size:22px;cursor:pointer;" onclick="closeCart()">&times;</button>
-    </div>
-    <div class="vd-drawer-list" id="vdDrawerList"></div>
-    <div class="vd-drawer-foot">
-      <div class="vd-total-line">
-        <span>Total</span>
-        <strong id="vdDrawerTotal">₹0</strong>
+  <!-- PHOTO 3: BLISS CATALOG SHELL -->
+  <section class="bliss-shell" id="catalogSection">
+    <header class="bliss-topbar">
+      <div class="bliss-brand">Bliss</div>
+      <div class="bliss-pills" id="genderPills">
+        <button class="bliss-pill active" data-gender="Woman">Woman</button>
+        <button class="bliss-pill" data-gender="Men">Men</button>
+        <button class="bliss-pill" data-gender="New collection">New collection</button>
+        <button class="bliss-pill" data-gender="Sale">Sale</button>
       </div>
-      <button class="vd-full-btn" onclick="checkoutDemo()">Proceed to Checkout</button>
+      <div class="bliss-actions-right">
+        <label class="bliss-search">
+          <span>🔍</span>
+          <input type="text" id="blissSearch" placeholder="Search" />
+        </label>
+        <button class="bliss-icon-btn" id="openCartTop" title="Cart">
+          🛍️ <span class="bliss-cart-badge" id="topCartCount">2</span>
+        </button>
+        <button class="bliss-icon-btn" title="Saved">♡</button>
+      </div>
+    </header>
+
+    <div class="bliss-subbar">
+      <div class="bliss-cats" id="catTabs">
+        <button class="bliss-cat-btn active" data-cat="All">All</button>
+        <button class="bliss-cat-btn" data-cat="New collection">New collection</button>
+        <button class="bliss-cat-btn" data-cat="Tops">Tops</button>
+        <button class="bliss-cat-btn" data-cat="Bottoms">Bottoms</button>
+        <button class="bliss-cat-btn" data-cat="Dresses">Dresses</button>
+      </div>
+      <button class="bliss-filter-chip" id="toggleSaleChip">Filter: All Items</button>
+    </div>
+
+    <div class="bliss-grid" id="blissGrid"></div>
+  </section>
+
+  <!-- PHOTO 2: PINK HERO ("MADE TO STAND OUT") -->
+  <section class="pink-hero-wrap" id="pinkSection">
+    <div class="pink-thumbs">
+      <div class="pink-thumb-card">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Pink outerwear look" />
+      </div>
+      <div class="pink-thumb-card">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500&q=80" alt="Statement look" />
+      </div>
+    </div>
+
+    <div class="pink-center">
+      <h2>MADE<br />TO STAND<br />OUT</h2>
+      <p>Bold silhouettes, clean editorial framing, and instant bag drop on every piece.</p>
+      <div class="pink-cta-row">
+        <button class="pink-shop-btn" id="pinkShopBtn">SHOP NOW</button>
+        <button class="pink-round-arrow" id="pinkArrowBtn" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="pink-model-box">
+      <img id="pinkHeroImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Editorial portrait" />
+    </div>
+  </section>
+
+  <!-- PHOTO 1: MARBLE EDITORIAL SHOWCASE -->
+  <section class="marble-wrap" id="marbleSection">
+    <div class="marble-bar">
+      <span>+1 800 555 0199</span>
+      <span class="marble-brand">MARBLE</span>
+      <button class="bliss-pill" id="openCartMarble">Cart (<span id="marbleCartCount">2</span>)</button>
+    </div>
+    <div class="marble-grid">
+      <div class="marble-main-img">
+        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=1100&q=80" alt="Hot pink blazer look" />
+        <div class="marble-caption">
+          <h3>Hot pink on the pedestal</h3>
+        </div>
+      </div>
+      <div class="marble-side-stack">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" alt="Detail look 1" />
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Detail look 2" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO 4: ÉTOILE & CO. DARK EDITORIAL -->
+  <section class="etoile-wrap" id="etoileSection">
+    <nav class="etoile-nav">
+      <div class="etoile-logo">✦<br />ÉTOILE &amp; CO.</div>
+      <div class="etoile-links">
+        <a href="#catalogSection">COLLECTIONS</a>
+        <a href="#pinkSection">MAISON</a>
+        <a href="#marbleSection">JOURNAL</a>
+        <a href="#etoileSection">CONTACT</a>
+      </div>
+    </nav>
+    <div class="etoile-hero">
+      <div>
+        <h2>AVANT-GARDE<br />ELEGANCE</h2>
+        <p>Discover the new collection of timeless, structured luxury. Crafted for modern editorial presence.</p>
+        <button class="etoile-outline-btn" id="etoileExploreBtn">EXPLORE COLLECTION</button>
+      </div>
+      <div class="etoile-img-box">
+        <img id="etoileImg" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=80" alt="Avant-garde black coat" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE-OUT CART DRAWER (PHOTO 1 STYLE) -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-head">
+      <strong>Cart (<span id="drawerCount">2</span>)</strong>
+      <button id="closeCartBtn" style="background:none;border:none;font-size:22px;cursor:pointer;">&times;</button>
+    </div>
+    <div class="cart-promo">Congratulations! You're eligible for free shipping</div>
+    <div class="cart-body" id="cartItemsContainer"></div>
+    <div class="cart-foot">
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$216.00</strong>
+      </div>
+      <div style="font-size:11px;color:#6b6e76;margin-top:4px;">Taxes included</div>
+      <div class="cart-foot-btns">
+        <button class="btn-light" id="viewCartBtn">View Cart</button>
+        <button class="btn-dark" id="checkoutBtn">Checkout</button>
+      </div>
     </div>
   </aside>
 
   <script>
-    // आप यहाँ अपनी background-removed PNG/WebP मॉडल इमेज URLs भी सीधे डाल सकते हैं
-    const looksCatalog = [
+    const PRODUCTS = [
       {
-        id: 1,
-        category: "Streetwear",
-        subtitle: "Relaxed knit, baggy denim & low sneakers",
-        modelUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
-        items: [
-          {
-            id: "m1",
-            pin: "1",
-            x: 50,
-            y: 34,
-            type: "Top / Knit",
-            name: "Heavy Ribbed Crew Sweater",
-            price: 2199,
-            img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m2",
-            pin: "2",
-            x: 50,
-            y: 63,
-            type: "Denim",
-            name: "Loose Baggy Wash Jean",
-            price: 2699,
-            img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m3",
-            pin: "3",
-            x: 50,
-            y: 89,
-            type: "Shoes",
-            name: "Court Retro Low Sneaker",
-            price: 3299,
-            img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=300&q=80"
-          }
-        ]
+        id: "p1",
+        title: "High-Rise Boyfriend Jeans",
+        cat: "Bottoms",
+        price: 96,
+        size: "28",
+        color: "Aquamarine",
+        img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"
       },
       {
-        id: 2,
-        category: "Essentials",
-        subtitle: "Boxy tee, pleated trouser & runner shoes",
-        modelUrl: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80",
-        items: [
-          {
-            id: "m4",
-            pin: "1",
-            x: 50,
-            y: 34,
-            type: "T-Shirt",
-            name: "Boxy Heavyweight Tee",
-            price: 1299,
-            img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m5",
-            pin: "2",
-            x: 50,
-            y: 63,
-            type: "Trouser",
-            name: "Pleated Straight Trouser",
-            price: 2499,
-            img: "https://images.unsplash.com/photo-1594633312681-425c7b8d7725?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m6",
-            pin: "3",
-            x: 50,
-            y: 89,
-            type: "Shoes",
-            name: "Suede Runner Sneaker",
-            price: 3499,
-            img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=300&q=80"
-          }
-        ]
+        id: "p2",
+        title: "Hot Pink Crop Jacket",
+        cat: "Tops",
+        price: 120,
+        size: "S",
+        color: "Pink",
+        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
       },
       {
-        id: 3,
-        category: "Streetwear",
-        subtitle: "Utility shirt, cargo pants & everyday shoes",
-        modelUrl: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
-        items: [
-          {
-            id: "m7",
-            pin: "1",
-            x: 50,
-            y: 34,
-            type: "Shirt",
-            name: "Structured Utility Shirt",
-            price: 2399,
-            img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m8",
-            pin: "2",
-            x: 50,
-            y: 63,
-            type: "Cargo",
-            name: "Relaxed Ripstop Cargo",
-            price: 2599,
-            img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=300&q=80"
-          },
-          {
-            id: "m9",
-            pin: "3",
-            x: 50,
-            y: 89,
-            type: "Shoes",
-            name: "Low Profile Street Shoe",
-            price: 2999,
-            img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=300&q=80"
-          }
-        ]
+        id: "p3",
+        title: "Crisp Poplin Button Shirt",
+        cat: "Tops",
+        price: 121,
+        size: "M",
+        color: "White",
+        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "p4",
+        title: "Sheer Sleeve Bodysuit",
+        cat: "Dresses",
+        price: 121,
+        size: "S",
+        color: "Black",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "p5",
+        title: "Ochre Utility Jumpsuit",
+        cat: "Dresses",
+        price: 121,
+        size: "M",
+        color: "Ochre",
+        img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
-    let filteredLooks = [...looksCatalog];
-    let idx = 0;
-    let bag = [];
-    let hideTimer = null;
+    let cart = [
+      { ...PRODUCTS[0], qty: 1 },
+      { ...PRODUCTS[1], qty: 1 }
+    ];
 
-    function formatINR(n) {
-      return "₹" + Number(n || 0).toLocaleString("en-IN");
-    }
+    let activeCat = "All";
+    let onlyUnder125 = false;
+    let searchTerm = "";
 
-    // iPhone Glass Tap Effect anywhere
-    document.addEventListener("pointerdown", (e) => {
-      const el = document.createElement("span");
-      el.className = "vd-glass-ripple";
-      el.style.left = `${e.clientX}px`;
-      el.style.top = `${e.clientY}px`;
-      document.body.appendChild(el);
-      el.addEventListener("animationend", () => el.remove(), { once: true });
-    }, { passive: true });
+    const blissGrid = document.getElementById("blissGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartBackdrop");
 
-    function filterLooks(cat, btn) {
-      document.querySelectorAll(".vd-tabs button").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      filteredLooks = cat === "all"
-        ? [...looksCatalog]
-        : looksCatalog.filter(l => l.category === cat);
-      idx = 0;
-      renderView();
-    }
+    function renderGrid() {
+      const filtered = PRODUCTS.filter((item) => {
+        const matchCat = activeCat === "All" || item.cat === activeCat || activeCat === "New collection";
+        const matchSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchPrice = !onlyUnder125 || item.price <= 121;
+        return matchCat && matchSearch && matchPrice;
+      });
 
-    function renderView() {
-      const stage = document.getElementById("vdStage");
-      const dots = document.getElementById("vdDots");
-      const total = filteredLooks.length;
+      const listToShow = filtered.length ? filtered : PRODUCTS;
 
-      document.getElementById("vdCounter").textContent = `0${idx + 1} / 0${total}`;
-
-      stage.innerHTML = filteredLooks.map((look, i) => {
-        const prev = (idx - 1 + total) % total;
-        const next = (idx + 1) % total;
-
-        let stateClass = "is-far";
-        let clickAction = "";
-        if (i === idx) stateClass = "is-center";
-        else if (i === prev) { stateClass = "is-left"; clickAction = `onclick="prevLook()"`; }
-        else if (i === next) { stateClass = "is-right"; clickAction = `onclick="nextLook()"`; }
-
-        const pins = i === idx
-          ? look.items.map(it => `
-              <button
-                class="vd-pin"
-                id="vd-pin-${it.id}"
-                style="left:${it.x}%;top:${it.y}%;"
-                onclick="event.stopPropagation(); focusRow('${it.id}')"
-              >
-                ${it.pin}
-                <span class="vd-pin-tip">${it.name}</span>
+      blissGrid.innerHTML = listToShow.map((item, idx) => {
+        const isFeaturedBuy = idx === 2;
+        return `
+          <article class="bliss-card">
+            <div class="bliss-media">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="bliss-card-bar">
+              <button class="bliss-arrow-btn" onclick="addToCart('${item.id}')" title="Quick Add">↗</button>
+              <button class="bliss-buy-pill ${isFeaturedBuy ? "featured" : ""}" onclick="addToCart('${item.id}')">
+                <span>Buy Now</span>
+                ${isFeaturedBuy ? "<span>↗</span>" : ""}
               </button>
-            `).join("")
-          : "";
-
-        return `
-          <div class="vd-model-cutout ${stateClass}" ${clickAction}>
-            <img class="cutout-person" src="${look.modelUrl}" alt="${look.subtitle}" loading="lazy" />
-            ${pins}
-          </div>
+              <span class="bliss-price-tag">$${item.price}</span>
+            </div>
+          </article>
         `;
       }).join("");
-
-      dots.innerHTML = filteredLooks.map((_, i) => `
-        <button class="vd-dot ${i === idx ? "active" : ""}" onclick="goLook(${i})"></button>
-      `).join("");
-
-      renderSidebar();
     }
 
-    function renderSidebar() {
-      const look = filteredLooks[idx];
-      document.getElementById("vdSubtitle").textContent = look.subtitle;
-      const list = document.getElementById("vdList");
-
-      let sum = 0;
-      list.innerHTML = look.items.map(it => {
-        sum += it.price;
-        return `
-          <div class="vd-row" id="vd-row-${it.id}" onmouseenter="markPin('${it.id}', true)" onmouseleave="markPin('${it.id}', false)">
-            <div class="vd-thumb">
-              <img src="${it.img}" alt="${it.name}" loading="lazy" />
-            </div>
-            <div class="vd-meta">
-              <div class="vd-cat">${it.type}</div>
-              <div class="vd-name">${it.name}</div>
-              <div class="vd-price">${formatINR(it.price)}</div>
-            </div>
-            <button class="vd-add" onclick="dropToBag('${it.id}', this)" title="Add to VIBEDROP bag">+</button>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("vdLookTotal").textContent = formatINR(sum);
+    function addToCart(id) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      syncCart();
+      openCart();
     }
 
-    function markPin(id, active) {
-      const pin = document.getElementById(`vd-pin-${id}`);
-      if (pin) pin.classList.toggle("active", active);
+    function changeQty(id, delta) {
+      const idx = cart.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      syncCart();
     }
 
-    function focusRow(id) {
-      document.querySelectorAll(".vd-row").forEach(r => r.classList.remove("focused"));
-      document.querySelectorAll(".vd-pin").forEach(p => p.classList.remove("active"));
-      const row = document.getElementById(`vd-row-${id}`);
-      const pin = document.getElementById(`vd-pin-${id}`);
-      if (row) row.classList.add("focused");
-      if (pin) pin.classList.add("active");
+    function removeItem(id) {
+      cart = cart.filter((c) => c.id !== id);
+      syncCart();
     }
 
-    function nextLook() {
-      idx = (idx + 1) % filteredLooks.length;
-      renderView();
-    }
+    function syncCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-    function prevLook() {
-      idx = (idx - 1 + filteredLooks.length) % filteredLooks.length;
-      renderView();
-    }
+      document.getElementById("topCartCount").textContent = count;
+      document.getElementById("marbleCartCount").textContent = count;
+      document.getElementById("drawerCount").textContent = count;
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
 
-    function goLook(i) {
-      idx = i;
-      renderView();
-    }
-
-    function findItemById(id) {
-      for (const l of looksCatalog) {
-        const hit = l.items.find(x => x.id === id);
-        if (hit) return hit;
-      }
-      return null;
-    }
-
-    function dropToBag(id, btnEl) {
-      const item = findItemById(id);
-      if (!item) return;
-
-      clearTimeout(hideTimer);
-      const miniBag = document.getElementById("vdMiniBag");
-      document.getElementById("vdMiniLabel").textContent = item.name;
-
-      miniBag.classList.remove("hide-side");
-      miniBag.classList.add("show");
-
-      const r = btnEl ? btnEl.getBoundingClientRect() : {
-        left: window.innerWidth / 2,
-        top: window.innerHeight / 2,
-        width: 34,
-        height: 34
-      };
-
-      const startX = r.left + r.width / 2;
-      const startY = r.top + r.height / 2;
-
-      const flyer = document.createElement("div");
-      flyer.className = "vd-flyer";
-      flyer.style.left = (startX - 10) + "px";
-      flyer.style.top = (startY - 10) + "px";
-      flyer.style.width = "20px";
-      flyer.style.height = "20px";
-      flyer.style.transform = "scale(0.4) rotate(-14deg)";
-      flyer.innerHTML = `<img src="${item.img}" alt="${item.name}" />`;
-      document.body.appendChild(flyer);
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          flyer.style.left = (startX - 24) + "px";
-          flyer.style.top = (startY - 44) + "px";
-          flyer.style.width = "48px";
-          flyer.style.height = "48px";
-          flyer.style.transform = "scale(1.08) rotate(6deg)";
-        });
-      });
-
-      setTimeout(() => {
-        const br = miniBag.getBoundingClientRect();
-        flyer.style.left = ((br.left + 20) || (window.innerWidth / 2)) + "px";
-        flyer.style.top = ((br.top + 6) || (window.innerHeight - 40)) + "px";
-        flyer.style.width = "28px";
-        flyer.style.height = "28px";
-        flyer.style.transform = "scale(0.5) rotate(-18deg)";
-        flyer.style.opacity = "0.75";
-      }, 220);
-
-      setTimeout(() => {
-        flyer.remove();
-        addItemToCart(item);
-
-        miniBag.classList.add("bump");
-        setTimeout(() => miniBag.classList.remove("bump"), 260);
-
-        hideTimer = setTimeout(() => {
-          if (!document.getElementById("vdDrawer").classList.contains("open")) {
-            miniBag.classList.add("hide-side");
-            setTimeout(() => {
-              if (miniBag.classList.contains("hide-side")) {
-                miniBag.classList.remove("show", "hide-side");
-              }
-            }, 560);
-          }
-        }, 1550);
-      }, 860);
-    }
-
-    function addFullLook() {
-      const look = filteredLooks[idx];
-      const btn = document.getElementById("vdFullBtn");
-      look.items.forEach((it, i) => {
-        setTimeout(() => dropToBag(it.id, i === 0 ? btn : null), i * 920);
-      });
-    }
-
-    function addItemToCart(item) {
-      const found = bag.find(x => x.id === item.id);
-      if (found) found.qty += 1;
-      else bag.push({ ...item, qty: 1 });
-      updateBag();
-    }
-
-    function changeQty(i, d) {
-      if (!bag[i]) return;
-      bag[i].qty += d;
-      if (bag[i].qty <= 0) bag.splice(i, 1);
-      updateBag();
-    }
-
-    function updateBag() {
-      const qty = bag.reduce((s, x) => s + x.qty, 0);
-      const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
-
-      document.getElementById("vdTopCount").textContent = qty;
-      document.getElementById("vdMiniBadge").textContent = qty;
-      document.getElementById("vdDrawerTotal").textContent = formatINR(total);
-
-      const list = document.getElementById("vdDrawerList");
-      if (!bag.length) {
-        list.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:24px;font-size:13px;">Your VIBEDROP bag is empty.</p>`;
+      const container = document.getElementById("cartItemsContainer");
+      if (!cart.length) {
+        container.innerHTML = `<p style="text-align:center;color:#6b6e76;padding:24px 0;font-size:13px;">Your cart is empty.</p>`;
         return;
       }
 
-      list.innerHTML = bag.map((it, i) => `
-        <div class="vd-cart-item">
-          <div class="vd-cart-item-left">
-            <img src="${it.img}" alt="${it.name}" />
-            <div style="min-width:0;">
-              <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name}</div>
-              <div style="font-size:11px;color:var(--muted);">${formatINR(it.price)}</div>
+      container.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.title}" />
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <strong style="font-size:12.5px;">${item.title}</strong>
+              <span style="font-size:12.5px;font-weight:700;">$${(item.price * item.qty).toFixed(2)}</span>
             </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button style="width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;" onclick="changeQty(${i}, -1)">-</button>
-            <span style="font-size:12px;font-weight:700;min-width:14px;text-align:center;">${it.qty}</span>
-            <button style="width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;" onclick="changeQty(${i}, 1)">+</button>
+            <div style="font-size:11px;color:#6b6e76;margin-top:3px;">Size: ${item.size}</div>
+            <div style="font-size:11px;color:#6b6e76;">Color: ${item.color}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="qty-box">
+                <button onclick="changeQty('${item.id}', -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty('${item.id}', 1)">+</button>
+              </div>
+              <button onclick="removeItem('${item.id}')" style="background:none;border:none;font-size:11px;text-decoration:underline;color:#6b6e76;cursor:pointer;margin-top:8px;">Remove</button>
+            </div>
           </div>
         </div>
       `).join("");
     }
 
     function openCart() {
-      clearTimeout(hideTimer);
-      document.getElementById("vdMiniBag").classList.remove("show", "hide-side");
-      document.getElementById("vdDrawerBg").classList.add("open");
-      document.getElementById("vdDrawer").classList.add("open");
+      cartDrawer.classList.add("open");
+      cartBackdrop.classList.add("open");
     }
 
     function closeCart() {
-      document.getElementById("vdDrawerBg").classList.remove("open");
-      document.getElementById("vdDrawer").classList.remove("open");
+      cartDrawer.classList.remove("open");
+      cartBackdrop.classList.remove("open");
     }
 
-    function checkoutDemo() {
-      if (!bag.length) {
-        alert("Bag is empty!");
-        return;
-      }
-      const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
-      alert("VIBEDROP Checkout Demo — Total: " + formatINR(total));
-    }
+    document.getElementById("openCartTop").addEventListener("click", openCart);
+    document.getElementById("openCartMarble").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
 
-    renderView();
-    updateBag();
-  </script>
-</body>
-</html>
-<!-- ==================== LINE 1215+ NEW MODULE START ==================== -->
-<!-- VIBEDROP Glass Lookbook + Clean White Characters + Rising Colorful Bag -->
-<style id="vd-line-1215-style">
-  #vd-1215-root {
-    --vd-glass: rgba(255, 255, 255, 0.78);
-    --vd-glass-strong: rgba(255, 255, 255, 0.94);
-    --vd-glass-border: rgba(255, 255, 255, 0.9);
-    --vd-ink: #111111;
-    --vd-muted: #66666b;
-    --vd-line: rgba(17, 17, 17, 0.09);
-    --vd-ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
-    --vd-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    max-width: 1320px;
-    margin: 36px auto 110px;
-    padding: 0 20px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    color: var(--vd-ink);
-  }
+    document.getElementById("viewCartBtn").addEventListener("click", () => {
+      const totalItems = cart.reduce((s, x) => s + x.qty, 0);
+      alert(`Bag Summary: ${totalItems} item(s) ready.`);
+    });
 
-  .vd-1215-ripple {
-    position: fixed;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99999;
-    transform: translate(-50%, -50%) scale(0.2);
-    background: radial-gradient(
-      circle at 30% 30%,
-      rgba(255, 255, 255, 0.96),
-      rgba(255, 255, 255, 0.35) 60%,
-      rgba(255, 255, 255, 0.05) 100%
-    );
-    backdrop-filter: blur(10px) saturate(170%);
-    -webkit-backdrop-filter: blur(10px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    animation: vd1215RippleAnim 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      alert(`Checkout Preview — Subtotal: $${subtotal.toFixed(2)}`);
+    });
 
-  @keyframes vd1215RippleAnim {
-    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
-    55% { opacity: 0.75; transform: translate(-50%, -50%) scale(2.7); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(3.8); }
-  }
+    document.querySelectorAll("#genderPills .bliss-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#genderPills .bliss-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGrid();
+      });
+    });
 
-  .vd-1215-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 0.85fr;
-    gap: 22px;
-    align-items: start;
-  }
+    document.querySelectorAll("#catTabs .bliss-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catTabs .bliss-cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderGrid();
+      });
+    });
 
-  @media (max-width: 960px) {
-    .vd-1215-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+    document.getElementById("blissSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderGrid();
+    });
 
-  .vd-1215-glass-card {
-    background: var(--vd-glass);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid var(--vd-glass-border);
-    border-radius: 26px;
-    padding: 20px;
-    box-shadow:
-      0 18px 42px rgba(0, 0, 0, 0.045),
-      inset 0 1px 1px rgba(255, 255, 255, 0.95);
-  }
+    document.getElementById("toggleSaleChip").addEventListener("click", (e) => {
+      onlyUnder125 = !onlyUnder125;
+      e.target.textContent = onlyUnder125 ? "Filter: Under $125 ✓" : "Filter: All Items";
+      renderGrid();
+    });
 
-  .vd-1215-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .vd-1215-head h2 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .vd-1215-head p {
-    font-size: 12px;
-    color: var(--vd-muted);
-    margin-top: 2px;
-  }
-
-  .vd-1215-nav {
-    display: flex;
-    gap: 8px;
-  }
-
-  .vd-1215-circle-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--vd-glass-border);
-    background: var(--vd-glass-strong);
-    color: var(--vd-ink);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s var(--vd-ease-liquid), background 0.2s ease, color 0.2s ease;
-  }
-
-  .vd-1215-circle-btn:hover {
-    background: var(--vd-ink);
-    color: #ffffff;
-    transform: scale(1.06);
-  }
-
-  /* Pure White Stage for Standing Characters */
-  .vd-1215-white-stage {
-    position: relative;
-    height: 460px;
-    border-radius: 20px;
-    background: #ffffff;
-    border: 1px solid rgba(17, 17, 17, 0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  @media (max-width: 600px) {
-    .vd-1215-white-stage {
-      height: 390px;
-    }
-  }
-
-  .vd-1215-char-wrap {
-    width: 240px;
-    height: 420px;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.6s var(--vd-ease-liquid), opacity 0.4s ease;
-  }
-
-  .vd-1215-pin {
-    position: absolute;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    color: var(--vd-ink);
-    border: 1.5px solid rgba(17, 17, 17, 0.22);
-    font-size: 12px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-    transition: transform 0.3s var(--vd-ease-liquid), background 0.2s ease, color 0.2s ease;
-  }
-
-  .vd-1215-pin:hover,
-  .vd-1215-pin.active {
-    transform: translate(-50%, -50%) scale(1.16);
-    background: var(--vd-ink);
-    color: #ffffff;
-  }
-
-  .vd-1215-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
-    font-size: 12px;
-    color: var(--vd-muted);
-  }
-
-  .vd-1215-items {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .vd-1215-row {
-    display: grid;
-    grid-template-columns: 48px 1fr 34px;
-    gap: 12px;
-    align-items: center;
-    padding: 9px;
-    border-radius: 16px;
-    background: var(--vd-glass-strong);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-    transition: transform 0.28s var(--vd-ease-liquid), border-color 0.2s ease;
-  }
-
-  .vd-1215-row.highlight {
-    border-color: var(--vd-ink);
-    transform: translateX(3px);
-  }
-
-  .vd-1215-plus {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--vd-line);
-    background: #ffffff;
-    color: var(--vd-ink);
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: transform 0.3s var(--vd-ease-spring), background 0.2s ease, color 0.2s ease;
-  }
-
-  .vd-1215-plus:hover {
-    background: var(--vd-ink);
-    color: #ffffff;
-    transform: scale(1.1);
-  }
-
-  /* Small Colorful VIBEDROP Bag that rises & slides off-side */
-  .vd-1215-mini-bag {
-    position: fixed;
-    left: 50%;
-    bottom: 18px;
-    z-index: 9990;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px 8px 10px;
-    border-radius: 999px;
-    background: linear-gradient(125deg, #ff4d4d 0%, #ff8a00 48%, #7b2cbf 100%);
-    color: #ffffff;
-    border: 1.5px solid rgba(255, 255, 255, 0.72);
-    box-shadow: 0 14px 32px rgba(123, 44, 191, 0.34);
-    cursor: pointer;
-    transform: translate(115vw, 12px) scale(0.84);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-  }
-
-  .vd-1215-mini-bag.is-shown {
-    transform: translate(-50%, 0) scale(1);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .vd-1215-mini-bag.is-hidden-side {
-    transform: translate(125vw, 6px) scale(0.85);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.56s cubic-bezier(0.36, 0, 0.66, -0.2), opacity 0.35s ease;
-  }
-
-  .vd-1215-mini-bag.is-bump {
-    transform: translate(-50%, -4px) scale(1.08);
-  }
-
-  .vd-1215-flyer {
-    position: fixed;
-    z-index: 9996;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 2px solid #ff8a00;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    transition:
-      left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      top 0.62s cubic-bezier(0.32, 0, 0.24, 1),
-      width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.62s ease;
-  }
-
-  .vd-1215-drawer {
-    position: fixed;
-    right: 18px;
-    bottom: 78px;
-    width: min(92vw, 340px);
-    max-height: 62vh;
-    overflow-y: auto;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(22px) saturate(170%);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
-    padding: 15px;
-    z-index: 9993;
-    display: none;
-  }
-
-  .vd-1215-drawer.open {
-    display: block;
-  }
-</style>
-
-<section id="vd-1215-root" aria-label="VIBEDROP Glass Character Lookbook">
-  <div class="vd-1215-grid">
-    <div class="vd-1215-glass-card">
-      <div class="vd-1215-head">
-        <div>
-          <h2>Shop the look.</h2>
-          <p>Clean white stage • Standing characters • Tap + to drop into VIBEDROP bag</p>
-        </div>
-        <div class="vd-1215-nav">
-          <button class="vd-1215-circle-btn" type="button" id="vd1215Prev" aria-label="Previous">&#8592;</button>
-          <button class="vd-1215-circle-btn" type="button" id="vd1215Next" aria-label="Next">&#8594;</button>
-        </div>
-      </div>
-
-      <div class="vd-1215-white-stage" id="vd1215Stage"></div>
-
-      <div class="vd-1215-foot">
-        <span id="vd1215Counter">01 / 03</span>
-        <button type="button" id="vd1215OpenBagBtn" style="background:none;border:none;font-weight:700;color:#111111;cursor:pointer;">
-          Bag (<span id="vd1215TopCount">0</span>)
-        </button>
-      </div>
-    </div>
-
-    <aside class="vd-1215-glass-card">
-      <div style="padding-bottom:12px;border-bottom:1px solid rgba(17,17,17,0.08);margin-bottom:14px;">
-        <h3 style="font-size:17px;font-weight:700;">Complete the look</h3>
-        <p id="vd1215Sub" style="font-size:12px;color:#66666b;margin-top:2px;">Character 01 • Sweater, denim &amp; sneakers</p>
-      </div>
-      <div class="vd-1215-items" id="vd1215List"></div>
-    </aside>
-  </div>
-</section>
-
-<div class="vd-1215-mini-bag" id="vd1215MiniBag" title="Open VIBEDROP Bag">
-  <span style="font-size:15px;">🛍️</span>
-  <div style="display:flex;flex-direction:column;line-height:1.15;">
-    <span style="font-size:9px;font-weight:900;letter-spacing:0.14em;">VIBEDROP</span>
-    <span id="vd1215BagLabel" style="font-size:11px;font-weight:700;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Added</span>
-  </div>
-  <span id="vd1215BagBadge" style="background:#ffffff;color:#111111;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;">0</span>
-</div>
-
-<div class="vd-1215-drawer" id="vd1215Drawer">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(17,17,17,0.08);margin-bottom:10px;">
-    <strong style="font-size:14px;">VIBEDROP Bag</strong>
-    <button type="button" id="vd1215CloseBagBtn" style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
-  </div>
-  <div id="vd1215DrawerList" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
-  <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(17,17,17,0.08);display:flex;justify-content:space-between;align-items:center;font-size:13px;">
-    <span>Total</span>
-    <strong id="vd1215DrawerTotal">₹0</strong>
-  </div>
-</div>
-
-<script id="vd-line-1215-script">
-  (function () {
-    document.addEventListener("pointerdown", function (e) {
-      const r = document.createElement("span");
-      r.className = "vd-1215-ripple";
-      r.style.left = e.clientX + "px";
-      r.style.top = e.clientY + "px";
-      document.body.appendChild(r);
-      r.addEventListener("animationend", function () { r.remove(); }, { once: true });
-    }, { passive: true });
-
-    function charSvg(type) {
-      if (type === 1) {
-        return `
-          <svg class="vd-1215-char-wrap" viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">
-            <rect width="240" height="420" fill="#ffffff"/>
-            <ellipse cx="120" cy="396" rx="44" ry="5" fill="#f0f0ed"/>
-            <circle cx="120" cy="64" r="22" fill="#e6b89c"/>
-            <path d="M98 60 C98 39, 142 39, 142 60 C138 50, 102 50, 98 60 Z" fill="#1e1e24"/>
-            <circle cx="113" cy="65" r="2" fill="#1e1e24"/>
-            <circle cx="127" cy="65" r="2" fill="#1e1e24"/>
-            <path d="M88 94 Q120 84 152 94 L162 205 L78 205 Z" fill="#2c2f38"/>
-            <path d="M88 96 L64 185 L78 190 L96 122" fill="#2c2f38"/>
-            <path d="M152 96 L176 185 L162 190 L144 122" fill="#2c2f38"/>
-            <path d="M82 205 L158 205 L152 356 L124 356 L120 250 L116 356 L88 356 Z" fill="#4b6587"/>
-            <rect x="76" y="356" width="42" height="36" rx="7" fill="#18181b"/>
-            <rect x="122" y="356" width="42" height="36" rx="7" fill="#18181b"/>
-          </svg>
-        `;
-      }
-      if (type === 2) {
-        return `
-          <svg class="vd-1215-char-wrap" viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">
-            <rect width="240" height="420" fill="#ffffff"/>
-            <ellipse cx="120" cy="396" rx="44" ry="5" fill="#f0f0ed"/>
-            <circle cx="120" cy="64" r="22" fill="#d9a07b"/>
-            <path d="M97 62 C96 36, 144 36, 143 62 C136 47, 104 47, 97 62 Z" fill="#16161a"/>
-            <circle cx="113" cy="65" r="2" fill="#16161a"/>
-            <circle cx="127" cy="65" r="2" fill="#16161a"/>
-            <path d="M90 94 L150 94 L158 205 L82 205 Z" fill="#c85a32"/>
-            <path d="M90 96 L68 182 L81 186 L98 120" fill="#c85a32"/>
-            <path d="M150 96 L172 182 L159 186 L142 120" fill="#c85a32"/>
-            <path d="M84 205 L156 205 L150 356 L124 356 L120 252 L116 356 L90 356 Z" fill="#23252d"/>
-            <rect x="78" y="356" width="40" height="36" rx="7" fill="#3b2f2f"/>
-            <rect x="122" y="356" width="40" height="36" rx="7" fill="#3b2f2f"/>
-          </svg>
-        `;
-      }
-      return `
-        <svg class="vd-1215-char-wrap" viewBox="0 0 240 420" xmlns="http://www.w3.org/2000/svg">
-          <rect width="240" height="420" fill="#ffffff"/>
-          <ellipse cx="120" cy="396" rx="44" ry="5" fill="#f0f0ed"/>
-          <circle cx="120" cy="64" r="22" fill="#e8be9e"/>
-          <path d="M98 58 C100 37, 140 37, 142 58 C134 48, 106 48, 98 58 Z" fill="#252429"/>
-          <circle cx="113" cy="65" r="2" fill="#252429"/>
-          <circle cx="127" cy="65" r="2" fill="#252429"/>
-          <path d="M88 94 L152 94 L160 205 L80 205 Z" fill="#2b6cb0"/>
-          <path d="M88 96 L65 184 L79 188 L96 122" fill="#2b6cb0"/>
-          <path d="M152 96 L175 184 L161 188 L144 122" fill="#2b6cb0"/>
-          <path d="M82 205 L158 205 L153 356 L124 356 L120 254 L116 356 L87 356 Z" fill="#3a3d45"/>
-          <rect x="76" y="356" width="42" height="36" rx="7" fill="#111111"/>
-          <rect x="122" y="356" width="42" height="36" rx="7" fill="#111111"/>
-        </svg>
-      `;
-    }
-
-    function itemBoxSvg(color, code) {
-      return `
-        <svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="34" height="34" rx="9" fill="${color}" stroke="#111111" stroke-width="1.4"/>
-          <text x="19" y="22" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${code}</text>
-        </svg>
-      `;
-    }
-
-    const looks = [
-      {
-        sub: "Character 01 • Sweater, denim & sneakers",
-        type: 1,
-        items: [
-          { id: "l1", pin: "1", x: 50, y: 36, name: "Charcoal Knit Sweater", price: 2199, color: "#2c2f38", code: "TOP" },
-          { id: "l2", pin: "2", x: 50, y: 65, name: "Wide Slate Denim", price: 2699, color: "#4b6587", code: "PANT" },
-          { id: "l3", pin: "3", x: 50, y: 90, name: "Street Low Sneakers", price: 3299, color: "#18181b", code: "SHOE" }
-        ]
-      },
-      {
-        sub: "Character 02 • Shirt, trouser & shoes",
-        type: 2,
-        items: [
-          { id: "l4", pin: "1", x: 50, y: 36, name: "Terracotta Button Shirt", price: 1899, color: "#c85a32", code: "SHRT" },
-          { id: "l5", pin: "2", x: 50, y: 65, name: "Relaxed Dark Trouser", price: 2499, color: "#23252d", code: "TRSR" },
-          { id: "l6", pin: "3", x: 50, y: 90, name: "Classic Suede Shoes", price: 2999, color: "#3b2f2f", code: "SHOE" }
-        ]
-      },
-      {
-        sub: "Character 03 • Tee, cargo & sneakers",
-        type: 3,
-        items: [
-          { id: "l7", pin: "1", x: 50, y: 36, name: "Cobalt Boxy Tee", price: 1299, color: "#2b6cb0", code: "TEE" },
-          { id: "l8", pin: "2", x: 50, y: 65, name: "Utility Cargo Pants", price: 2599, color: "#3a3d45", code: "CRGO" },
-          { id: "l9", pin: "3", x: 50, y: 90, name: "Runner Sneakers", price: 3199, color: "#111111", code: "SHOE" }
-        ]
-      }
+    const pinkModels = [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80"
     ];
+    let pinkIdx = 0;
+    document.getElementById("pinkArrowBtn").addEventListener("click", () => {
+      pinkIdx = (pinkIdx + 1) % pinkModels.length;
+      document.getElementById("pinkHeroImg").src = pinkModels[pinkIdx];
+    });
+    document.getElementById("pinkShopBtn").addEventListener("click", () => addToCart("p2"));
 
-    let cur = 0;
-    let bagItems = [];
-    let bagTimer = null;
+    const etoileLooks = [
+      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80"
+    ];
+    let etoileIdx = 0;
+    document.getElementById("etoileExploreBtn").addEventListener("click", () => {
+      etoileIdx = (etoileIdx + 1) % etoileLooks.length;
+      document.getElementById("etoileImg").src = etoileLooks[etoileIdx];
+    });
 
-    const stage = document.getElementById("vd1215Stage");
-    const list = document.getElementById("vd1215List");
-    const counter = document.getElementById("vd1215Counter");
-    const sub = document.getElementById("vd1215Sub");
-    const miniBag = document.getElementById("vd1215MiniBag");
-    const bagLabel = document.getElementById("vd1215BagLabel");
-    const bagBadge = document.getElementById("vd1215BagBadge");
-    const topCount = document.getElementById("vd1215TopCount");
-    const drawer = document.getElementById("vd1215Drawer");
-    const drawerList = document.getElementById("vd1215DrawerList");
-    const drawerTotal = document.getElementById("vd1215DrawerTotal");
+    /* ==================== ENTRY ANIMATION: CLOTHES SURROUND -> DISSOLVE INTO GRAINS ==================== */
+    (function runClothesToGrainEntry() {
+      const curtain = document.getElementById("entryCurtain");
+      const ring = document.getElementById("garmentRing");
+      const tag = document.getElementById("entryTag");
+      const canvas = document.getElementById("grainCanvas");
+      const ctx = canvas.getContext("2d");
 
-    function render() {
-      const look = looks[cur];
-      counter.textContent = `0${cur + 1} / 0${looks.length}`;
-      sub.textContent = look.sub;
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
 
-      const pinsHtml = look.items.map(it => `
-        <button class="vd-1215-pin" type="button" data-pin-id="${it.id}" style="left:${it.x}%;top:${it.y}%;">${it.pin}</button>
-      `).join("");
+      const offsets = [
+        { tx: "-34vw", ty: "-24vh", rot: "-14deg" },
+        { tx: "0vw",   ty: "-28vh", rot: "5deg" },
+        { tx: "34vw",  ty: "-24vh", rot: "13deg" },
+        { tx: "-38vw", ty: "2vh",   rot: "-9deg" },
+        { tx: "38vw",  ty: "2vh",   rot: "10deg" },
+        { tx: "-32vw", ty: "25vh",  rot: "-12deg" },
+        { tx: "0vw",   ty: "28vh",  rot: "-4deg" },
+        { tx: "32vw",  ty: "25vh",  rot: "14deg" }
+      ];
 
-      stage.innerHTML = `<div style="position:relative;width:240px;height:420px;display:flex;align-items:center;justify-content:center;">${charSvg(look.type)}${pinsHtml}</div>`;
+      const cardEls = offsets.map((pos, i) => {
+        const card = document.createElement("div");
+        card.className = "garment-card";
+        card.style.setProperty("--tx", pos.tx);
+        card.style.setProperty("--ty", pos.ty);
+        card.style.setProperty("--rot", pos.rot);
+        card.style.transitionDelay = `${i * 45}ms`;
+        card.innerHTML = `<img src="${PRODUCTS[i % PRODUCTS.length].img}" alt="Garment" />`;
+        ring.appendChild(card);
+        return card;
+      });
 
-      list.innerHTML = look.items.map((it, idx) => `
-        <div class="vd-1215-row" data-row-id="${it.id}">
-          <div>${itemBoxSvg(it.color, it.code)}</div>
-          <div style="min-width:0;">
-            <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name}</div>
-            <div style="font-size:11.5px;color:#66666b;">₹${it.price.toLocaleString("en-IN")}</div>
-          </div>
-          <button class="vd-1215-plus" type="button" data-item-idx="${idx}">+</button>
-        </div>
-      `).join("");
-    }
+      const grains = [];
+      const grainColors = ["#ffffff", "#f6b8c6", "#e8edf2", "#f3c6cf", "#d4d4d8"];
 
-    function syncBag() {
-      const qty = bagItems.reduce((s, x) => s + x.qty, 0);
-      const amt = bagItems.reduce((s, x) => s + x.price * x.qty, 0);
-      bagBadge.textContent = qty;
-      topCount.textContent = qty;
-      drawerTotal.textContent = "₹" + amt.toLocaleString("en-IN");
+      function spawnGrainsFromCards() {
+        cardEls.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
 
-      if (!bagItems.length) {
-        drawerList.innerHTML = `<div style="text-align:center;color:#66666b;padding:12px 0;">VIBEDROP bag is empty</div>`;
-        return;
+          for (let g = 0; g < 36; g++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1.6 + Math.random() * 5.2;
+            grains.push({
+              x: cx + (Math.random() - 0.5) * rect.width * 0.7,
+              y: cy + (Math.random() - 0.5) * rect.height * 0.7,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.8,
+              size: 1.6 + Math.random() * 2.8,
+              alpha: 1,
+              decay: 0.016 + Math.random() * 0.014,
+              color: grainColors[Math.floor(Math.random() * grainColors.length)]
+            });
+          }
+        });
       }
 
-      drawerList.innerHTML = bagItems.map((it, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid rgba(17,17,17,0.08);background:#ffffff;">
-          <span><strong>${it.name}</strong> × ${it.qty}</span>
-          <span>₹${(it.price * it.qty).toLocaleString("en-IN")} <button type="button" data-rm="${i}" style="background:none;border:none;color:#b91c1c;font-weight:700;cursor:pointer;margin-left:4px;">×</button></span>
-        </div>
-      `).join("");
-    }
+      let rafId = null;
+      function animateGrains() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = grains.length - 1; i >= 0; i--) {
+          const p = grains[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06; // subtle gravity on fine grains
+          p.alpha -= p.decay;
 
-    list.addEventListener("click", function (e) {
-      const btn = e.target.closest(".vd-1215-plus");
-      if (!btn) return;
-      const itemIdx = Number(btn.getAttribute("data-item-idx"));
-      const item = looks[cur].items[itemIdx];
-      if (!item) return;
+          if (p.alpha <= 0) {
+            grains.splice(i, 1);
+            continue;
+          }
 
-      clearTimeout(bagTimer);
-      miniBag.classList.remove("is-hidden-side");
-      miniBag.classList.add("is-shown");
-      bagLabel.textContent = item.name;
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
 
-      const r = btn.getBoundingClientRect();
-      const flyer = document.createElement("div");
-      flyer.className = "vd-1215-flyer";
-      flyer.style.left = (r.left + r.width / 2 - 12) + "px";
-      flyer.style.top = (r.top + r.height / 2 - 12) + "px";
-      flyer.innerHTML = itemBoxSvg(item.color, item.code);
-      document.body.appendChild(flyer);
+        if (grains.length > 0) {
+          rafId = requestAnimationFrame(animateGrains);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(rafId);
+        }
+      }
 
+      // Step 1: Clothes surround the display
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          flyer.style.left = (r.left + r.width / 2 - 18) + "px";
-          flyer.style.top = (r.top - 26) + "px";
-          flyer.style.transform = "scale(1.12)";
+          cardEls.forEach((c) => c.classList.add("surround"));
         });
       });
 
+      // Step 2: Dissolve clothes into small fine grains & glide smoothly away
       setTimeout(() => {
-        const br = miniBag.getBoundingClientRect();
-        flyer.style.left = ((br.left + 18) || (window.innerWidth / 2)) + "px";
-        flyer.style.top = ((br.top + 6) || (window.innerHeight - 40)) + "px";
-        flyer.style.width = "24px";
-        flyer.style.height = "24px";
-        flyer.style.transform = "scale(0.55) rotate(-15deg)";
-        flyer.style.opacity = "0.75";
-      }, 210);
+        spawnGrainsFromCards();
+        animateGrains();
+        tag.classList.add("fade");
+        cardEls.forEach((c) => c.classList.add("scatter-out"));
+      }, 920);
 
+      // Step 3: Reveal the full website smoothly
       setTimeout(() => {
-        flyer.remove();
-        const found = bagItems.find(x => x.id === item.id);
-        if (found) found.qty += 1;
-        else bagItems.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-        syncBag();
+        curtain.classList.add("done");
+      }, 1220);
+    })();
 
-        miniBag.classList.add("is-bump");
-        setTimeout(() => miniBag.classList.remove("is-bump"), 250);
-
-        bagTimer = setTimeout(() => {
-          if (!drawer.classList.contains("open")) {
-            miniBag.classList.add("is-hidden-side");
-            setTimeout(() => {
-              if (miniBag.classList.contains("is-hidden-side")) {
-                miniBag.classList.remove("is-shown", "is-hidden-side");
-              }
-            }, 560);
-          }
-        }, 1500);
-      }, 840);
-    });
-
-    stage.addEventListener("click", function (e) {
-      const pin = e.target.closest(".vd-1215-pin");
-      if (!pin) return;
-      const id = pin.getAttribute("data-pin-id");
-      document.querySelectorAll("#vd-1215-root .vd-1215-pin").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll("#vd-1215-root .vd-1215-row").forEach(rw => rw.classList.remove("highlight"));
-      pin.classList.add("active");
-      const targetRow = document.querySelector(`#vd-1215-root .vd-1215-row[data-row-id="${id}"]`);
-      if (targetRow) targetRow.classList.add("highlight");
-    });
-
-    drawerList.addEventListener("click", function (e) {
-      const rm = e.target.closest("[data-rm]");
-      if (!rm) return;
-      bagItems.splice(Number(rm.getAttribute("data-rm")), 1);
-      syncBag();
-    });
-
-    document.getElementById("vd1215Prev").addEventListener("click", function () {
-      cur = (cur - 1 + looks.length) % looks.length;
-      render();
-    });
-
-    document.getElementById("vd1215Next").addEventListener("click", function () {
-      cur = (cur + 1) % looks.length;
-      render();
-    });
-
-    function setDrawer(open) {
-      drawer.classList.toggle("open", open);
-    }
-
-    miniBag.addEventListener("click", () => setDrawer(true));
-    document.getElementById("vd1215OpenBagBtn").addEventListener("click", () => setDrawer(true));
-    document.getElementById("vd1215CloseBagBtn").addEventListener("click", () => setDrawer(false));
-
-    render();
-    syncBag();
-  })();
-</script>
-<!-- ==================== LINE 1846+ NEW MODULE START ==================== -->
-<!-- VIBEDROP Attractive Colors + Cool Visual Effects Add-on -->
-<style id="vd-line-1846-style">
-  #vd-1846-showcase {
-    --vd-a1: #ff4d6d;
-    --vd-a2: #ff9e00;
-    --vd-a3: #7b2cbf;
-    --vd-a4: #00bbf9;
-    position: relative;
-    max-width: 1320px;
-    margin: 34px auto 110px;
-    padding: 24px;
-    border-radius: 28px;
-    background:
-      radial-gradient(circle at 10% 15%, rgba(255, 77, 109, 0.14), transparent 42%),
-      radial-gradient(circle at 90% 20%, rgba(123, 44, 191, 0.14), transparent 45%),
-      radial-gradient(circle at 50% 95%, rgba(0, 187, 249, 0.13), transparent 48%),
-      rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(22px) saturate(175%);
-    -webkit-backdrop-filter: blur(22px) saturate(175%);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow:
-      0 20px 50px rgba(17, 17, 17, 0.06),
-      inset 0 1px 1px rgba(255, 255, 255, 0.96);
-    overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    color: #111111;
-  }
-
-  .vd-1846-aurora {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    filter: blur(65px);
-    opacity: 0.42;
-    pointer-events: none;
-    z-index: 0;
-    animation: vd1846Float 9s ease-in-out infinite alternate;
-  }
-
-  .vd-1846-aurora.one {
-    top: -90px;
-    left: -70px;
-    background: linear-gradient(135deg, var(--vd-a1), var(--vd-a2));
-  }
-
-  .vd-1846-aurora.two {
-    bottom: -110px;
-    right: -70px;
-    background: linear-gradient(135deg, var(--vd-a3), var(--vd-a4));
-    animation-delay: -4s;
-  }
-
-  @keyframes vd1846Float {
-    0% { transform: translate(0px, 0px) scale(1); }
-    100% { transform: translate(28px, -22px) scale(1.12); }
-  }
-
-  .vd-1846-inner {
-    position: relative;
-    z-index: 2;
-  }
-
-  .vd-1846-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
-  }
-
-  .vd-1846-title-wrap h2 {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    background: linear-gradient(110deg, #111111 10%, var(--vd-a1) 52%, var(--vd-a3) 95%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .vd-1846-title-wrap p {
-    font-size: 12.5px;
-    color: #55555c;
-    margin-top: 3px;
-  }
-
-  .vd-1846-vibe-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.78);
-    padding: 6px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(17, 17, 17, 0.08);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
-  }
-
-  .vd-1846-vibe-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .vd-1846-vibe-dot:hover,
-  .vd-1846-vibe-dot.active {
-    transform: scale(1.22);
-    outline: 2px solid #111111;
-    outline-offset: 1px;
-  }
-
-  .vd-1846-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  @media (max-width: 900px) {
-    .vd-1846-cards {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .vd-1846-card {
-    position: relative;
-    border-radius: 22px;
-    padding: 18px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
-    transition:
-      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow: hidden;
-  }
-
-  .vd-1846-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 22px;
-    padding: 1.5px;
-    background: linear-gradient(135deg, var(--vd-a1), var(--vd-a2), var(--vd-a3), var(--vd-a4));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.45;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-
-  .vd-1846-card:hover {
-    transform: translateY(-6px) scale(1.015);
-    box-shadow: 0 22px 42px rgba(123, 44, 191, 0.14);
-  }
-
-  .vd-1846-card:hover::before {
-    opacity: 1;
-  }
-
-  .vd-1846-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 999px;
-    color: #ffffff;
-    background: linear-gradient(120deg, var(--vd-a1), var(--vd-a3));
-    box-shadow: 0 6px 14px rgba(255, 77, 109, 0.25);
-  }
-
-  .vd-1846-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-top: 12px;
-    color: #111111;
-  }
-
-  .vd-1846-card p {
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #5b5b63;
-    margin-top: 5px;
-  }
-
-  .vd-1846-pulse-btn {
-    margin-top: 14px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: none;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    background: linear-gradient(120deg, var(--vd-a1), var(--vd-a2), var(--vd-a3));
-    background-size: 200% 200%;
-    box-shadow: 0 8px 20px rgba(123, 44, 191, 0.24);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-position 0.5s ease;
-  }
-
-  .vd-1846-pulse-btn:hover {
-    transform: translateY(-2px) scale(1.03);
-    background-position: 100% 50%;
-  }
-
-  .vd-1846-spark {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99998;
-    animation: vd1846SparkBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  @keyframes vd1846SparkBurst {
-    0% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(0.4);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3);
-    }
-  }
-</style>
-
-<section id="vd-1846-showcase" aria-label="VIBEDROP Colorful Glow & Effects">
-  <div class="vd-1846-aurora one"></div>
-  <div class="vd-1846-aurora two"></div>
-
-  <div class="vd-1846-inner">
-    <div class="vd-1846-top">
-      <div class="vd-1846-title-wrap">
-        <h2>VIBEDROP Color &amp; Motion Studio</h2>
-        <p>Vibrant glass aura, color vibe switcher &amp; interactive burst effects</p>
-      </div>
-
-      <div class="vd-1846-vibe-bar" title="Switch Color Vibe">
-        <span style="font-size:11px;font-weight:700;color:#44444a;margin-right:2px;">Vibe:</span>
-        <button class="vd-1846-vibe-dot active" type="button" data-vibe="sunset" style="background:linear-gradient(135deg,#ff4d6d,#ff9e00);" aria-label="Sunset Vibe"></button>
-        <button class="vd-1846-vibe-dot" type="button" data-vibe="violet" style="background:linear-gradient(135deg,#7b2cbf,#00bbf9);" aria-label="Violet Vibe"></button>
-        <button class="vd-1846-vibe-dot" type="button" data-vibe="mint" style="background:linear-gradient(135deg,#06d6a0,#118ab2);" aria-label="Mint Vibe"></button>
-      </div>
-    </div>
-
-    <div class="vd-1846-cards">
-      <article class="vd-1846-card">
-        <span class="vd-1846-badge">✨ Aura Glass</span>
-        <h3>Luminous Depth Cards</h3>
-        <p>Soft gradient borders and frosted glass layers give every look card a rich, modern showroom feel.</p>
-        <button class="vd-1846-pulse-btn" type="button" data-burst-btn="true">Trigger Color Burst</button>
-      </article>
-
-      <article class="vd-1846-card">
-        <span class="vd-1846-badge">🌈 Dynamic Palette</span>
-        <h3>Instant Color Moods</h3>
-        <p>Switch accent gradients anytime with the top-right color dots to match your campaign or mood.</p>
-        <button class="vd-1846-pulse-btn" type="button" data-burst-btn="true">Sparkle Effect</button>
-      </article>
-
-      <article class="vd-1846-card">
-        <span class="vd-1846-badge">⚡ Fluid Motion</span>
-        <h3>Smooth Lift &amp; Glow</h3>
-        <p>Gentle hover elevation and micro-sparks make interactive elements feel alive without slowing down.</p>
-        <button class="vd-1846-pulse-btn" type="button" data-burst-btn="true">Pulse Glow</button>
-      </article>
-    </div>
-  </div>
-</section>
-
-<script id="vd-line-1846-script">
-  (function () {
-    const root = document.getElementById("vd-1846-showcase");
-    if (!root) return;
-
-    const vibes = {
-      sunset: { a1: "#ff4d6d", a2: "#ff9e00", a3: "#7b2cbf", a4: "#ff758f" },
-      violet: { a1: "#7b2cbf", a2: "#3a86ff", a3: "#00bbf9", a4: "#f15bb5" },
-      mint:   { a1: "#06d6a0", a2: "#00bbf9", a3: "#118ab2", a4: "#ffd166" }
-    };
-
-    let activeColors = vibes.sunset;
-
-    root.querySelectorAll(".vd-1846-vibe-dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const key = dot.getAttribute("data-vibe");
-        const chosen = vibes[key];
-        if (!chosen) return;
-        activeColors = chosen;
-
-        root.style.setProperty("--vd-a1", chosen.a1);
-        root.style.setProperty("--vd-a2", chosen.a2);
-        root.style.setProperty("--vd-a3", chosen.a3);
-        root.style.setProperty("--vd-a4", chosen.a4);
-
-        root.querySelectorAll(".vd-1846-vibe-dot").forEach((d) => d.classList.remove("active"));
-        dot.classList.add("active");
-      });
-    });
-
-    function spawnSparks(x, y) {
-      const palette = [activeColors.a1, activeColors.a2, activeColors.a3, activeColors.a4];
-      for (let i = 0; i < 12; i++) {
-        const angle = (Math.PI * 2 * i) / 12;
-        const dist = 36 + Math.random() * 28;
-        const spark = document.createElement("span");
-        spark.className = "vd-1846-spark";
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-        spark.style.background = palette[i % palette.length];
-        spark.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-        spark.style.setProperty("--dy", Math.sin(angle) * dist + "px");
-        document.body.appendChild(spark);
-        spark.addEventListener("animationend", () => spark.remove(), { once: true });
-      }
-    }
-
-    root.querySelectorAll("[data-burst-btn='true']").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        spawnSparks(e.clientX, e.clientY);
-      });
-    });
-  })();
-</script>
-<!-- ==================== LINE 1846+ NEW MODULE END ==================== -->
+    renderGrid();
+    syncCart();
+  </script>
+</body>
+</html>
