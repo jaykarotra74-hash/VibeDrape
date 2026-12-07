@@ -3063,3 +3063,305 @@
   </script>
 </body>
 </html>
+<!-- Bottom Bag Rise & Item Drop Module -->
+<div class="vd-bottom-dock" id="vdBottomDock" aria-live="polite">
+  <div class="vd-dock-left">
+    <div class="vd-bag-pocket" id="vdBagPocket">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 7h12l1 13H5L6 7z"></path>
+        <path d="M9 7a3 3 0 0 1 6 0"></path>
+      </svg>
+      <span class="vd-bag-pill-count" id="vdDockCount">0</span>
+    </div>
+    <div class="vd-dock-meta">
+      <div class="vd-dock-status" id="vdDockStatus">Bag Ready</div>
+      <div class="vd-dock-item-name" id="vdDockLastItem">Select an item to drop in</div>
+      <div class="vd-dock-subtotal" id="vdDockSubtotal">Cart Total: $0.00</div>
+    </div>
+  </div>
+  <div class="vd-dock-actions">
+    <button class="vd-open-cart-btn" type="button" id="vdOpenSheetBtn">View Cart</button>
+    <button class="vd-dismiss-dock-btn" type="button" id="vdHideDockBtn" title="Hide bag bar">&times;</button>
+  </div>
+</div>
+
+<!-- Cart Sheet Drawer -->
+<div class="vd-cart-overlay" id="vdCartOverlay"></div>
+<aside class="vd-cart-sheet" id="vdCartSheet" aria-label="Shopping Cart">
+  <div class="vd-cart-top">
+    <div>
+      <strong style="font-size:15px;">Your Shopping Bag</strong>
+      <div style="font-size:11px;color:#6b6b6b;">Shoes, Tees &amp; Shirts added via bag drop</div>
+    </div>
+    <button type="button" id="vdCloseSheetBtn" style="background:none;border:none;font-size:22px;cursor:pointer;">&times;</button>
+  </div>
+  <div class="vd-cart-items" id="vdCartItemsList"></div>
+  <div class="vd-cart-foot">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+      <span>Subtotal</span>
+      <strong id="vdCartGrandTotal">$0.00</strong>
+    </div>
+    <button class="vd-checkout-btn" type="button" id="vdCheckoutAction">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<script id="vibe-bottom-bag-drop-script">
+  (function () {
+    const dock = document.getElementById("vdBottomDock");
+    const pocket = document.getElementById("vdBagPocket");
+    const countBadge = document.getElementById("vdDockCount");
+    const statusText = document.getElementById("vdDockStatus");
+    const lastItemText = document.getElementById("vdDockLastItem");
+    const subtotalText = document.getElementById("vdDockSubtotal");
+    const openSheetBtn = document.getElementById("vdOpenSheetBtn");
+    const hideDockBtn = document.getElementById("vdHideDockBtn");
+    const overlay = document.getElementById("vdCartOverlay");
+    const sheet = document.getElementById("vdCartSheet");
+    const closeSheetBtn = document.getElementById("vdCloseSheetBtn");
+    const itemsListEl = document.getElementById("vdCartItemsList");
+    const grandTotalEl = document.getElementById("vdCartGrandTotal");
+    const checkoutBtn = document.getElementById("vdCheckoutAction");
+
+    let vdCart = [];
+    let hideTimeout = null;
+
+    function formatMoney(num) {
+      const hasExistingINR = typeof formatINR === "function" || document.body.innerText.includes("₹");
+      if (hasExistingINR) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN");
+      }
+      return "$" + Number(num || 0).toFixed(2);
+    }
+
+    function parsePriceFromText(raw) {
+      if (!raw) return 99;
+      const cleaned = String(raw).replace(/[^0-9.]/g, "");
+      const val = parseFloat(cleaned);
+      return Number.isFinite(val) && val > 0 ? val : 99;
+    }
+
+    function extractProductDetails(buttonEl) {
+      // 1. Check data attributes if provided on button
+      let name = buttonEl.getAttribute("data-name") || "";
+      let priceRaw = buttonEl.getAttribute("data-price") || "";
+      let imgSrc = buttonEl.getAttribute("data-image") || "";
+
+      // 2. Check inside existing looksData if activeIndex exists
+      if ((!name || !priceRaw || !imgSrc) && typeof looks !== "undefined" && Array.isArray(looks)) {
+        const currentLook = looks[typeof activeIndex === "number" ? activeIndex : 0];
+        if (currentLook && Array.isArray(currentLook.pieces)) {
+          const card = buttonEl.closest(".piece-card");
+          if (card && card.id && card.id.startsWith("card-")) {
+            const pieceId = card.id.replace("card-", "");
+            const found = currentLook.pieces.find(p => p.id === pieceId);
+            if (found) {
+              name = name || found.name;
+              priceRaw = priceRaw || found.price;
+              imgSrc = imgSrc || found.thumb;
+            }
+          }
+        }
+      }
+
+      // 3. Fallback to nearest product container in DOM
+      const container = buttonEl.closest(".piece-card, .look-item, .card, .product-card, article, li");
+      if (container) {
+        if (!name) {
+          const titleEl = container.querySelector(".piece-name, .item-title, .card-title, h3, h4");
+          if (titleEl) name = titleEl.textContent.trim();
+        }
+        if (!priceRaw) {
+          const priceEl = container.querySelector(".piece-price, .item-price, .price");
+          if (priceEl) priceRaw = priceEl.textContent.trim();
+        }
+        if (!imgSrc) {
+          const imgEl = container.querySelector("img");
+          if (imgEl && imgEl.src) imgSrc = imgEl.src;
+        }
+      }
+
+      if (!name) name = "Featured Apparel Item";
+      const price = parsePriceFromText(priceRaw);
+
+      return {
+        id: name + "_" + price,
+        name,
+        price,
+        image: imgSrc,
+        qty: 1
+      };
+    }
+
+    function addToVdCart(product) {
+      const existing = vdCart.find(item => item.id === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        vdCart.push({ ...product, qty: 1 });
+      }
+      renderVdCart();
+    }
+
+    function changeQty(index, delta) {
+      if (!vdCart[index]) return;
+      vdCart[index].qty += delta;
+      if (vdCart[index].qty <= 0) {
+        vdCart.splice(index, 1);
+      }
+      renderVdCart();
+    }
+
+    function renderVdCart() {
+      const totalItems = vdCart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = vdCart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      countBadge.textContent = totalItems;
+      subtotalText.textContent = "Cart Total: " + formatMoney(totalAmount);
+      grandTotalEl.textContent = formatMoney(totalAmount);
+
+      // Sync existing badge if present on page
+      const legacyBadge = document.getElementById("bagBadge") || document.getElementById("bagCount");
+      if (legacyBadge) {
+        legacyBadge.textContent = totalItems;
+      }
+
+      if (!vdCart.length) {
+        itemsListEl.innerHTML = `<p style="color:#6b6b6b;text-align:center;padding:24px 0;font-size:13px;">Your bag is empty. Click any + button on a shoe, tee, or shirt.</p>`;
+        return;
+      }
+
+      itemsListEl.innerHTML = vdCart.map((item, idx) => `
+        <div class="vd-cart-row">
+          <div class="vd-cart-row-left">
+            ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+              <div style="font-size:11px;color:#6b6b6b;">${formatMoney(item.price)} each</div>
+            </div>
+          </div>
+          <div class="vd-qty-controls">
+            <button class="vd-qty-btn" type="button" onclick="window.__vdChangeQty(${idx}, -1)">-</button>
+            <span style="font-size:12px;font-weight:700;min-width:16px;text-align:center;">${item.qty}</span>
+            <button class="vd-qty-btn" type="button" onclick="window.__vdChangeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.__vdChangeQty = changeQty;
+
+    function triggerBagRiseAndDrop(sourceEl, product) {
+      clearTimeout(hideTimeout);
+
+      // Step 1: Bring bottom bag up smoothly
+      dock.classList.add("is-visible");
+      statusText.textContent = "Item Dropping Into Bag...";
+      lastItemText.textContent = product.name;
+
+      const rect = sourceEl ? sourceEl.getBoundingClientRect() : {
+        left: window.innerWidth / 2,
+        top: window.innerHeight / 2,
+        width: 30,
+        height: 30
+      };
+
+      // Step 2: Create flying product element at clicked position
+      const flyer = document.createElement("div");
+      flyer.className = "vd-flying-product";
+      flyer.style.left = (rect.left + rect.width / 2 - 33) + "px";
+      flyer.style.top = (rect.top + rect.height / 2 - 33) + "px";
+      flyer.style.transform = "scale(1) rotate(0deg)";
+
+      if (product.image) {
+        flyer.innerHTML = `<img src="${product.image}" alt="${product.name}">`;
+      } else {
+        flyer.innerHTML = `<div class="vd-flying-fallback">+ ${product.name.slice(0, 12)}</div>`;
+      }
+
+      document.body.appendChild(flyer);
+
+      // Step 3: Fly into the bottom bag pocket after brief beat so dock is risen
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const pocketRect = pocket.getBoundingClientRect();
+          const targetX = pocketRect.left + pocketRect.width / 2 - 18;
+          const targetY = pocketRect.top + pocketRect.height / 2 - 18;
+
+          flyer.style.left = targetX + "px";
+          flyer.style.top = targetY + "px";
+          flyer.style.width = "36px";
+          flyer.style.height = "36px";
+          flyer.style.transform = "scale(0.65) rotate(-14deg)";
+          flyer.style.opacity = "0.85";
+        });
+      });
+
+      // Step 4: Drop inside bag, bounce pocket, add ripple & update cart
+      setTimeout(() => {
+        flyer.remove();
+
+        addToVdCart(product);
+        statusText.textContent = "Added To Cart";
+
+        dock.classList.add("is-catching");
+        countBadge.classList.add("pop");
+
+        const ripple = document.createElement("span");
+        ripple.className = "vd-bag-ripple";
+        pocket.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+
+        setTimeout(() => {
+          dock.classList.remove("is-catching");
+          countBadge.classList.remove("pop");
+        }, 320);
+
+        hideTimeout = setTimeout(() => {
+          if (!sheet.classList.contains("open")) {
+            dock.classList.remove("is-visible");
+          }
+        }, 3800);
+      }, 690);
+    }
+
+    // Listen for clicks on '+' buttons across the page
+    document.addEventListener("click", function (e) {
+      const trigger = e.target.closest(
+        ".plus-btn, .add-single-btn, [data-bag-drop]"
+      );
+      if (!trigger) return;
+
+      const product = extractProductDetails(trigger);
+      triggerBagRiseAndDrop(trigger, product);
+    });
+
+    openSheetBtn.addEventListener("click", function () {
+      overlay.classList.add("open");
+      sheet.classList.add("open");
+    });
+
+    function closeCartSheet() {
+      overlay.classList.remove("open");
+      sheet.classList.remove("open");
+    }
+
+    closeSheetBtn.addEventListener("click", closeCartSheet);
+    overlay.addEventListener("click", closeCartSheet);
+
+    hideDockBtn.addEventListener("click", function () {
+      dock.classList.remove("is-visible");
+    });
+
+    checkoutBtn.addEventListener("click", function () {
+      if (!vdCart.length) {
+        alert("Your bag is empty.");
+        return;
+      }
+      const total = vdCart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      alert("Cart ready for checkout (" + vdCart.length + " item types, Total: " + formatMoney(total) + ")");
+    });
+
+    renderVdCart();
+  })();
+</script>
+</body>
