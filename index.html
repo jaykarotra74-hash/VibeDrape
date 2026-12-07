@@ -1422,3 +1422,69 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Login</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- Login se pehle -->
+  <div id="loginBox">
+    <h2>Login karein</h2>
+    <div id="googleBtn"></div>
+  </div>
+
+  <!-- Login ke baad -->
+  <div id="userBox" style="display:none">
+    <img id="pic" width="60" style="border-radius:50%">
+    <h3 id="name"></h3>
+    <p id="email"></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+<script>
+const CLIENT_ID = "YOUR_CLIENT_ID.apps.googleusercontent.com";
+
+function parseJwt(token) {
+  const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const json = decodeURIComponent(atob(b64).split('').map(
+    c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+  ).join(''));
+  return JSON.parse(json);
+}
+
+function showUser(user) {
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('userBox').style.display = 'block';
+  document.getElementById('name').textContent = user.name;
+  document.getElementById('email').textContent = user.email;
+  document.getElementById('pic').src = user.picture;
+}
+
+function handleCredential(response) {
+  const user = parseJwt(response.credential);
+  localStorage.setItem('user', JSON.stringify(user));
+  showUser(user);
+}
+
+function logout() {
+  localStorage.removeItem('user');
+  google.accounts.id.disableAutoSelect();
+  location.reload();
+}
+
+window.onload = function () {
+  google.accounts.id.initialize({
+    client_id: CLIENT_ID,
+    callback: handleCredential
+  });
+  google.accounts.id.renderButton(
+    document.getElementById('googleBtn'),
+    { theme: 'outline', size: 'large' }
+  );
+
+  // Refresh karne par login bana rahe
