@@ -3,1328 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIBEDROP — Editorial & Catalog Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Ronaldo — Pixel Night & Particle Canvas</title>
   <style>
-    :root {
-      --bg-bliss: #e8edf2;
-      --surface: #ffffff;
-      --ink: #111111;
-      --muted: #6b6e76;
-      --line: rgba(17, 17, 17, 0.09);
-      --pink-a: #f6b8c6;
-      --pink-b: #f3c6cf;
-      --dark-lux: #0d0d0f;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-bliss);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    /* ==================== ENTRY CURTAIN: CLOTHES SURROUND -> DISSOLVE INTO GRAINS ==================== */
-    #entryCurtain {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: radial-gradient(circle at 50% 45%, #1f1b24 0%, #0b0b0d 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.55s var(--ease-smooth), visibility 0.55s ease;
-    }
-
-    #entryCurtain.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .garment-ring {
-      position: relative;
-      width: min(92vw, 980px);
-      height: min(82vh, 620px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .garment-card {
-      position: absolute;
-      width: 145px;
-      height: 195px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.55);
-      opacity: 0;
-      transition:
-        transform 0.78s var(--ease-smooth),
-        opacity 0.55s ease;
-    }
-
-    .garment-card.surround {
-      opacity: 1;
-      transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1);
-    }
-
-    .garment-card.scatter-out {
-      opacity: 0;
-      transform: translate(calc(var(--tx) * 1.45), calc(var(--ty) * 1.45)) rotate(calc(var(--rot) + 18deg)) scale(0.75);
-      transition:
-        transform 0.48s var(--ease-smooth),
-        opacity 0.36s ease;
-    }
-
-    .garment-card img {
+    html, body {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      background: #07080a;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #d4d8dd;
+    }
+
+    canvas {
       display: block;
-    }
-
-    .entry-center-tag {
-      position: relative;
-      z-index: 5;
-      text-align: center;
-      color: #ffffff;
-      padding: 18px 28px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .entry-center-tag.fade {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-
-    .entry-center-tag span {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-
-    .entry-center-tag strong {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 28px;
-      letter-spacing: 0.08em;
-      font-weight: 500;
-    }
-
-    #grainCanvas {
-      position: fixed;
-      inset: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 10000;
+    }
+
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 10;
+      background: rgba(10, 12, 16, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.5;
       pointer-events: none;
     }
 
-    /* ==================== PHOTO 3: BLISS HEADER & CATALOG ==================== */
-    .bliss-shell {
-      max-width: 1320px;
-      margin: 26px auto 0;
-      background: var(--surface);
-      border-radius: 18px;
-      box-shadow: 0 18px 50px rgba(17, 17, 17, 0.07);
-      overflow: hidden;
-    }
-
-    .bliss-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 28px;
-      border-bottom: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .bliss-brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .bliss-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bliss-pill {
-      border: none;
-      background: #f3f4f6;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .bliss-pill.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    .bliss-actions-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bliss-search {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-      background: #fafafa;
-      font-size: 12px;
-    }
-
-    .bliss-search input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-size: 12px;
-      width: 110px;
-      color: var(--ink);
-    }
-
-    .bliss-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .bliss-cart-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 10px;
-      display: grid;
-      place-items: center;
-    }
-
-    .bliss-subbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 28px;
-      border-bottom: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .bliss-cats {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .bliss-cat-btn {
-      border: none;
-      background: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      padding-bottom: 4px;
-      border-bottom: 2px solid transparent;
-    }
-
-    .bliss-cat-btn.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    .bliss-filter-chip {
-      border: none;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .bliss-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-      padding: 22px 28px 28px;
-    }
-
-    @media (max-width: 1100px) {
-      .bliss-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 680px) {
-      .bliss-grid {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 16px;
-        gap: 12px;
-      }
-    }
-
-    .bliss-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bliss-media {
-      aspect-ratio: 3 / 4.2;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f4f4f4;
-    }
-
-    .bliss-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s var(--ease-smooth);
-    }
-
-    .bliss-card:hover .bliss-media img {
-      transform: scale(1.04);
-    }
-
-    .bliss-card-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .bliss-arrow-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 12px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .bliss-buy-pill {
-      flex: 1;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .bliss-buy-pill.featured {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .bliss-price-tag {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #ffffff;
-      white-space: nowrap;
-    }
-
-    /* ==================== PHOTO 2: MADE TO STAND OUT PINK HERO ==================== */
-    .pink-hero-wrap {
-      max-width: 1320px;
-      margin: 28px auto 0;
-      border-radius: 20px;
-      overflow: hidden;
-      background: linear-gradient(105deg, #f9cfd8 0%, #f5b6c4 52%, #e99ab0 100%);
-      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.08);
-      display: grid;
-      grid-template-columns: 190px 1fr 360px;
-      align-items: center;
-      min-height: 460px;
-      padding: 24px 32px;
-      gap: 20px;
-      position: relative;
-    }
-
-    @media (max-width: 980px) {
-      .pink-hero-wrap {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 28px 20px;
-      }
-    }
-
-    .pink-thumbs {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      align-items: center;
-    }
-
-    @media (max-width: 980px) {
-      .pink-thumbs {
-        flex-direction: row;
-        justify-content: center;
-      }
-    }
-
-    .pink-thumb-card {
-      width: 112px;
-      height: 152px;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 12px 24px rgba(130, 35, 65, 0.16);
-      background: #fff;
-    }
-
-    .pink-thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pink-center h2 {
-      font-size: clamp(34px, 4.6vw, 58px);
-      line-height: 0.98;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      text-shadow: 0 6px 24px rgba(160, 45, 80, 0.2);
-    }
-
-    .pink-center p {
-      margin-top: 14px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 380px;
-    }
-
-    @media (max-width: 980px) {
-      .pink-center p {
-        margin: 12px auto 0;
-      }
-    }
-
-    .pink-cta-row {
-      margin-top: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pink-shop-btn {
-      border: 1.5px solid #ffffff;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .pink-round-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--ink);
+    .hud strong {
       color: #ffffff;
       font-size: 13px;
-      cursor: pointer;
     }
 
-    .pink-model-box {
-      height: 410px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .pink-model-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      display: block;
-    }
-
-    /* ==================== PHOTO 1: MARBLE SPLIT EDITORIAL + SLIDE CART ==================== */
-    .marble-wrap {
-      max-width: 1320px;
-      margin: 28px auto 0;
-      background: var(--surface);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.08);
-    }
-
-    .marble-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 24px;
-      border-bottom: 1px solid var(--line);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .marble-brand {
-      font-size: 14px;
-      letter-spacing: 0.28em;
-      font-weight: 700;
-    }
-
-    .marble-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 0.75fr;
-      min-height: 450px;
-    }
-
-    @media (max-width: 900px) {
-      .marble-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .marble-main-img {
-      position: relative;
-      height: 460px;
-      overflow: hidden;
-    }
-
-    .marble-main-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      display: block;
-    }
-
-    .marble-caption {
-      position: absolute;
-      left: 24px;
-      bottom: 24px;
-      color: #ffffff;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    .marble-caption h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 32px;
-      font-weight: 500;
-    }
-
-    .marble-side-stack {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 6px;
-      padding: 6px;
-      background: #f5f5f5;
-    }
-
-    .marble-side-stack img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Slide Cart Drawer (Photo 1 style) */
-    .cart-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.42);
-      z-index: 900;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
-    }
-
-    .cart-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(100vw, 410px);
-      height: 100vh;
-      background: #ffffff;
-      z-index: 950;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.38s var(--ease-smooth);
-      box-shadow: -16px 0 45px rgba(0, 0, 0, 0.16);
-    }
-
-    .cart-drawer.open {
-      transform: translateX(0);
-    }
-
-    .cart-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cart-promo {
-      background: #f4f4f5;
-      font-size: 11.5px;
-      text-align: center;
-      padding: 8px 14px;
-      color: #333333;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cart-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .cart-item {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cart-item img {
-      width: 64px;
-      height: 82px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      margin-top: 8px;
-    }
-
-    .qty-box button {
-      width: 24px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .qty-box span {
-      padding: 0 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .cart-foot {
-      padding: 16px 20px 22px;
-      border-top: 1px solid var(--line);
-      background: #fafafa;
-    }
-
-    .cart-foot-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .btn-dark {
-      background: var(--ink);
-      color: #ffffff;
-      border: 1px solid var(--ink);
-      padding: 11px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-
-    .btn-light {
-      background: #ffffff;
-      color: var(--ink);
-      border: 1px solid var(--ink);
-      padding: 11px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-
-    /* ==================== PHOTO 4: ÉTOILE & CO. DARK EDITORIAL ==================== */
-    .etoile-wrap {
-      max-width: 1320px;
-      margin: 28px auto 48px;
-      background: var(--dark-lux);
-      color: #ffffff;
-      border-radius: 20px;
-      overflow: hidden;
-      padding: 28px 34px 42px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
-    }
-
-    .etoile-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .etoile-logo {
-      font-family: "Cormorant Garamond", serif;
-      letter-spacing: 0.16em;
-      font-size: 18px;
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .etoile-links {
-      display: flex;
-      gap: 22px;
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .etoile-links a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .etoile-hero {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      align-items: center;
-      gap: 28px;
-    }
-
-    @media (max-width: 860px) {
-      .etoile-hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .etoile-hero h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(34px, 4.4vw, 54px);
-      font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: 0.03em;
-    }
-
-    .etoile-hero p {
-      margin-top: 14px;
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.72);
-      max-width: 390px;
-    }
-
-    .etoile-outline-btn {
-      margin-top: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: transparent;
-      color: #ffffff;
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 12px 22px;
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .etoile-outline-btn:hover {
-      background: #ffffff;
-      color: #0d0d0f;
-    }
-
-    .etoile-img-box {
-      height: 360px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .etoile-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      display: block;
+    .hud span {
+      color: #9aa2ad;
     }
   </style>
 </head>
 <body>
-
-  <!-- Entry Curtain: Clothes surround screen -> scatter into fine grains -->
-  <div id="entryCurtain" aria-hidden="true">
-    <div class="garment-ring" id="garmentRing">
-      <div class="entry-center-tag" id="entryTag">
-        <span>Entering Studio</span>
-        <strong>VIBEDROP</strong>
-      </div>
-    </div>
+  <div class="hud">
+    <strong>ronaldo_matrix.js</strong> <span>• @running 60 fps</span><br />
+    <span id="statsText">sparks: 0 • wind: 2.4 m/s</span>
   </div>
-  <canvas id="grainCanvas"></canvas>
 
-  <!-- PHOTO 3: BLISS CATALOG SHELL -->
-  <section class="bliss-shell" id="catalogSection">
-    <header class="bliss-topbar">
-      <div class="bliss-brand">Bliss</div>
-      <div class="bliss-pills" id="genderPills">
-        <button class="bliss-pill active" data-gender="Woman">Woman</button>
-        <button class="bliss-pill" data-gender="Men">Men</button>
-        <button class="bliss-pill" data-gender="New collection">New collection</button>
-        <button class="bliss-pill" data-gender="Sale">Sale</button>
-      </div>
-      <div class="bliss-actions-right">
-        <label class="bliss-search">
-          <span>🔍</span>
-          <input type="text" id="blissSearch" placeholder="Search" />
-        </label>
-        <button class="bliss-icon-btn" id="openCartTop" title="Cart">
-          🛍️ <span class="bliss-cart-badge" id="topCartCount">2</span>
-        </button>
-        <button class="bliss-icon-btn" title="Saved">♡</button>
-      </div>
-    </header>
-
-    <div class="bliss-subbar">
-      <div class="bliss-cats" id="catTabs">
-        <button class="bliss-cat-btn active" data-cat="All">All</button>
-        <button class="bliss-cat-btn" data-cat="New collection">New collection</button>
-        <button class="bliss-cat-btn" data-cat="Tops">Tops</button>
-        <button class="bliss-cat-btn" data-cat="Bottoms">Bottoms</button>
-        <button class="bliss-cat-btn" data-cat="Dresses">Dresses</button>
-      </div>
-      <button class="bliss-filter-chip" id="toggleSaleChip">Filter: All Items</button>
-    </div>
-
-    <div class="bliss-grid" id="blissGrid"></div>
-  </section>
-
-  <!-- PHOTO 2: PINK HERO ("MADE TO STAND OUT") -->
-  <section class="pink-hero-wrap" id="pinkSection">
-    <div class="pink-thumbs">
-      <div class="pink-thumb-card">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Pink outerwear look" />
-      </div>
-      <div class="pink-thumb-card">
-        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=500&q=80" alt="Statement look" />
-      </div>
-    </div>
-
-    <div class="pink-center">
-      <h2>MADE<br />TO STAND<br />OUT</h2>
-      <p>Bold silhouettes, clean editorial framing, and instant bag drop on every piece.</p>
-      <div class="pink-cta-row">
-        <button class="pink-shop-btn" id="pinkShopBtn">SHOP NOW</button>
-        <button class="pink-round-arrow" id="pinkArrowBtn" aria-label="Next">→</button>
-      </div>
-    </div>
-
-    <div class="pink-model-box">
-      <img id="pinkHeroImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Editorial portrait" />
-    </div>
-  </section>
-
-  <!-- PHOTO 1: MARBLE EDITORIAL SHOWCASE -->
-  <section class="marble-wrap" id="marbleSection">
-    <div class="marble-bar">
-      <span>+1 800 555 0199</span>
-      <span class="marble-brand">MARBLE</span>
-      <button class="bliss-pill" id="openCartMarble">Cart (<span id="marbleCartCount">2</span>)</button>
-    </div>
-    <div class="marble-grid">
-      <div class="marble-main-img">
-        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=1100&q=80" alt="Hot pink blazer look" />
-        <div class="marble-caption">
-          <h3>Hot pink on the pedestal</h3>
-        </div>
-      </div>
-      <div class="marble-side-stack">
-        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" alt="Detail look 1" />
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Detail look 2" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PHOTO 4: ÉTOILE & CO. DARK EDITORIAL -->
-  <section class="etoile-wrap" id="etoileSection">
-    <nav class="etoile-nav">
-      <div class="etoile-logo">✦<br />ÉTOILE &amp; CO.</div>
-      <div class="etoile-links">
-        <a href="#catalogSection">COLLECTIONS</a>
-        <a href="#pinkSection">MAISON</a>
-        <a href="#marbleSection">JOURNAL</a>
-        <a href="#etoileSection">CONTACT</a>
-      </div>
-    </nav>
-    <div class="etoile-hero">
-      <div>
-        <h2>AVANT-GARDE<br />ELEGANCE</h2>
-        <p>Discover the new collection of timeless, structured luxury. Crafted for modern editorial presence.</p>
-        <button class="etoile-outline-btn" id="etoileExploreBtn">EXPLORE COLLECTION</button>
-      </div>
-      <div class="etoile-img-box">
-        <img id="etoileImg" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=80" alt="Avant-garde black coat" />
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE-OUT CART DRAWER (PHOTO 1 STYLE) -->
-  <div class="cart-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
-    <div class="cart-head">
-      <strong>Cart (<span id="drawerCount">2</span>)</strong>
-      <button id="closeCartBtn" style="background:none;border:none;font-size:22px;cursor:pointer;">&times;</button>
-    </div>
-    <div class="cart-promo">Congratulations! You're eligible for free shipping</div>
-    <div class="cart-body" id="cartItemsContainer"></div>
-    <div class="cart-foot">
-      <div style="display:flex;justify-content:space-between;font-size:13px;">
-        <span>Subtotal</span>
-        <strong id="cartSubtotal">$216.00</strong>
-      </div>
-      <div style="font-size:11px;color:#6b6e76;margin-top:4px;">Taxes included</div>
-      <div class="cart-foot-btns">
-        <button class="btn-light" id="viewCartBtn">View Cart</button>
-        <button class="btn-dark" id="checkoutBtn">Checkout</button>
-      </div>
-    </div>
-  </aside>
+  <canvas id="sceneCanvas"></canvas>
 
   <script>
-    const PRODUCTS = [
-      {
-        id: "p1",
-        title: "High-Rise Boyfriend Jeans",
-        cat: "Bottoms",
-        price: 96,
-        size: "28",
-        color: "Aquamarine",
-        img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "p2",
-        title: "Hot Pink Crop Jacket",
-        cat: "Tops",
-        price: 120,
-        size: "S",
-        color: "Pink",
-        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "p3",
-        title: "Crisp Poplin Button Shirt",
-        cat: "Tops",
-        price: 121,
-        size: "M",
-        color: "White",
-        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "p4",
-        title: "Sheer Sleeve Bodysuit",
-        cat: "Dresses",
-        price: 121,
-        size: "S",
-        color: "Black",
-        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: "p5",
-        title: "Ochre Utility Jumpsuit",
-        cat: "Dresses",
-        price: 121,
-        size: "M",
-        color: "Ochre",
-        img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
-      }
-    ];
+    // =========================================================================
+    // YAHAN APNI BACKGROUND-REMOVED RONALDO PHOTO KA URL DAALEIN (PNG / WebP)
+    // Agar khali ("") rakhenge to built-in Ronaldo silhouette par chalega
+    // =========================================================================
+    const RONALDO_IMAGE_URL = "";
 
-    let cart = [
-      { ...PRODUCTS[0], qty: 1 },
-      { ...PRODUCTS[1], qty: 1 }
-    ];
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+    const statsText = document.getElementById("statsText");
 
-    let activeCat = "All";
-    let onlyUnder125 = false;
-    let searchTerm = "";
+    let width = 0;
+    let height = 0;
+    const CELL = 7; // Pixel / dot grid size (video jaisa crisp matrix look)
 
-    const blissGrid = document.getElementById("blissGrid");
-    const cartDrawer = document.getElementById("cartDrawer");
-    const cartBackdrop = document.getElementById("cartBackdrop");
+    // Offscreen canvas for sampling Ronaldo image/silhouette
+    const maskCanvas = document.createElement("canvas");
+    const maskCtx = maskCanvas.getContext("2d");
+    const MASK_W = 120;
+    const MASK_H = 160;
+    maskCanvas.width = MASK_W;
+    maskCanvas.height = MASK_H;
 
-    function renderGrid() {
-      const filtered = PRODUCTS.filter((item) => {
-        const matchCat = activeCat === "All" || item.cat === activeCat || activeCat === "New collection";
-        const matchSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchPrice = !onlyUnder125 || item.price <= 121;
-        return matchCat && matchSearch && matchPrice;
-      });
+    let ronaldoPoints = [];
+    let maskReady = false;
 
-      const listToShow = filtered.length ? filtered : PRODUCTS;
+    function buildRonaldoMaskFromImage(img) {
+      maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+      // Fit image inside mask while keeping aspect ratio
+      const scale = Math.min((MASK_W * 0.78) / img.width, (MASK_H * 0.85) / img.height);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const dx = (MASK_W - drawW) / 2;
+      const dy = MASK_H - drawH - 6;
 
-      blissGrid.innerHTML = listToShow.map((item, idx) => {
-        const isFeaturedBuy = idx === 2;
-        return `
-          <article class="bliss-card">
-            <div class="bliss-media">
-              <img src="${item.img}" alt="${item.title}" loading="lazy" />
-            </div>
-            <div class="bliss-card-bar">
-              <button class="bliss-arrow-btn" onclick="addToCart('${item.id}')" title="Quick Add">↗</button>
-              <button class="bliss-buy-pill ${isFeaturedBuy ? "featured" : ""}" onclick="addToCart('${item.id}')">
-                <span>Buy Now</span>
-                ${isFeaturedBuy ? "<span>↗</span>" : ""}
-              </button>
-              <span class="bliss-price-tag">$${item.price}</span>
-            </div>
-          </article>
-        `;
-      }).join("");
+      maskCtx.drawImage(img, dx, dy, drawW, drawH);
+      extractPointsFromMask();
     }
 
-    function addToCart(id) {
-      const prod = PRODUCTS.find((p) => p.id === id);
-      if (!prod) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...prod, qty: 1 });
-      syncCart();
-      openCart();
+    function buildFallbackRonaldoSilhouette() {
+      maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+      maskCtx.fillStyle = "#ffffff";
+
+      // Head & hair
+      maskCtx.beginPath();
+      maskCtx.arc(60, 34, 12, 0, Math.PI * 2);
+      maskCtx.fill();
+
+      // Shoulders & jersey torso
+      maskCtx.beginPath();
+      maskCtx.moveTo(36, 54);
+      maskCtx.quadraticCurveTo(60, 47, 84, 54);
+      maskCtx.lineTo(80, 96);
+      maskCtx.lineTo(40, 96);
+      maskCtx.closePath();
+      maskCtx.fill();
+
+      // Raised / dynamic celebration arms
+      maskCtx.lineWidth = 8;
+      maskCtx.lineCap = "round";
+      maskCtx.strokeStyle = "#ffffff";
+
+      // Left arm raised slightly
+      maskCtx.beginPath();
+      maskCtx.moveTo(40, 58);
+      maskCtx.lineTo(22, 42);
+      maskCtx.stroke();
+
+      // Right arm angled outward
+      maskCtx.beginPath();
+      maskCtx.moveTo(80, 58);
+      maskCtx.lineTo(99, 74);
+      maskCtx.stroke();
+
+      // Shorts & legs in athletic stance
+      maskCtx.fillStyle = "#ffffff";
+      maskCtx.fillRect(42, 96, 36, 16);
+      maskCtx.fillRect(43, 112, 13, 36);
+      maskCtx.fillRect(64, 112, 13, 36);
+
+      extractPointsFromMask();
     }
 
-    function changeQty(id, delta) {
-      const idx = cart.findIndex((c) => c.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      syncCart();
-    }
+    function extractPointsFromMask() {
+      const data = maskCtx.getImageData(0, 0, MASK_W, MASK_H).data;
+      ronaldoPoints = [];
 
-    function removeItem(id) {
-      cart = cart.filter((c) => c.id !== id);
-      syncCart();
-    }
-
-    function syncCart() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      document.getElementById("topCartCount").textContent = count;
-      document.getElementById("marbleCartCount").textContent = count;
-      document.getElementById("drawerCount").textContent = count;
-      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
-
-      const container = document.getElementById("cartItemsContainer");
-      if (!cart.length) {
-        container.innerHTML = `<p style="text-align:center;color:#6b6e76;padding:24px 0;font-size:13px;">Your cart is empty.</p>`;
-        return;
-      }
-
-      container.innerHTML = cart.map((item) => `
-        <div class="cart-item">
-          <img src="${item.img}" alt="${item.title}" />
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-              <strong style="font-size:12.5px;">${item.title}</strong>
-              <span style="font-size:12.5px;font-weight:700;">$${(item.price * item.qty).toFixed(2)}</span>
-            </div>
-            <div style="font-size:11px;color:#6b6e76;margin-top:3px;">Size: ${item.size}</div>
-            <div style="font-size:11px;color:#6b6e76;">Color: ${item.color}</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div class="qty-box">
-                <button onclick="changeQty('${item.id}', -1)">−</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty('${item.id}', 1)">+</button>
-              </div>
-              <button onclick="removeItem('${item.id}')" style="background:none;border:none;font-size:11px;text-decoration:underline;color:#6b6e76;cursor:pointer;margin-top:8px;">Remove</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openCart() {
-      cartDrawer.classList.add("open");
-      cartBackdrop.classList.add("open");
-    }
-
-    function closeCart() {
-      cartDrawer.classList.remove("open");
-      cartBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("openCartTop").addEventListener("click", openCart);
-    document.getElementById("openCartMarble").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    cartBackdrop.addEventListener("click", closeCart);
-
-    document.getElementById("viewCartBtn").addEventListener("click", () => {
-      const totalItems = cart.reduce((s, x) => s + x.qty, 0);
-      alert(`Bag Summary: ${totalItems} item(s) ready.`);
-    });
-
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      alert(`Checkout Preview — Subtotal: $${subtotal.toFixed(2)}`);
-    });
-
-    document.querySelectorAll("#genderPills .bliss-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#genderPills .bliss-pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderGrid();
-      });
-    });
-
-    document.querySelectorAll("#catTabs .bliss-cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#catTabs .bliss-cat-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        renderGrid();
-      });
-    });
-
-    document.getElementById("blissSearch").addEventListener("input", (e) => {
-      searchTerm = e.target.value;
-      renderGrid();
-    });
-
-    document.getElementById("toggleSaleChip").addEventListener("click", (e) => {
-      onlyUnder125 = !onlyUnder125;
-      e.target.textContent = onlyUnder125 ? "Filter: Under $125 ✓" : "Filter: All Items";
-      renderGrid();
-    });
-
-    const pinkModels = [
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80"
-    ];
-    let pinkIdx = 0;
-    document.getElementById("pinkArrowBtn").addEventListener("click", () => {
-      pinkIdx = (pinkIdx + 1) % pinkModels.length;
-      document.getElementById("pinkHeroImg").src = pinkModels[pinkIdx];
-    });
-    document.getElementById("pinkShopBtn").addEventListener("click", () => addToCart("p2"));
-
-    const etoileLooks = [
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80"
-    ];
-    let etoileIdx = 0;
-    document.getElementById("etoileExploreBtn").addEventListener("click", () => {
-      etoileIdx = (etoileIdx + 1) % etoileLooks.length;
-      document.getElementById("etoileImg").src = etoileLooks[etoileIdx];
-    });
-
-    /* ==================== ENTRY ANIMATION: CLOTHES SURROUND -> DISSOLVE INTO GRAINS ==================== */
-    (function runClothesToGrainEntry() {
-      const curtain = document.getElementById("entryCurtain");
-      const ring = document.getElementById("garmentRing");
-      const tag = document.getElementById("entryTag");
-      const canvas = document.getElementById("grainCanvas");
-      const ctx = canvas.getContext("2d");
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      const offsets = [
-        { tx: "-34vw", ty: "-24vh", rot: "-14deg" },
-        { tx: "0vw",   ty: "-28vh", rot: "5deg" },
-        { tx: "34vw",  ty: "-24vh", rot: "13deg" },
-        { tx: "-38vw", ty: "2vh",   rot: "-9deg" },
-        { tx: "38vw",  ty: "2vh",   rot: "10deg" },
-        { tx: "-32vw", ty: "25vh",  rot: "-12deg" },
-        { tx: "0vw",   ty: "28vh",  rot: "-4deg" },
-        { tx: "32vw",  ty: "25vh",  rot: "14deg" }
-      ];
-
-      const cardEls = offsets.map((pos, i) => {
-        const card = document.createElement("div");
-        card.className = "garment-card";
-        card.style.setProperty("--tx", pos.tx);
-        card.style.setProperty("--ty", pos.ty);
-        card.style.setProperty("--rot", pos.rot);
-        card.style.transitionDelay = `${i * 45}ms`;
-        card.innerHTML = `<img src="${PRODUCTS[i % PRODUCTS.length].img}" alt="Garment" />`;
-        ring.appendChild(card);
-        return card;
-      });
-
-      const grains = [];
-      const grainColors = ["#ffffff", "#f6b8c6", "#e8edf2", "#f3c6cf", "#d4d4d8"];
-
-      function spawnGrainsFromCards() {
-        cardEls.forEach((card) => {
-          const rect = card.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
-
-          for (let g = 0; g < 36; g++) {
-            const angle = Math.random() * Math.PI * 2;
-            const speed = 1.6 + Math.random() * 5.2;
-            grains.push({
-              x: cx + (Math.random() - 0.5) * rect.width * 0.7,
-              y: cy + (Math.random() - 0.5) * rect.height * 0.7,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 0.8,
-              size: 1.6 + Math.random() * 2.8,
-              alpha: 1,
-              decay: 0.016 + Math.random() * 0.014,
-              color: grainColors[Math.floor(Math.random() * grainColors.length)]
+      for (let y = 0; y < MASK_H; y += 2) {
+        for (let x = 0; x < MASK_W; x += 2) {
+          const alpha = data[(y * MASK_W + x) * 4 + 3];
+          if (alpha > 90) {
+            // Normalize coordinates (-0.5 to +0.5 around center, y from -0.55 to +0.45)
+            ronaldoPoints.push({
+              nx: (x / MASK_W) - 0.5,
+              ny: (y / MASK_H) - 0.52,
+              phase: (x * 0.13 + y * 0.19) % (Math.PI * 2),
+              isHighlight: (x + y) % 7 === 0
             });
           }
+        }
+      }
+      maskReady = true;
+    }
+
+    if (RONALDO_IMAGE_URL.trim() !== "") {
+      const ronaldoImg = new Image();
+      ronaldoImg.crossOrigin = "anonymous";
+      ronaldoImg.onload = () => buildRonaldoMaskFromImage(ronaldoImg);
+      ronaldoImg.onerror = () => buildFallbackRonaldoSilhouette();
+      ronaldoImg.src = RONALDO_IMAGE_URL.trim();
+    } else {
+      buildFallbackRonaldoSilhouette();
+    }
+
+    // Floating sparks / fireflies / snow-like grains (video jaisa)
+    const particles = [];
+    const PARTICLE_COUNT = 160;
+
+    function initParticles() {
+      particles.length = 0;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.3) * 0.9,
+          vy: (Math.random() - 0.5) * 0.7 - 0.2,
+          size: Math.random() < 0.35 ? 2 : 1,
+          glow: Math.random() < 0.45,
+          phase: Math.random() * Math.PI * 2
         });
       }
+    }
 
-      let rafId = null;
-      function animateGrains() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = grains.length - 1; i >= 0; i--) {
-          const p = grains[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.06; // subtle gravity on fine grains
-          p.alpha -= p.decay;
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
 
-          if (p.alpha <= 0) {
-            grains.splice(i, 1);
-            continue;
+    window.addEventListener("resize", resize);
+    resize();
+
+    function drawPixelCell(gx, gy, color, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.fillRect(
+        Math.floor(gx / CELL) * CELL,
+        Math.floor(gy / CELL) * CELL,
+        CELL - 1,
+        CELL - 1
+      );
+      ctx.restore();
+    }
+
+    function drawMoon(t) {
+      const moonX = width * 0.66;
+      const moonY = height * 0.25;
+      const radius = Math.min(width, height) * 0.14;
+
+      // Soft radial glow behind moon
+      const grad = ctx.createRadialGradient(moonX, moonY, radius * 0.2, moonX, moonY, radius * 2.1);
+      grad.addColorStop(0, "rgba(255, 240, 195, 0.22)");
+      grad.addColorStop(0.5, "rgba(255, 224, 150, 0.07)");
+      grad.addColorStop(1, "rgba(255, 224, 150, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, radius * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dot-matrix moon disc
+      const step = CELL;
+      for (let y = moonY - radius; y <= moonY + radius; y += step) {
+        for (let x = moonX - radius; x <= moonX + radius; x += step) {
+          const dx = x - moonX;
+          const dy = y - moonY;
+          const dist = Math.hypot(dx, dy);
+          if (dist <= radius) {
+            const edgeFactor = 1 - dist / radius;
+            const shimmer = 0.85 + 0.15 * Math.sin(t * 2 + x * 0.03 + y * 0.03);
+            const alpha = (0.35 + edgeFactor * 0.65) * shimmer;
+            drawPixelCell(x, y, "#f5e3b3", alpha);
           }
-
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        if (grains.length > 0) {
-          rafId = requestAnimationFrame(animateGrains);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          cancelAnimationFrame(rafId);
         }
       }
+    }
 
-      // Step 1: Clothes surround the display
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          cardEls.forEach((c) => c.classList.add("surround"));
-        });
-      });
+    function drawRonaldoMatrix(t) {
+      if (!maskReady) return;
 
-      // Step 2: Dissolve clothes into small fine grains & glide smoothly away
-      setTimeout(() => {
-        spawnGrainsFromCards();
-        animateGrains();
-        tag.classList.add("fade");
-        cardEls.forEach((c) => c.classList.add("scatter-out"));
-      }, 920);
+      const centerX = width * 0.45;
+      const centerY = height * 0.56;
+      const scaleX = Math.min(width * 0.42, 420);
+      const scaleY = Math.min(height * 0.68, 520);
 
-      // Step 3: Reveal the full website smoothly
-      setTimeout(() => {
-        curtain.classList.add("done");
-      }, 1220);
-    })();
+      for (let i = 0; i < ronaldoPoints.length; i++) {
+        const p = ronaldoPoints[i];
+        // Gentle wind sway stronger towards top (head/shoulders)
+        const heightWeight = Math.max(0.1, 0.6 - p.ny);
+        const swayX = Math.sin(t * 1.9 + p.phase) * 7 * heightWeight;
+        const swayY = Math.cos(t * 1.4 + p.phase * 0.7) * 2.5 * heightWeight;
 
-    renderGrid();
-    syncCart();
+        const px = centerX + p.nx * scaleX + swayX;
+        const py = centerY + p.ny * scaleY + swayY;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(t * 3.2 + p.phase);
+        if (p.isHighlight) {
+          drawPixelCell(px, py, "#ffd166", 0.92 * twinkle);
+        } else {
+          drawPixelCell(px, py, "#9be37a", 0.78 * twinkle);
+        }
+      }
+    }
+
+    function updateAndDrawParticles(t) {
+      const wind = 2.1 + Math.sin(t * 0.8) * 0.6;
+
+      for (let i = 0; i < particles.length; i++) {
+        const pt = particles[i];
+        pt.x += pt.vx + wind * 0.35;
+        pt.y += pt.vy + Math.sin(t * 2 + pt.phase) * 0.25;
+
+        if (pt.x > width + 20) pt.x = -10;
+        if (pt.x < -20) pt.x = width + 10;
+        if (pt.y > height + 20) pt.y = -10;
+        if (pt.y < -20) pt.y = height + 10;
+
+        const pulse = 0.45 + 0.55 * Math.sin(t * 4 + pt.phase);
+        const color = pt.glow ? "#ffd27d" : "#dce4ee";
+        drawPixelCell(pt.x, pt.y, color, pulse);
+      }
+
+      statsText.textContent = `sparks: ${particles.length} • wind: ${wind.toFixed(1)} m/s`;
+    }
+
+    let startTime = performance.now();
+
+    function frame(now) {
+      const t = (now - startTime) / 1000;
+
+      // Slight trail fade for smooth motion feel
+      ctx.fillStyle = "rgba(7, 8, 10, 0.38)";
+      ctx.fillRect(0, 0, width, height);
+
+      drawMoon(t);
+      drawRonaldoMatrix(t);
+      updateAndDrawParticles(t);
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
   </script>
 </body>
 </html>
