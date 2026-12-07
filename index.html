@@ -967,3 +967,1026 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeDrop — Shop The Look</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --line: #e5e5e0;
+      --pin-bg: rgba(255, 255, 255, 0.94);
+      --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* iPhone Style Glass Click Effect */
+    .ios-glass-click {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0.25);
+      background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.85),
+        rgba(255, 255, 255, 0.22) 60%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(8px) saturate(160%);
+      -webkit-backdrop-filter: blur(8px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.10),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      animation: iosGlassExpand 0.62s var(--ease-liquid) forwards;
+    }
+
+    @keyframes iosGlassExpand {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.25);
+      }
+      55% {
+        opacity: 0.75;
+        transform: translate(-50%, -50%) scale(2.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.9);
+      }
+    }
+
+    /* Liquid Wave Wipe on Look Switch */
+    .liquid-wipe {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.92), rgba(235, 235, 230, 0.85));
+      clip-path: circle(0% at 50% 50%);
+      opacity: 0;
+    }
+
+    .liquid-wipe.active {
+      animation: liquidRipple 0.72s var(--ease-liquid) forwards;
+    }
+
+    @keyframes liquidRipple {
+      0% {
+        opacity: 0.9;
+        clip-path: circle(0% at 50% 55%);
+      }
+      45% {
+        opacity: 0.75;
+        clip-path: circle(85% at 50% 50%);
+      }
+      100% {
+        opacity: 0;
+        clip-path: circle(135% at 50% 45%);
+      }
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      padding: 0 4%;
+      background: rgba(246, 246, 244, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-hint {
+        display: block;
+      }
+    }
+
+    .bag-trigger {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.35s var(--ease-liquid), border-color 0.25s ease;
+    }
+
+    .bag-trigger:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--ink);
+    }
+
+    .bag-badge {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      transition: transform 0.35s var(--ease-liquid);
+    }
+
+    /* Main Layout */
+    .workspace {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 2rem 4% 3.5rem;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Stage / Carousel */
+    .stage-wrap {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.75rem 1.25rem 1.5rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.03);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.5rem 1.25rem;
+    }
+
+    .look-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, transform 0.4s var(--ease-liquid), color 0.25s ease;
+    }
+
+    .arrow-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .arrow-btn:active {
+      transform: scale(0.92);
+    }
+
+    .carousel-track {
+      position: relative;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #fafafa;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-track {
+        height: 430px;
+      }
+    }
+
+    .look-slide {
+      position: absolute;
+      width: 330px;
+      max-width: 78%;
+      height: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+      transition:
+        transform 0.78s var(--ease-liquid),
+        opacity 0.6s ease,
+        filter 0.6s ease;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 600px) {
+      .look-slide {
+        width: 265px;
+        height: 385px;
+      }
+    }
+
+    .look-slide img.model-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .look-slide.is-active {
+      z-index: 10;
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .look-slide.is-prev {
+      z-index: 5;
+      opacity: 0.42;
+      filter: blur(2.5px);
+      transform: translateX(-76%) scale(0.8);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .look-slide.is-next {
+      z-index: 5;
+      opacity: 0.42;
+      filter: blur(2.5px);
+      transform: translateX(76%) scale(0.8);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .look-slide.is-hidden {
+      z-index: 1;
+      opacity: 0;
+      transform: translateX(0) scale(0.65);
+      pointer-events: none;
+    }
+
+    /* Hotspot Pins with Liquid Pulse */
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      background: var(--pin-bg);
+      color: var(--ink);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      transition: transform 0.4s var(--ease-liquid), background 0.25s ease, color 0.25s ease;
+    }
+
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(17, 17, 17, 0.25);
+      animation: pinLiquidPulse 2.4s var(--ease-liquid) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pinLiquidPulse {
+      0% { transform: scale(0.85); opacity: 0.7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .hotspot:hover,
+    .hotspot.highlighted {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .hotspot-tooltip {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.35rem 0.65rem;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-liquid);
+    }
+
+    .hotspot:hover .hotspot-tooltip,
+    .hotspot.highlighted .hotspot-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Dots Indicator */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #d4d4ce;
+      cursor: pointer;
+      transition: width 0.45s var(--ease-liquid), background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      background: var(--ink);
+    }
+
+    /* Complete The Look Panel */
+    .panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 90px;
+    }
+
+    @media (max-width: 980px) {
+      .panel {
+        position: static;
+      }
+    }
+
+    .panel-header {
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .look-item {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding: 0.65rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fcfcfb;
+      transition: transform 0.38s var(--ease-liquid), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .look-item.active-focus {
+      border-color: var(--ink);
+      background: #f3f3f0;
+      transform: translateX(4px);
+    }
+
+    .look-item img {
+      width: 62px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #eee;
+    }
+
+    .item-meta {
+      min-width: 0;
+    }
+
+    .item-num {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .item-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-price {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    .add-single-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.38s var(--ease-liquid);
+    }
+
+    .add-single-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: scale(1.12);
+    }
+
+    .look-summary {
+      border-top: 1px solid var(--line);
+      padding-top: 1.15rem;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .subtotal-row strong {
+      font-size: 1.1rem;
+    }
+
+    .btn-dark {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.38s var(--ease-liquid);
+    }
+
+    .btn-dark:hover {
+      opacity: 0.94;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark:active {
+      transform: scale(0.98);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.25s ease, transform 0.45s var(--ease-liquid);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Slide-over Bag */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      transition: opacity 0.35s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 80;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.55s var(--ease-liquid);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .close-drawer {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .bag-row h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .bag-row span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">VibeDrop</a>
+    <span class="nav-hint">iPhone glass tap &amp; liquid motion enabled</span>
+    <button class="bag-trigger" onclick="openBag()">
+      Bag <span class="bag-badge" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-wrap">
+      <div class="stage-top">
+        <span class="look-label" id="lookCounter">Look 01 / 03</span>
+        <div class="carousel-controls">
+          <button class="arrow-btn" onclick="prevLook()" aria-label="Previous look">&#8592;</button>
+          <button class="arrow-btn" onclick="nextLook()" aria-label="Next look">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="carouselTrack">
+        <div class="liquid-wipe" id="liquidWipe"></div>
+      </div>
+
+      <div class="dots" id="dotsWrap"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <h1 id="lookTitle">Complete the look</h1>
+        <p id="lookSubtitle">Everyday relaxed layers &amp; clean silhouettes</p>
+      </div>
+
+      <div class="item-list" id="lookItemsList"></div>
+
+      <div class="look-summary">
+        <div class="subtotal-row">
+          <span>Full Look Total</span>
+          <strong id="lookTotalPrice">₹0</strong>
+        </div>
+        <button class="btn-dark" onclick="addFullLookToBag()">Add full look to bag</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeBag()"></div>
+  <aside class="drawer" id="bagDrawer">
+    <div class="drawer-head">
+      <h3>Shopping Bag</h3>
+      <button class="close-drawer" onclick="closeBag()">&times;</button>
+    </div>
+    <div class="drawer-body" id="bagItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Total</span>
+        <strong id="bagTotal">₹0</strong>
+      </div>
+      <button class="btn-dark" onclick="demoCheckout()">Checkout Demo</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    const looksData = [
+      {
+        id: 1,
+        title: "Soft Knit & Relaxed Denim",
+        subtitle: "Neutral knitwear paired with wide-leg wash & low-top sneakers",
+        modelImage: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+        items: [
+          { id: "l1-1", pinLabel: "1", x: 52, y: 34, name: "Relaxed Ribbed Knit Sweater", price: 2199, image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=300&q=80" },
+          { id: "l1-2", pinLabel: "2", x: 49, y: 62, name: "Wide-Leg Vintage Denim", price: 2699, image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=300&q=80" },
+          { id: "l1-3", pinLabel: "3", x: 54, y: 88, name: "Clean Court Leather Sneaker", price: 3299, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=300&q=80" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Crisp Tee & Tailored Trouser",
+        subtitle: "Minimal heavy jersey with fluid drape trousers",
+        modelImage: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80",
+        items: [
+          { id: "l2-1", pinLabel: "1", x: 50, y: 32, name: "Heavyweight Boxy Crew Tee", price: 1299, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80" },
+          { id: "l2-2", pinLabel: "2", x: 51, y: 64, name: "Pleated Straight Trouser", price: 2499, image: "https://images.unsplash.com/photo-1594633312681-425c7b8d7725?auto=format&fit=crop&w=300&q=80" },
+          { id: "l2-3", pinLabel: "3", x: 47, y: 89, name: "Suede Runner Trainer", price: 3499, image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=300&q=80" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Earth Tone Utility Set",
+        subtitle: "Warm stone outerwear layered over utility cargos",
+        modelImage: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+        items: [
+          { id: "l3-1", pinLabel: "1", x: 48, y: 35, name: "Structured Utility Overshirt", price: 2899, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80" },
+          { id: "l3-2", pinLabel: "2", x: 52, y: 63, name: "Relaxed Ripstop Cargo Pant", price: 2599, image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=300&q=80" },
+          { id: "l3-3", pinLabel: "3", x: 53, y: 88, name: "Everyday Low-Profile Shoe", price: 3199, image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=300&q=80" }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    let bag = [];
+    let toastTimer = null;
+
+    // iPhone Style Glass Ripple on Any Click / Tap
+    document.addEventListener("pointerdown", (e) => {
+      const bubble = document.createElement("span");
+      bubble.className = "ios-glass-click";
+      bubble.style.left = `${e.clientX}px`;
+      bubble.style.top = `${e.clientY}px`;
+      document.body.appendChild(bubble);
+
+      bubble.addEventListener("animationend", () => {
+        bubble.remove();
+      }, { once: true });
+    }, { passive: true });
+
+    function triggerLiquidWave() {
+      const wipe = document.getElementById("liquidWipe");
+      if (!wipe) return;
+      wipe.classList.remove("active");
+      void wipe.offsetWidth;
+      wipe.classList.add("active");
+    }
+
+    function formatINR(amount) {
+      return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const dotsWrap = document.getElementById("dotsWrap");
+      const total = looksData.length;
+
+      document.getElementById("lookCounter").textContent =
+        `Look 0${currentIndex + 1} / 0${total}`;
+
+      const slidesHtml = looksData.map((look, idx) => {
+        const prevIdx = (currentIndex - 1 + total) % total;
+        const nextIdx = (currentIndex + 1) % total;
+
+        let stateClass = "is-hidden";
+        let clickAction = "";
+
+        if (idx === currentIndex) {
+          stateClass = "is-active";
+        } else if (idx === prevIdx) {
+          stateClass = "is-prev";
+          clickAction = `onclick="prevLook()"`;
+        } else if (idx === nextIdx) {
+          stateClass = "is-next";
+          clickAction = `onclick="nextLook()"`;
+        }
+
+        const pinsHtml = idx === currentIndex
+          ? look.items.map(item => `
+              <button
+                class="hotspot"
+                id="pin-${item.id}"
+                style="left: ${item.x}%; top: ${item.y}%;"
+                onclick="event.stopPropagation(); focusItem('${item.id}')"
+                aria-label="${item.name}"
+              >
+                ${item.pinLabel}
+                <span class="hotspot-tooltip">${item.name} · ${formatINR(item.price)}</span>
+              </button>
+            `).join("")
+          : "";
+
+        return `
+          <article class="look-slide ${stateClass}" ${clickAction}>
+            <img class="model-photo" src="${look.modelImage}" alt="${look.title}" loading="lazy" />
+            ${pinsHtml}
+          </article>
+        `;
+      }).join("");
+
+      track.innerHTML = `<div class="liquid-wipe" id="liquidWipe"></div>` + slidesHtml;
+      triggerLiquidWave();
+
+      dotsWrap.innerHTML = looksData.map((_, idx) => `
+        <button
+          class="dot ${idx === currentIndex ? "active" : ""}"
+          onclick="goToLook(${idx})"
+          aria-label="Go to look ${idx + 1}"
+        ></button>
+      `).join("");
+
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const look = looksData[currentIndex];
+      document.getElementById("lookTitle").textContent = "Complete the look";
+      document.getElementById("lookSubtitle").textContent = `${look.title} — ${look.subtitle}`;
+
+      const listEl = document.getElementById("lookItemsList");
+      let total = 0;
+
+      listEl.innerHTML = look.items.map(item => {
+        total += item.price;
+        return `
+          <div class="look-item" id="row-${item.id}" onmouseenter="highlightPin('${item.id}', true)" onmouseleave="highlightPin('${item.id}', false)">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+            <div class="item-meta">
+              <span class="item-num">ITEM ${item.pinLabel}</span>
+              <div class="item-title">${item.name}</div>
+              <div class="item-price">${formatINR(item.price)}</div>
+            </div>
+            <button class="add-single-btn" onclick="addSingleItem('${item.id}')" title="Add item to bag">+</button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("lookTotalPrice").textContent = formatINR(total);
+    }
+
+    function highlightPin(itemId, active) {
+      const pin = document.getElementById(`pin-${itemId}`);
+      if (pin) pin.classList.toggle("highlighted", active);
+    }
+
+    function focusItem(itemId) {
+      document.querySelectorAll(".look-item").forEach(el => el.classList.remove("active-focus"));
+      document.querySelectorAll(".hotspot").forEach(el => el.classList.remove("highlighted"));
+
+      const row = document.getElementById(`row-${itemId}`);
+      const pin = document.getElementById(`pin-${itemId}`);
+      if (row) {
+        row.classList.add("active-focus");
+        row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (pin) pin.classList.add("highlighted");
+    }
+
+    function nextLook() {
+      currentIndex = (currentIndex + 1) % looksData.length;
+      renderCarousel();
+    }
+
+    function prevLook() {
+      currentIndex = (currentIndex - 1 + looksData.length) % looksData.length;
+      renderCarousel();
+    }
+
+    function goToLook(idx) {
+      currentIndex = idx;
+      renderCarousel();
+    }
+
+    function findItemById(itemId) {
+      for (const look of looksData) {
+        const found = look.items.find(i => i.id === itemId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function addSingleItem(itemId) {
+      const item = findItemById(itemId);
+      if (!item) return;
+      bag.push(item);
+      updateBagUI();
+      showToast(`Added: ${item.name}`);
+    }
+
+    function addFullLookToBag() {
+      const look = looksData[currentIndex];
+      look.items.forEach(item => bag.push(item));
+      updateBagUI();
+      showToast(`Added full look (${look.items.length} items)`);
+    }
+
+    function removeFromBag(index) {
+      bag.splice(index, 1);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      document.getElementById("bagCount").textContent = bag.length;
+      const container = document.getElementById("bagItems");
+      const totalEl = document.getElementById("bagTotal");
+
+      if (bag.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 2rem;">Your bag is currently empty.</p>`;
+        totalEl.textContent = "₹0";
+        return;
+      }
+
+      let sum = 0;
+      container.innerHTML = bag.map((item, idx) => {
+        sum += item.price;
+        return `
+          <div class="bag-row">
+            <div>
+              <h4>${item.name}</h4>
+              <span>${formatINR(item.price)}</span>
+            </div>
+            <button class="remove-item" onclick="removeFromBag(${idx})">Remove</button>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatINR(sum);
+    }
+
+    function openBag() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("bagDrawer").classList.add("open");
+    }
+
+    function closeBag() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("bagDrawer").classList.remove("open");
+    }
+
+    function demoCheckout() {
+      if (bag.length === 0) {
+        showToast("Bag is empty");
+        return;
+      }
+      alert("Client Demo: Order summary ready in bag.");
+    }
+
+    renderCarousel();
+    updateBagUI();
+  </script>
+</body>
+</html>
