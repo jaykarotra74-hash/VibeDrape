@@ -2663,3 +2663,513 @@
   </script>
 </body>
 </html>
+<!-- VIBEDROP Clean White Characters + Rising Colorful Bag Add-on (Paste below old code) -->
+<style id="vd-addon-white-characters-style">
+  .vd-addon-wrap {
+    max-width: 1200px;
+    margin: 28px auto 90px;
+    padding: 0 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #111111;
+  }
+
+  .vd-addon-board {
+    background: #ffffff;
+    border: 1px solid #e5e5e0;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.03);
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .vd-addon-board {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vd-addon-stage {
+    background: #ffffff;
+    border: 1px solid #efefef;
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .vd-addon-stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .vd-addon-stage-head h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .vd-addon-stage-head span {
+    font-size: 12px;
+    color: #66666b;
+  }
+
+  .vd-addon-canvas {
+    position: relative;
+    height: 410px;
+    background: #ffffff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .vd-addon-char-box {
+    width: 230px;
+    height: 380px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  }
+
+  .vd-addon-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .vd-addon-nav-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #dcdcd6;
+    background: #ffffff;
+    color: #111111;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .vd-addon-nav-btn:hover {
+    background: #111111;
+    color: #ffffff;
+  }
+
+  .vd-addon-side {
+    background: #ffffff;
+    border: 1px solid #efefef;
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .vd-addon-side h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .vd-addon-side p {
+    font-size: 12px;
+    color: #66666b;
+    margin-bottom: 14px;
+  }
+
+  .vd-addon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vd-addon-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 32px;
+    gap: 10px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #ecece7;
+    background: #ffffff;
+  }
+
+  .vd-addon-plus {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #d5d5cf;
+    background: #ffffff;
+    color: #111111;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease;
+  }
+
+  .vd-addon-plus:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: scale(1.1);
+  }
+
+  /* Small Colorful VIBEDROP Bag that rises & slides off-side */
+  .vd-addon-mini-bag {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    z-index: 9990;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 999px;
+    background: linear-gradient(125deg, #ff4d4d 0%, #ff8a00 48%, #7b2cbf 100%);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 14px 32px rgba(123, 44, 191, 0.32);
+    cursor: pointer;
+    transform: translate(115vw, 12px) scale(0.84);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  }
+
+  .vd-addon-mini-bag.show {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .vd-addon-mini-bag.hide-side {
+    transform: translate(125vw, 6px) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.55s cubic-bezier(0.36, 0, 0.66, -0.2), opacity 0.35s ease;
+  }
+
+  .vd-addon-mini-bag.bump {
+    transform: translate(-50%, -4px) scale(1.08);
+  }
+
+  .vd-addon-flyer {
+    position: fixed;
+    z-index: 9995;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid #ff8a00;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition:
+      left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.62s cubic-bezier(0.32, 0, 0.24, 1),
+      width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.62s ease;
+  }
+
+  .vd-addon-cart-modal {
+    position: fixed;
+    right: 18px;
+    bottom: 76px;
+    width: min(92vw, 340px);
+    max-height: 62vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e5e5e0;
+    border-radius: 18px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+    padding: 14px;
+    z-index: 9992;
+    display: none;
+  }
+
+  .vd-addon-cart-modal.open {
+    display: block;
+  }
+</style>
+
+<section class="vd-addon-wrap" id="vdAddonSection">
+  <div class="vd-addon-board">
+    <div class="vd-addon-stage">
+      <div class="vd-addon-stage-head">
+        <h3>Clean White Characters</h3>
+        <span id="vdAddonCounter">Character 1 / 3</span>
+      </div>
+      <div class="vd-addon-canvas" id="vdAddonCanvas"></div>
+      <div class="vd-addon-controls">
+        <button class="vd-addon-nav-btn" type="button" id="vdAddonPrevBtn">&#8592; Prev</button>
+        <button class="vd-addon-nav-btn" type="button" id="vdAddonOpenCartBtn">Open VIBEDROP Cart (<span id="vdAddonTopCount">0</span>)</button>
+        <button class="vd-addon-nav-btn" type="button" id="vdAddonNextBtn">Next &#8594;</button>
+      </div>
+    </div>
+
+    <div class="vd-addon-side">
+      <h4>Pick Any Piece (+)</h4>
+      <p id="vdAddonDesc">Item emerges from + into the colorful VIBEDROP bag</p>
+      <div class="vd-addon-list" id="vdAddonList"></div>
+    </div>
+  </div>
+</section>
+
+<div class="vd-addon-mini-bag" id="vdAddonMiniBag" title="Click to view cart">
+  <span style="font-size:15px;">🛍️</span>
+  <div style="display:flex;flex-direction:column;line-height:1.15;">
+    <span style="font-size:9px;font-weight:900;letter-spacing:0.14em;">VIBEDROP</span>
+    <span id="vdAddonBagLabel" style="font-size:11px;font-weight:700;max-width:135px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Added</span>
+  </div>
+  <span id="vdAddonBagBadge" style="background:#ffffff;color:#111111;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;">0</span>
+</div>
+
+<div class="vd-addon-cart-modal" id="vdAddonCartModal">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #ecece7;margin-bottom:10px;">
+    <strong style="font-size:14px;">VIBEDROP Bag Items</strong>
+    <button type="button" id="vdAddonCloseCartBtn" style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+  </div>
+  <div id="vdAddonCartItems" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+  <div style="margin-top:12px;padding-top:10px;border-top:1px solid #ecece7;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+    <span>Total</span>
+    <strong id="vdAddonCartTotal">₹0</strong>
+  </div>
+</div>
+
+<script id="vd-addon-white-characters-script">
+  (function () {
+    const characters = [
+      {
+        title: "Character 1 • Hoodie & Denim",
+        svg: `
+          <svg class="vd-addon-char-box" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="380" fill="#ffffff"/>
+            <ellipse cx="110" cy="360" rx="40" ry="5" fill="#f1f1ee"/>
+            <circle cx="110" cy="58" r="20" fill="#e6b89c"/>
+            <path d="M90 54 C90 35, 130 35, 130 54 C125 45, 95 45, 90 54 Z" fill="#18181b"/>
+            <circle cx="104" cy="59" r="1.8" fill="#18181b"/>
+            <circle cx="116" cy="59" r="1.8" fill="#18181b"/>
+            <path d="M82 86 L138 86 L146 188 L74 188 Z" fill="#2d3142"/>
+            <path d="M82 88 L62 170 L74 174 L90 112" fill="#2d3142"/>
+            <path d="M138 88 L158 170 L146 174 L130 112" fill="#2d3142"/>
+            <path d="M78 188 L142 188 L138 324 L114 324 L110 230 L106 324 L82 324 Z" fill="#4f5d75"/>
+            <rect x="74" y="324" width="38" height="32" rx="6" fill="#18181b"/>
+            <rect x="108" y="324" width="38" height="32" rx="6" fill="#18181b"/>
+          </svg>
+        `,
+        items: [
+          { name: "Street Hoodie", price: 1999, color: "#2d3142", tag: "TOP" },
+          { name: "Wide Denim", price: 2499, color: "#4f5d75", tag: "PANT" },
+          { name: "Court Sneakers", price: 2999, color: "#18181b", tag: "SHOE" }
+        ]
+      },
+      {
+        title: "Character 2 • Shirt & Trouser",
+        svg: `
+          <svg class="vd-addon-char-box" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="380" fill="#ffffff"/>
+            <ellipse cx="110" cy="360" rx="40" ry="5" fill="#f1f1ee"/>
+            <circle cx="110" cy="58" r="20" fill="#d9a07b"/>
+            <path d="M89 56 C89 33, 131 33, 131 56 C125 44, 95 44, 89 56 Z" fill="#16161a"/>
+            <circle cx="104" cy="59" r="1.8" fill="#16161a"/>
+            <circle cx="116" cy="59" r="1.8" fill="#16161a"/>
+            <path d="M84 86 L136 86 L144 188 L76 188 Z" fill="#c85a32"/>
+            <path d="M84 88 L64 168 L76 172 L91 112" fill="#c85a32"/>
+            <path d="M136 88 L156 168 L144 172 L129 112" fill="#c85a32"/>
+            <path d="M80 188 L140 188 L136 324 L114 324 L110 230 L106 324 L84 324 Z" fill="#23252d"/>
+            <rect x="76" y="324" width="36" height="32" rx="6" fill="#3b2f2f"/>
+            <rect x="108" y="324" width="36" height="32" rx="6" fill="#3b2f2f"/>
+          </svg>
+        `,
+        items: [
+          { name: "Casual Shirt", price: 1699, color: "#c85a32", tag: "SHRT" },
+          { name: "Tailored Trouser", price: 2299, color: "#23252d", tag: "TRSR" },
+          { name: "Suede Shoes", price: 2799, color: "#3b2f2f", tag: "SHOE" }
+        ]
+      },
+      {
+        title: "Character 3 • Tee & Cargo",
+        svg: `
+          <svg class="vd-addon-char-box" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="220" height="380" fill="#ffffff"/>
+            <ellipse cx="110" cy="360" rx="40" ry="5" fill="#f1f1ee"/>
+            <circle cx="110" cy="58" r="20" fill="#e8be9e"/>
+            <path d="M90 53 C92 34, 128 34, 130 53 C123 44, 97 44, 90 53 Z" fill="#252429"/>
+            <circle cx="104" cy="59" r="1.8" fill="#252429"/>
+            <circle cx="116" cy="59" r="1.8" fill="#252429"/>
+            <path d="M83 86 L137 86 L145 188 L75 188 Z" fill="#2b6cb0"/>
+            <path d="M83 88 L64 169 L76 173 L91 112" fill="#2b6cb0"/>
+            <path d="M137 88 L156 169 L144 173 L129 112" fill="#2b6cb0"/>
+            <path d="M79 188 L141 188 L137 324 L114 324 L110 230 L106 324 L83 324 Z" fill="#3a3d45"/>
+            <rect x="75" y="324" width="37" height="32" rx="6" fill="#111111"/>
+            <rect x="108" y="324" width="37" height="32" rx="6" fill="#111111"/>
+          </svg>
+        `,
+        items: [
+          { name: "Boxy T-Shirt", price: 1199, color: "#2b6cb0", tag: "TEE" },
+          { name: "Cargo Pants", price: 2399, color: "#3a3d45", tag: "CRGO" },
+          { name: "Runner Shoes", price: 2899, color: "#111111", tag: "SHOE" }
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let cart = [];
+    let hideTimer = null;
+
+    const canvas = document.getElementById("vdAddonCanvas");
+    const list = document.getElementById("vdAddonList");
+    const counter = document.getElementById("vdAddonCounter");
+    const desc = document.getElementById("vdAddonDesc");
+    const miniBag = document.getElementById("vdAddonMiniBag");
+    const bagLabel = document.getElementById("vdAddonBagLabel");
+    const bagBadge = document.getElementById("vdAddonBagBadge");
+    const topCount = document.getElementById("vdAddonTopCount");
+    const modal = document.getElementById("vdAddonCartModal");
+    const cartItemsEl = document.getElementById("vdAddonCartItems");
+    const cartTotalEl = document.getElementById("vdAddonCartTotal");
+
+    function badgeSvg(color, tag) {
+      return `
+        <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="${color}"/>
+          <text x="18" y="21" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${tag}</text>
+        </svg>
+      `;
+    }
+
+    function renderCharacterSection() {
+      const current = characters[idx];
+      counter.textContent = `Character ${idx + 1} / ${characters.length}`;
+      desc.textContent = current.title;
+      canvas.innerHTML = current.svg;
+
+      list.innerHTML = current.items.map((item, itemIdx) => `
+        <div class="vd-addon-row">
+          <div>${badgeSvg(item.color, item.tag)}</div>
+          <div style="min-width:0;">
+            <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+            <div style="font-size:11px;color:#66666b;">₹${item.price.toLocaleString("en-IN")}</div>
+          </div>
+          <button class="vd-addon-plus" type="button" data-char-idx="${idx}" data-item-idx="${itemIdx}">+</button>
+        </div>
+      `).join("");
+    }
+
+    function refreshAddonCart() {
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      bagBadge.textContent = totalQty;
+      topCount.textContent = totalQty;
+      cartTotalEl.textContent = "₹" + totalAmt.toLocaleString("en-IN");
+
+      if (!cart.length) {
+        cartItemsEl.innerHTML = `<div style="color:#66666b;text-align:center;padding:12px 0;">Empty bag</div>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid #ecece7;border-radius:10px;">
+          <span><strong>${item.name}</strong> × ${item.qty}</span>
+          <span>₹${(item.price * item.qty).toLocaleString("en-IN")} <button type="button" onclick="window.__vdAddonRm(${i})" style="background:none;border:none;color:#b91c1c;font-weight:700;cursor:pointer;margin-left:4px;">×</button></span>
+        </div>
+      `).join("");
+    }
+
+    window.__vdAddonRm = function (i) {
+      cart.splice(i, 1);
+      refreshAddonCart();
+    };
+
+    list.addEventListener("click", function (e) {
+      const btn = e.target.closest(".vd-addon-plus");
+      if (!btn) return;
+      const cIdx = Number(btn.getAttribute("data-char-idx"));
+      const iIdx = Number(btn.getAttribute("data-item-idx"));
+      const item = characters[cIdx] && characters[cIdx].items[iIdx];
+      if (!item) return;
+
+      clearTimeout(hideTimer);
+      miniBag.classList.remove("hide-side");
+      miniBag.classList.add("show");
+      bagLabel.textContent = item.name;
+
+      const r = btn.getBoundingClientRect();
+      const flyer = document.createElement("div");
+      flyer.className = "vd-addon-flyer";
+      flyer.style.left = (r.left + r.width / 2 - 12) + "px";
+      flyer.style.top = (r.top + r.height / 2 - 12) + "px";
+      flyer.innerHTML = badgeSvg(item.color, item.tag);
+      document.body.appendChild(flyer);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          flyer.style.left = (r.left + r.width / 2 - 18) + "px";
+          flyer.style.top = (r.top - 26) + "px";
+          flyer.style.transform = "scale(1.15)";
+        });
+      });
+
+      setTimeout(() => {
+        const br = miniBag.getBoundingClientRect();
+        flyer.style.left = (br.left + 16) + "px";
+        flyer.style.top = (br.top + 4) + "px";
+        flyer.style.width = "22px";
+        flyer.style.height = "22px";
+        flyer.style.transform = "scale(0.55) rotate(-15deg)";
+        flyer.style.opacity = "0.7";
+      }, 200);
+
+      setTimeout(() => {
+        flyer.remove();
+        const existing = cart.find(x => x.name === item.name);
+        if (existing) existing.qty += 1;
+        else cart.push({ ...item, qty: 1 });
+        refreshAddonCart();
+
+        miniBag.classList.add("bump");
+        setTimeout(() => miniBag.classList.remove("bump"), 250);
+
+        hideTimer = setTimeout(() => {
+          if (!modal.classList.contains("open")) {
+            miniBag.classList.add("hide-side");
+            setTimeout(() => {
+              if (miniBag.classList.contains("hide-side")) {
+                miniBag.classList.remove("show", "hide-side");
+              }
+            }, 560);
+          }
+        }, 1500);
+      }, 840);
+    });
+
+    document.getElementById("vdAddonPrevBtn").addEventListener("click", function () {
+      idx = (idx - 1 + characters.length) % characters.length;
+      renderCharacterSection();
+    });
+
+    document.getElementById("vdAddonNextBtn").addEventListener("click", function () {
+      idx = (idx + 1) % characters.length;
+      renderCharacterSection();
+    });
+
+    function toggleModal(force) {
+      const open = typeof force === "boolean" ? force : !modal.classList.contains("open");
+      modal.classList.toggle("open", open);
+    }
+
+    miniBag.addEventListener("click", () => toggleModal(true));
+    document.getElementById("vdAddonOpenCartBtn").addEventListener("click", () => toggleModal(true));
+    document.getElementById("vdAddonCloseCartBtn").addEventListener("click", () => toggleModal(false));
+
+    renderCharacterSection();
+    refreshAddonCart();
+  })();
+</script>
