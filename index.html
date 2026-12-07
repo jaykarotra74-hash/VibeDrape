@@ -1,1794 +1,347 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noor – One Model, Every Bag</title>
-<meta name="description" content="One model, every bag. Pick a bag and see it worn.">
-<link rel="preload" href="assets/BigShoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/model-base.webp" imagesrcset="assets/model-base-m.webp 640w, assets/model-base.webp 1115w" imagesizes="(max-width: 760px) 86vw, 600px" fetchpriority="high">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keynote Film — 4 Scene Stills (Open · Glass · Stage · Wall)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @font-face {
-    font-family: 'Big Shoulders';
-    src: url('assets/BigShoulders-latin.woff2') format('woff2');
-    font-weight: 900;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Inter';
-    src: url('assets/Inter-latin.woff2') format('woff2');
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --noor-accent: #4a4fd6;
-    --noor-spark: #968cff;
-    --bg: #ffffff;
-    --ink: #111111;
-    --muted: #666666;
-    --line: rgba(17, 17, 17, 0.12);
-    --surface: #f7f7f7;
-  }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
-
-  .noor-page { position: relative; min-height: 100dvh; background: var(--bg); }
-  .noor-page :focus-visible { outline: 2px solid var(--noor-accent); outline-offset: 2px; }
-
-  /* Loader */
-  .loader {
-    position: fixed; inset: 0; z-index: 60; background: #ffffff;
-    display: flex; flex-direction: column; justify-content: space-between; padding: 28px;
-    transition: opacity 0.45s ease, visibility 0.45s ease;
+  body {
+    background: #141413;
+    color: #f4f2ed;
+    font-family: 'Geist', system-ui, sans-serif;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
-  .noor-page:not(.is-loading) .loader { opacity: 0; visibility: hidden; pointer-events: none; }
-  .loader__logo { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: 0.02em; }
-  .loader__count { display: flex; align-items: baseline; justify-content: space-between; }
-  .loader__label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .loader__num { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(56px, 9vw, 112px); line-height: 0.9; }
-  .loader__num i { font-style: normal; font-size: 0.45em; margin-left: 4px; }
-
-  /* Floating pill header */
-  .top {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 30;
-    width: min(94vw, 1120px); height: 54px; padding: 6px 8px 6px 18px;
-    border-radius: 999px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
-    border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  .bar {
+    width: min(100%, 1120px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
-  .logo { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 24px; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; }
-  .nav { position: relative; display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 62%; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav__pill {
-    position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px;
-    background: var(--ink); z-index: 0; transition: transform 0.28s cubic-bezier(.22,1,.36,1), width 0.28s cubic-bezier(.22,1,.36,1);
-    pointer-events: none;
+  .bar h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: #1e1e1c;
+    color: #f4f2ed;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
   }
-  .nav a {
-    position: relative; z-index: 1; text-decoration: none; font-size: 13px; font-weight: 500;
-    color: var(--ink); padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: color 0.2s ease;
+  .tabs button.is-on {
+    background: #f4f2ed;
+    color: #111110;
+    border-color: #f4f2ed;
   }
-  .nav a.is-active { color: #ffffff; }
-
-  .bagbtn {
-    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
-    border-radius: 999px; border: 1px solid var(--line); background: #ffffff; color: var(--ink);
-    font-size: 13px; font-weight: 600; cursor: pointer;
+  .grid {
+    width: min(100%, 1120px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-  .bagbtn svg { width: 15px; height: 15px; }
-  .bagbtn__n {
-    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
-    background: var(--ink); color: #ffffff; font-size: 11px; font-weight: 700;
-    display: inline-grid; place-items: center;
+  .cell {
+    background: #1c1c1a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-
-  /* Main single-screen stage */
-  .nr-stage {
-    position: relative; width: 100%; min-height: 100dvh; padding-top: 84px;
-    display: grid; grid-template-columns: 240px minmax(260px, 1fr) 260px;
-    align-items: center; gap: 20px; max-width: 1380px; margin: 0 auto; padding-inline: 24px;
+  .cell__head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #b7b5ae;
   }
-  .headline {
-    grid-column: 1 / -1; text-align: center; font-family: 'Big Shoulders', sans-serif;
-    font-weight: 900; font-size: clamp(44px, 7.5vw, 112px); line-height: 0.92;
-    letter-spacing: -0.01em; text-transform: uppercase; pointer-events: none; z-index: 2;
+  .cell__head strong { color: #ffffff; }
+  canvas.still {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    display: block;
+    background: #f4f2ed;
   }
-  .headline span { display: inline-block; margin-inline: 0.14em; }
-
-  .belt {
-    position: relative; width: 100%; height: 320px; grid-column: 2;
-    display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: pan-y;
-  }
-  .belt:active { cursor: grabbing; }
-  .belt__canvas { position: relative; width: 100%; height: 100%; }
-  .card {
-    position: absolute; left: 50%; top: 50%; width: 112px; height: 112px;
-    margin-left: -56px; margin-top: -56px; border-radius: 14px; background: var(--surface);
-    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .card.is-selected { border-color: var(--noor-accent); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
-  .card img { width: 84%; height: 84%; object-fit: contain; pointer-events: none; }
-
-  .model {
-    position: relative; grid-column: 2; justify-self: center;
-    width: min(86vw, 460px); aspect-ratio: 1115 / 1672; overflow: hidden; z-index: 4;
-  }
-  .model__img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0; pointer-events: none;
-  }
-  .model__img.is-on { opacity: 1; z-index: 1; }
-  .model__img.is-revealing { opacity: 1; z-index: 2; }
-
-  .sweep-canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 5;
-  }
-
-  .wearing {
-    grid-column: 1; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 6;
-  }
-  .wearing__label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--noor-accent); }
-  .wearing__img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #ffffff; border-radius: 10px; padding: 8px; }
-  .wearing__row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
-  .wearing__name { font-weight: 600; }
-  .wearing__price { font-weight: 700; }
-
-  .info {
-    grid-column: 3; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 6;
-  }
-  .info__meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .info__cat { color: var(--noor-accent); text-transform: uppercase; letter-spacing: 0.06em; }
-  .info__name { font-family: 'Big Shoulders', sans-serif; font-size: 36px; font-weight: 900; line-height: 0.98; text-transform: uppercase; }
-  .info__desc { font-size: 13px; line-height: 1.45; color: var(--muted); }
-  .info__price { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
-  .info__price b { font-size: 20px; }
-  .info__price span { font-size: 12px; color: var(--muted); }
-  .info__actions { display: flex; gap: 8px; margin-top: 6px; }
-
-  .nr-btn {
-    border: 1px solid var(--ink); border-radius: 999px; padding: 10px 16px;
-    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
-  .nr-btn--dark { background: var(--ink); color: #ffffff; flex: 1; }
-  .nr-btn--line { background: #ffffff; color: var(--ink); }
-  .nr-btn--block { width: 100%; }
-  .nr-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  /* Flying bag */
-  .fly { position: fixed; left: 0; top: 0; width: 72px; height: 72px; z-index: 55; pointer-events: none; display: none; }
-  .fly.is-active { display: block; }
-  .fly img { width: 100%; height: 100%; object-fit: contain; }
-
-  /* Added to your bag popup */
-  .toast {
-    position: fixed; right: 20px; bottom: 20px; width: min(92vw, 350px);
-    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
-    padding: 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.14); z-index: 45;
-  }
-  .toast__head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
-  .toast__check { width: 20px; height: 20px; border-radius: 50%; background: var(--noor-accent); color: #fff; display: inline-grid; place-items: center; font-size: 12px; }
-  .toast__x { margin-left: auto; background: none; border: none; font-size: 18px; cursor: pointer; }
-  .toast__item { display: flex; gap: 12px; align-items: center; }
-  .toast__item img { width: 64px; height: 64px; object-fit: contain; background: var(--surface); border-radius: 10px; padding: 4px; }
-  .toast__item h3 { font-size: 14px; font-weight: 700; }
-  .toast__meta { font-size: 12px; color: var(--muted); }
-  .toast__row { display: flex; justify-content: space-between; font-size: 12px; margin-top: 4px; }
-  .toast__count { display: block; font-size: 11px; color: var(--muted); margin-top: 8px; }
-  .toast__actions { display: flex; gap: 8px; margin-top: 10px; }
-
-  /* Drawer */
-  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 50; }
-  .drawer {
-    position: fixed; top: 0; right: 0; width: min(92vw, 390px); height: 100dvh;
-    background: #ffffff; z-index: 52; padding: 20px; display: flex; flex-direction: column;
-    box-shadow: -12px 0 36px rgba(0,0,0,0.14);
-  }
-  .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .drawer__x { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
-  .drawer__list { list-style: none; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-block: 14px; }
-  .drawer__row { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .drawer__row img { width: 56px; height: 56px; object-fit: contain; background: var(--surface); border-radius: 8px; }
-  .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
-  .qty-ctrl button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
-  .drawer__empty { color: var(--muted); font-size: 13px; text-align: center; margin-block: 24px; }
-  .drawer__foot { border-top: 1px solid var(--line); padding-top: 14px; }
-  .drawer__total { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 12px; }
-  .drawer__note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
-
-  @media (max-width: 900px) {
-    .nr-stage { grid-template-columns: 1fr; padding-bottom: 36px; }
-    .headline, .belt, .model, .wearing, .info { grid-column: 1; }
-    .belt { height: 220px; }
-    .model { width: min(86vw, 340px); }
-    .nav { max-width: 52%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .loader, .nav__pill, .card, .fly, .model__img { transition: none !important; animation: none !important; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="noor-page is-loading" id="noorPage">
-
-<!-- Loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <span class="loader__logo">Noor.</span>
-  <div class="loader__count">
-    <span class="loader__label">Loading looks</span>
-    <span class="loader__num"><b id="loadNum">0</b><i>%</i></span>
-  </div>
-</div>
-
-<header class="top" id="top">
-  <a class="logo" href="#" aria-label="Noor home">Noor.</a>
-  <nav class="nav" aria-label="Categories">
-    <span class="nav__pill" id="navPill" aria-hidden="true"></span>
-    <a href="#" data-cat="all" class="is-active">New in</a>
-    <a href="#" data-cat="Shoulder">Shoulder</a>
-    <a href="#" data-cat="Top handle">Top handle</a>
-    <a href="#" data-cat="Crossbody">Crossbody</a>
-    <a href="#" data-cat="Totes">Totes</a>
-    <a href="#" data-cat="Clutches">Clutches</a>
-  </nav>
-  <button class="bagbtn" id="bagBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5h10l-.8 8.5H3.8L3 5.5Z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Bag <span class="bagbtn__n" id="bagCount">0</span></button>
-</header>
-
-<main class="nr-stage" id="stage">
-  <h1 class="headline" id="headline"><span>One model.</span><span>Every bag.</span></h1>
-
-  <div class="belt" id="belt" role="listbox" aria-label="Bags. Use left and right arrow keys to change bag.">
-    <div class="belt__canvas" id="beltCanvas"></div>
-  </div>
-
-  <div class="model" id="model">
-    <img class="model__img is-on" id="modelA" src="assets/model-base.webp" srcset="assets/model-base-m.webp 640w, assets/model-base.webp 1115w" sizes="(max-width: 760px) 86vw, 600px" alt="Model in a plaid blazer, white top and white trousers" width="1115" height="1672" fetchpriority="high">
-    <img class="model__img" id="modelB" alt="" width="1115" height="1672" decoding="async" aria-hidden="true">
-    <canvas class="sweep-canvas" id="sweepCanvas" width="460" height="690" aria-hidden="true"></canvas>
-  </div>
-
-  <aside class="wearing" id="wearing" aria-live="polite">
-    <span class="wearing__label">Now wearing</span>
-    <img class="wearing__img" id="wearImg" src="assets/bag-quilt.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-    <div class="wearing__row"><span class="wearing__name" id="wearName">—</span><span class="wearing__price" id="wearPrice"></span></div>
-  </aside>
-
-  <section class="info" id="info" aria-live="polite">
-    <div class="info__meta"><span id="infoIdx">01 / 09</span><span class="info__cat" id="infoCat">Shoulder</span></div>
-    <h2 class="info__name" id="infoName">The Quilt</h2>
-    <p class="info__desc" id="infoDesc"></p>
-    <div class="info__price"><b id="infoPrice"></b><span id="infoSpec"></span></div>
-    <div class="info__actions">
-      <button class="nr-btn nr-btn--dark" id="addBtn" type="button">Add to bag</button>
-      <button class="nr-btn nr-btn--line" id="nextBtn" type="button">Next →</button>
-    </div>
-  </section>
-</main>
-
-<div class="fly" id="fly" aria-hidden="true"><img alt="" id="flyImg"></div>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <div class="toast__head">
-    <span class="toast__check" aria-hidden="true">✓</span>
-    <span class="toast__title">Added to your bag</span>
-    <button class="toast__x" id="toastX" type="button" aria-label="Close">×</button>
-  </div>
-  <div class="toast__item">
-    <img id="toastImg" alt="" width="76" height="76" decoding="async">
-    <div>
-      <h3 id="toastName">The Quilt</h3>
-      <p class="toast__meta" id="toastMeta"></p>
-      <div class="toast__row"><span id="toastQty">Qty 1</span><b id="toastPrice"></b></div>
+  <div class="bar">
+    <h1>4 Keyframe Stills · 1440×1440 Square Direction</h1>
+    <div class="tabs" id="tabs">
+      <button type="button" data-focus="all" class="is-on">All 4 Stills</button>
+      <button type="button" data-focus="0">1. Open (Beat 05)</button>
+      <button type="button" data-focus="1">2. Glass (Beat 18)</button>
+      <button type="button" data-focus="2">3. Stage (Beat 33)</button>
+      <button type="button" data-focus="3">4. Wall (Beat 48)</button>
     </div>
   </div>
-  <span class="toast__count" id="toastCount"></span>
-  <div class="toast__actions">
-    <button class="nr-btn nr-btn--line" id="toastKeep" type="button">Keep shopping</button>
-    <button class="nr-btn nr-btn--dark" id="toastView" type="button">View bag</button>
-  </div>
-</div>
 
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="drawer__head">
-    <h2 id="drawerTitle">Your bag</h2>
-    <button class="drawer__x" id="drawerClose" type="button" aria-label="Close bag">Close</button>
-  </div>
-  <ul class="drawer__list" id="drawerList"></ul>
-  <p class="drawer__empty" id="drawerEmpty">Nothing here yet. Pick a look.</p>
-  <div class="drawer__foot">
-    <div class="drawer__total"><span>Subtotal</span><b id="drawerTotal">₹0</b></div>
-    <button class="nr-btn nr-btn--dark nr-btn--block" type="button" disabled>Checkout (demo)</button>
-    <p class="drawer__note">Demo store. Nothing is charged or sent.</p>
-  </div>
-</aside>
-</div>
-
-<script id="noor-motion-controls">
-/* Animation controls. UiChemy lists these values in the Animation panel; the defaults reproduce the original motion. */
-const uichemy_controller_bridge = {
-  "loader_min_seconds": {"value": 2.1, "label": "Loader minimum time", "group": "Opening", "help": "Shortest time the spinning bag ring and percentage counter stay on screen, even when everything is already loaded.", "unit": "s", "target": ".loader"},
-  "ring_spin_speed": {"value": 0.55, "label": "Loader ring spin speed", "group": "Opening", "help": "How fast the ring of bags turns while the page loads. 0 stops it.", "unit": "rad/s", "target": "#belt"},
-  "reveal_seconds": {"value": 1.5, "label": "Ring to line transition", "group": "Opening", "help": "Seconds for the ring of bags to unfold into the diagonal line behind the model.", "unit": "s", "target": "#belt"},
-  "belt_speed_desktop": {"value": 40, "label": "Bag line speed (desktop)", "group": "Bag line", "help": "How fast the line of bags drifts on wider screens. 0 stops the drift; drag and wheel still move it.", "unit": "px/s", "target": "#belt"},
-  "belt_speed_phone": {"value": 26, "label": "Bag line speed (phone)", "group": "Bag line", "help": "How fast the line of bags drifts on phones (760 px wide and below).", "unit": "px/s", "target": "#belt"},
-  "hover_slowdown": {"value": 0.12, "label": "Speed while hovering a bag", "group": "Bag line", "help": "Share of the normal drift speed kept while the pointer is over a bag. 1 keeps full speed, 0 stops.", "unit": "x", "target": ".card"},
-  "fly_seconds": {"value": 0.98, "label": "Bag flight time", "group": "Outfit swap", "help": "Seconds for a picked bag to fly from the line onto the model.", "unit": "s", "target": "#fly"},
-  "magic_sweep_seconds": {"value": 0.82, "label": "Magic sweep time", "group": "Outfit swap", "help": "Seconds for the electric line to sweep up the model while the new look appears.", "unit": "s", "target": "#model"},
-  "spark_colour": {"value": "#968cff", "type": "color", "label": "Magic sweep glow colour", "group": "Outfit swap", "help": "Tint of the glow around the electric line. The core of the line stays white.", "target": "#model"},
-  "accent_colour": {"value": "#4a4fd6", "type": "color", "label": "Accent colour", "group": "Colours", "help": "Category label and keyboard focus colour.", "target": ".noor-page"},
-  "popup_seconds": {"value": 4.2, "label": "Added-to-bag popup time", "group": "Bag", "help": "Seconds the Added to your bag popup stays open (it stays while hovered).", "unit": "s", "target": "#toast"}
-};
-(function(){
-  const num=(v,d)=>{v=v&&typeof v==='object'?v.value:v;v=parseFloat(v);return Number.isFinite(v)?v:d;};
-  const hex=(v,d)=>{v=v&&typeof v==='object'?v.value:v;return typeof v==='string'&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim())?v.trim():d;};
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-  window.NOOR_MOTION={
-    loaderMin:clamp(num(uichemy_controller_bridge.loader_min_seconds,2.1),0,20),
-    ringSpin:clamp(num(uichemy_controller_bridge.ring_spin_speed,.55),0,10),
-    reveal:clamp(num(uichemy_controller_bridge.reveal_seconds,1.5),0.05,20),
-    beltDesktop:clamp(num(uichemy_controller_bridge.belt_speed_desktop,40),0,600),
-    beltPhone:clamp(num(uichemy_controller_bridge.belt_speed_phone,26),0,600),
-    hoverSlow:clamp(num(uichemy_controller_bridge.hover_slowdown,.12),0,1),
-    fly:clamp(num(uichemy_controller_bridge.fly_seconds,.98),0.1,10),
-    sweep:clamp(num(uichemy_controller_bridge.magic_sweep_seconds,.82),0.05,10),
-    spark:hex(uichemy_controller_bridge.spark_colour,'#968cff'),
-    accent:hex(uichemy_controller_bridge.accent_colour,'#4a4fd6'),
-    popup:clamp(num(uichemy_controller_bridge.popup_seconds,4.2),0.2,30)
-  };
-})();
-</script>
-
-<script>
-(function(){
-  const M = window.NOOR_MOTION;
-  const page = document.getElementById('noorPage');
-  const root = document.documentElement;
-  root.style.setProperty('--noor-accent', M.accent);
-  root.style.setProperty('--noor-spark', M.spark);
-
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
-
-  const LOOKS = [
-    { id: 'quilt', name: 'The Quilt', cat: 'Shoulder', colour: 'Espresso', price: 14900, spec: 'Pebbled calf · 24 cm', desc: 'Soft quilted shoulder silhouette with brushed hardware.', card: 'assets/bag-quilt-240.webp', wear: 'assets/bag-quilt.webp', look: 'assets/look-quilt.webp' },
-    { id: 'arc', name: 'The Arc', cat: 'Top handle', colour: 'Saddle Tan', price: 16500, spec: 'Structured leather · 26 cm', desc: 'Curved top-handle frame balanced for daily errands.', card: 'assets/bag-arc-240.webp', wear: 'assets/bag-arc.webp', look: 'assets/look-arc.webp' },
-    { id: 'sling', name: 'The Sling', cat: 'Crossbody', colour: 'Obsidian', price: 12900, spec: 'Smooth hide · 22 cm', desc: 'Hands-free crossbody profile with clean gusset lines.', card: 'assets/bag-sling-240.webp', wear: 'assets/bag-sling.webp', look: 'assets/look-sling.webp' },
-    { id: 'tote', name: 'The Column Tote', cat: 'Totes', colour: 'Sandstone', price: 18900, spec: 'Tall grain · 34 cm', desc: 'Roomy vertical tote proportioned for work and travel.', card: 'assets/bag-tote-240.webp', wear: 'assets/bag-tote.webp', look: 'assets/look-tote.webp' },
-    { id: 'clutch', name: 'The Fold Clutch', cat: 'Clutches', colour: 'Burgundy', price: 11500, spec: 'Supple nappa · 28 cm', desc: 'Slim evening fold carried effortlessly under arm or hand.', card: 'assets/bag-clutch-240.webp', wear: 'assets/bag-clutch.webp', look: 'assets/look-clutch.webp' },
-    { id: 'hobo', name: 'The Crescent', cat: 'Shoulder', colour: 'Ivory', price: 15400, spec: 'Slouch leather · 29 cm', desc: ' Crescent curve that hugs the shoulder cleanly.', card: 'assets/bag-crescent-240.webp', wear: 'assets/bag-crescent.webp', look: 'assets/look-crescent.webp' },
-    { id: 'satchel', name: 'The Frame', cat: 'Top handle', colour: 'Forest', price: 17200, spec: 'Boxed calf · 25 cm', desc: 'Crisp top-handle structure with refined turn-lock detail.', card: 'assets/bag-frame-240.webp', wear: 'assets/bag-frame.webp', look: 'assets/look-frame.webp' },
-    { id: 'camera', name: 'The Compact', cat: 'Crossbody', colour: 'Cobalt', price: 13200, spec: 'Grained leather · 20 cm', desc: 'Compact dual-zip crossbody for essentials on the move.', card: 'assets/bag-compact-240.webp', wear: 'assets/bag-compact.webp', look: 'assets/look-compact.webp' },
-    { id: 'shopper', name: 'The Soft Tote', cat: 'Totes', colour: 'Onyx', price: 19500, spec: 'Unlined suede-back · 36 cm', desc: 'Relaxed everyday tote with long clean shoulder straps.', card: 'assets/bag-soft-240.webp', wear: 'assets/bag-soft.webp', look: 'assets/look-soft.webp' }
-  ];
-
-  const STORAGE_KEY = 'noor_demo_bag_v1';
-  let bag = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (Array.isArray(saved)) bag = saved;
-  } catch (_) {}
-
-  let activeIdx = 0;
-  let ringAngle = 0;
-  let beltOffset = 0;
-  let isHovered = false;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartOffset = 0;
-  let dragMoved = false;
-  let revealProgress = reduced ? 1 : 0;
-  let revealActive = false;
-  let revealStart = 0;
-  let sweepActive = false;
-  let sweepStart = 0;
-  let popupTimer = null;
-
-  const beltEl = document.getElementById('belt');
-  const beltCanvas = document.getElementById('beltCanvas');
-  const modelA = document.getElementById('modelA');
-  const modelB = document.getElementById('modelB');
-  const sweepCanvas = document.getElementById('sweepCanvas');
-  const sweepCtx = sweepCanvas.getContext('2d');
-  const wearImg = document.getElementById('wearImg');
-  const wearName = document.getElementById('wearName');
-  const wearPrice = document.getElementById('wearPrice');
-  const infoIdx = document.getElementById('infoIdx');
-  const infoCat = document.getElementById('infoCat');
-  const infoName = document.getElementById('infoName');
-  const infoDesc = document.getElementById('infoDesc');
-  const infoPrice = document.getElementById('infoPrice');
-  const infoSpec = document.getElementById('infoSpec');
-  const bagCountEl = document.getElementById('bagCount');
-  const loadNumEl = document.getElementById('loadNum');
-  const navPill = document.getElementById('navPill');
-  const navLinks = Array.from(document.querySelectorAll('.nav a'));
-  const toastEl = document.getElementById('toast');
-  const scrimEl = document.getElementById('scrim');
-  const drawerEl = document.getElementById('drawer');
-  const drawerList = document.getElementById('drawerList');
-  const drawerEmpty = document.getElementById('drawerEmpty');
-  const drawerTotal = document.getElementById('drawerTotal');
-
-  const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-
-  // Build bag cards
-  const cards = LOOKS.map((look, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card' + (i === activeIdx ? ' is-selected' : '');
-    btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
-    btn.setAttribute('aria-label', `${look.name}, ${look.cat}`);
-
-    const img = document.createElement('img');
-    img.src = isPhone() ? look.card : look.wear;
-    img.alt = look.name;
-    img.loading = 'eager';
-    img.decoding = 'async';
-    btn.appendChild(img);
-
-    btn.addEventListener('pointerenter', () => { isHovered = true; });
-    btn.addEventListener('pointerleave', () => { isHovered = false; });
-    btn.addEventListener('click', (e) => {
-      if (dragMoved) return;
-      e.stopPropagation();
-      selectLook(i, true, btn);
-    });
-
-    beltCanvas.appendChild(btn);
-    return btn;
-  });
-
-  function positionCards() {
-    const n = cards.length;
-    const w = beltCanvas.clientWidth || 500;
-    const h = beltCanvas.clientHeight || 300;
-    const spacing = isPhone() ? 92 : 126;
-    const totalSpan = n * spacing;
-
-    cards.forEach((card, i) => {
-      // Ring coordinates
-      const theta = ringAngle + (i / n) * Math.PI * 2;
-      const rx = Math.min(w, h) * 0.36;
-      const ry = Math.min(w, h) * 0.28;
-      const ringX = Math.cos(theta) * rx;
-      const ringY = Math.sin(theta) * ry;
-
-      // Diagonal line coordinates behind the model
-      let rawX = ((i * spacing - beltOffset) % totalSpan + totalSpan) % totalSpan;
-      if (rawX > totalSpan / 2) rawX -= totalSpan;
-      const lineX = rawX * 0.85;
-      const lineY = -rawX * 0.22;
-
-      const x = ringX + (lineX - ringX) * revealProgress;
-      const y = ringY + (lineY - ringY) * revealProgress;
-
-      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.85 + 0.15 * revealProgress).toFixed(3)})`;
-      card.classList.toggle('is-selected', i === activeIdx);
-      card.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
-    });
-  }
-
-  function updateDetails(look, idx) {
-    infoIdx.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(LOOKS.length).padStart(2, '0')}`;
-    infoCat.textContent = look.cat;
-    infoName.textContent = look.name;
-    infoDesc.textContent = look.desc;
-    infoPrice.textContent = fmtINR(look.price);
-    infoSpec.textContent = look.spec;
-
-    wearImg.src = isPhone() ? look.card : look.wear;
-    wearImg.alt = look.name;
-    wearName.textContent = look.name;
-    wearPrice.textContent = fmtINR(look.price);
-  }
-
-  function startMagicSweep() {
-    if (reduced) return;
-    sweepActive = true;
-    sweepStart = performance.now();
-  }
-
-  function drawSweep(now) {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = modelA.getBoundingClientRect();
-    const cw = Math.max(1, Math.round(rect.width));
-    const ch = Math.max(1, Math.round(rect.height));
-    if (sweepCanvas.width !== cw * dpr || sweepCanvas.height !== ch * dpr) {
-      sweepCanvas.width = cw * dpr;
-      sweepCanvas.height = ch * dpr;
-    }
-
-    sweepCtx.save();
-    sweepCtx.scale(dpr, dpr);
-    sweepCtx.clearRect(0, 0, cw, ch);
-
-    if (!sweepActive) {
-      sweepCtx.restore();
-      return;
-    }
-
-    const elapsed = (now - sweepStart) / 1000;
-    const dur = Math.max(0.05, M.sweep);
-    const p = Math.min(1, elapsed / dur);
-    const yLine = ch * (1 - p);
-
-    // Reveal incoming modelB from feet up without ghosting
-    modelB.style.clipPath = `inset(${Math.round((1 - p) * 100)}% 0 0 0)`;
-    modelB.classList.add('is-revealing');
-
-    // Electric line with spark glow
-    sweepCtx.shadowColor = M.spark;
-    sweepCtx.shadowBlur = 16;
-    sweepCtx.strokeStyle = '#ffffff';
-    sweepCtx.lineWidth = 3;
-    sweepCtx.beginPath();
-    sweepCtx.moveTo(0, yLine);
-    sweepCtx.lineTo(cw, yLine);
-    sweepCtx.stroke();
-
-    sweepCtx.restore();
-
-    if (p >= 1) {
-      sweepActive = false;
-      sweepCtx.clearRect(0, 0, sweepCanvas.width, sweepCanvas.height);
-      modelA.src = modelB.src;
-      modelA.alt = `${LOOKS[activeIdx].name} worn by model`;
-      modelA.classList.add('is-on');
-      modelB.classList.remove('is-revealing');
-      modelB.style.clipPath = '';
-    }
-  }
-
-  function flyBagFromCard(sourceEl, look) {
-    if (reduced || !sourceEl) return;
-    const fly = document.getElementById('fly');
-    const flyImg = document.getElementById('flyImg');
-    const sRect = sourceEl.getBoundingClientRect();
-    const tRect = modelA.getBoundingClientRect();
-
-    flyImg.src = isPhone() ? look.card : look.wear;
-    fly.classList.add('is-active');
-
-    const startX = sRect.left + sRect.width / 2 - 36;
-    const startY = sRect.top + sRect.height / 2 - 36;
-    const endX = tRect.left + tRect.width * 0.55 - 36;
-    const endY = tRect.top + tRect.height * 0.45 - 36;
-
-    const anim = fly.animate([
-      { transform: `translate3d(${startX}px, ${startY}px, 0) scale(1)`, opacity: 1 },
-      { transform: `translate3d(${(startX + endX) * 0.5}px, ${Math.min(startY, endY) - 60}px, 0) scale(1.12)`, opacity: 1 },
-      { transform: `translate3d(${endX}px, ${endY}px, 0) scale(0.75)`, opacity: 0.9 }
-    ], {
-      duration: M.fly * 1000,
-      easing: 'cubic-bezier(.22,1,.36,1)',
-      fill: 'forwards'
-    });
-
-    anim.onfinish = () => {
-      fly.classList.remove('is-active');
-      startMagicSweep();
-    };
-  }
-
-  function selectLook(index, animateSwap, sourceCard) {
-    const n = LOOKS.length;
-    activeIdx = ((index % n) + n) % n;
-    const look = LOOKS[activeIdx];
-    updateDetails(look, activeIdx);
-    positionCards();
-
-    const nextSrc = look.look;
-    const pre = new Image();
-    pre.decoding = 'async';
-    pre.src = nextSrc;
-    const applyImage = () => {
-      if (!animateSwap || reduced) {
-        modelA.src = nextSrc;
-        modelB.classList.remove('is-revealing');
-        modelB.style.clipPath = '';
-        return;
-      }
-      modelB.src = nextSrc;
-      flyBagFromCard(sourceCard || cards[activeIdx], look);
-    };
-
-    if (pre.decode) {
-      pre.decode().then(applyImage).catch(applyImage);
-    } else {
-      pre.onload = applyImage;
-      pre.onerror = applyImage;
-    }
-  }
-
-  // Category pills with sliding black highlight
-  function moveNavPill(link) {
-    if (!link) return;
-    navPill.style.width = `${link.offsetWidth}px`;
-    navPill.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
-  }
-
-  navLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.forEach((a) => a.classList.remove('is-active'));
-      link.classList.add('is-active');
-      moveNavPill(link);
-
-      const cat = link.dataset.cat;
-      if (cat && cat !== 'all') {
-        const matchIdx = LOOKS.findIndex((item) => item.cat.toLowerCase() === cat.toLowerCase());
-        if (matchIdx !== -1) selectLook(matchIdx, true, cards[matchIdx]);
-      } else {
-        selectLook(0, true, cards[0]);
-      }
-    });
-  });
-
-  // Bag state, popup & drawer
-  function saveBag() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (_) {}
-  }
-
-  function totalBagQty() {
-    return bag.reduce((sum, item) => sum + item.qty, 0);
-  }
-
-  function renderDrawer() {
-    const totalQty = totalBagQty();
-    bagCountEl.textContent = String(totalQty);
-    drawerList.innerHTML = '';
-
-    if (!bag.length) {
-      drawerEmpty.hidden = false;
-      drawerTotal.textContent = fmtINR(0);
-      return;
-    }
-
-    drawerEmpty.hidden = true;
-    let subtotal = 0;
-
-    bag.forEach((item) => {
-      subtotal += item.price * item.qty;
-      const li = document.createElement('li');
-      li.className = 'drawer__row';
-      li.innerHTML = `
-        <img src="${item.card}" alt="${item.name}">
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:700">${item.name}</div>
-          <div style="font-size:11px;color:var(--muted)">${item.cat} · ${item.colour}</div>
-          <div class="qty-ctrl">
-            <button type="button" data-dec="${item.id}" aria-label="Decrease quantity">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-inc="${item.id}" aria-label="Increase quantity">+</button>
-            <button type="button" data-rm="${item.id}" style="margin-left:8px;width:auto;border-radius:999px;padding:0 8px;font-size:11px;font-weight:500">Remove</button>
-          </div>
-        </div>
-        <strong style="font-size:13px">${fmtINR(item.price * item.qty)}</strong>
-      `;
-      drawerList.appendChild(li);
-    });
-
-    drawerTotal.textContent = fmtINR(subtotal);
-  }
-
-  drawerList.addEventListener('click', (e) => {
-    const dec = e.target.closest('[data-dec]');
-    const inc = e.target.closest('[data-inc]');
-    const rm = e.target.closest('[data-rm]');
-    if (dec) {
-      const id = dec.dataset.dec;
-      const found = bag.find((x) => x.id === id);
-      if (found) { found.qty -= 1; if (found.qty <= 0) bag = bag.filter((x) => x.id !== id); }
-    } else if (inc) {
-      const id = inc.dataset.inc;
-      const found = bag.find((x) => x.id === id);
-      if (found) found.qty += 1;
-    } else if (rm) {
-      bag = bag.filter((x) => x.id !== rm.dataset.rm);
-    } else {
-      return;
-    }
-    saveBag();
-    renderDrawer();
-  });
-
-  function hideToast() {
-    clearTimeout(popupTimer);
-    toastEl.hidden = true;
-  }
-
-  function scheduleToastHide() {
-    clearTimeout(popupTimer);
-    if (reduced) return;
-    popupTimer = setTimeout(hideToast, M.popup * 1000);
-  }
-
-  function showToastFor(look, qty) {
-    document.getElementById('toastImg').src = look.card;
-    document.getElementById('toastImg').alt = look.name;
-    document.getElementById('toastName').textContent = look.name;
-    document.getElementById('toastMeta').textContent = `${look.cat} · ${look.colour}`;
-    document.getElementById('toastQty').textContent = `Qty ${qty}`;
-    document.getElementById('toastPrice').textContent = fmtINR(look.price * qty);
-    const totalQty = totalBagQty();
-    document.getElementById('toastCount').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'} in bag`;
-    toastEl.hidden = false;
-    scheduleToastHide();
-  }
-
-  toastEl.addEventListener('pointerenter', () => clearTimeout(popupTimer));
-  toastEl.addEventListener('pointerleave', () => { if (!toastEl.hidden) scheduleToastHide(); });
-  document.getElementById('toastX').addEventListener('click', hideToast);
-  document.getElementById('toastKeep').addEventListener('click', hideToast);
-  document.getElementById('toastView').addEventListener('click', () => { hideToast(); openDrawer(); });
-
-  function openDrawer() {
-    renderDrawer();
-    scrimEl.hidden = false;
-    drawerEl.hidden = false;
-    document.getElementById('drawerClose').focus();
-  }
-
-  function closeDrawer() {
-    scrimEl.hidden = true;
-    drawerEl.hidden = true;
-    document.getElementById('bagBtn').focus();
-  }
-
-  document.getElementById('bagBtn').addEventListener('click', openDrawer);
-  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-  scrimEl.addEventListener('click', closeDrawer);
-
-  document.getElementById('addBtn').addEventListener('click', () => {
-    const look = LOOKS[activeIdx];
-    const existing = bag.find((x) => x.id === look.id);
-    if (existing) existing.qty += 1;
-    else bag.push({ id: look.id, name: look.name, cat: look.cat, colour: look.colour, price: look.price, card: look.card, qty: 1 });
-    saveBag();
-    renderDrawer();
-    showToastFor(look, existing ? existing.qty : 1);
-  });
-
-  document.getElementById('nextBtn').addEventListener('click', () => {
-    selectLook(activeIdx + 1, true, cards[(activeIdx + 1) % cards.length]);
-  });
-
-  // Drag & wheel on belt
-  beltEl.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    dragMoved = false;
-    dragStartX = e.clientX;
-    dragStartOffset = beltOffset;
-    beltEl.setPointerCapture(e.pointerId);
-  });
-
-  beltEl.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 4) dragMoved = true;
-    beltOffset = dragStartOffset - dx;
-    positionCards();
-  });
-
-  beltEl.addEventListener('pointerup', (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    if (beltEl.hasPointerCapture(e.pointerId)) beltEl.releasePointerCapture(e.pointerId);
-  });
-
-  beltEl.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    beltOffset += (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * 0.8;
-    positionCards();
-  }, { passive: false });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (!drawerEl.hidden) closeDrawer();
-      else if (!toastEl.hidden) hideToast();
-      return;
-    }
-    if (!drawerEl.hidden) return;
-    if (e.key === 'ArrowRight') selectLook(activeIdx + 1, true, cards[(activeIdx + 1) % cards.length]);
-    if (e.key === 'ArrowLeft') selectLook(activeIdx - 1, true, cards[(activeIdx - 1 + cards.length) % cards.length]);
-  });
-
-  // Single rAF loop for ring, reveal transition, belt drift and magic sweep
-  let lastFrame = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-
-    if (!revealActive && revealProgress < 1 && !reduced) {
-      ringAngle += M.ringSpin * dt;
-    }
-
-    if (revealActive) {
-      revealProgress = Math.min(1, (now - revealStart) / (M.reveal * 1000));
-      if (revealProgress >= 1) revealActive = false;
-    }
-
-    if (revealProgress >= 1 && !isDragging && !reduced) {
-      const baseSpeed = isPhone() ? M.beltPhone : M.beltDesktop;
-      const speed = isHovered ? baseSpeed * M.hoverSlow : baseSpeed;
-      beltOffset += speed * dt;
-    }
-
-    positionCards();
-    drawSweep(now);
-    requestAnimationFrame(frame);
-  }
-
-  // Loader & cold first-look readiness
-  const loaderStart = performance.now();
-  const minLoaderMs = reduced ? 0 : M.loaderMin * 1000;
-  let pct = 0;
-  const pctTimer = setInterval(() => {
-    pct = Math.min(99, pct + 3);
-    loadNumEl.textContent = String(pct);
-  }, 45);
-
-  function finishLoader() {
-    clearInterval(pctTimer);
-    loadNumEl.textContent = '100';
-    setTimeout(() => {
-      page.classList.remove('is-loading');
-      moveNavPill(document.querySelector('.nav a.is-active'));
-      if (!reduced) {
-        revealActive = true;
-        revealStart = performance.now();
-      } else {
-        revealProgress = 1;
-        positionCards();
-      }
-      // Queue non-critical outfit photos after reveal
-      const queueIdle = () => {
-        const rest = LOOKS.slice(1);
-        let idx = 0;
-        const step = () => {
-          if (idx >= rest.length) return;
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = rest[idx].look;
-          idx += 1;
-          if ('requestIdleCallback' in window) requestIdleCallback(step, { timeout: 1200 });
-          else setTimeout(step, 180);
-        };
-        if ('requestIdleCallback' in window) requestIdleCallback(step, { timeout: 1200 });
-        else setTimeout(step, 180);
-      };
-      setTimeout(queueIdle, Math.round(M.reveal * 1000) + 120);
-    }, 140);
-  }
-
-  const waitFirstLook = new Promise((resolve) => {
-    if (modelA.complete) resolve();
-    else {
-      modelA.addEventListener('load', resolve, { once: true });
-      modelA.addEventListener('error', resolve, { once: true });
-    }
-  });
-
-  Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    waitFirstLook,
-    new Promise((r) => setTimeout(r, minLoaderMs))
-  ]).then(finishLoader);
-
-  updateDetails(LOOKS[activeIdx], activeIdx);
-  renderDrawer();
-  positionCards();
-  window.addEventListener('resize', () => {
-    moveNavPill(document.querySelector('.nav a.is-active'));
-    positionCards();
-  });
-  requestAnimationFrame(frame);
-})();
-</script>
-</body>
-</html>
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noor – One Model, Every Cloth</title>
-<meta name="description" content="One model, every piece of clothing. Pick a garment and see it worn.">
-<link rel="preload" href="assets/BigShoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/model-base.webp" imagesrcset="assets/model-base-m.webp 640w, assets/model-base.webp 1115w" imagesizes="(max-width: 760px) 86vw, 600px" fetchpriority="high">
-<style>
-  @font-face {
-    font-family: 'Big Shoulders';
-    src: url('assets/BigShoulders-latin.woff2') format('woff2');
-    font-weight: 900;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Inter';
-    src: url('assets/Inter-latin.woff2') format('woff2');
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --noor-accent: #4a4fd6;
-    --noor-spark: #968cff;
-    --bg: #ffffff;
-    --ink: #111111;
-    --muted: #666666;
-    --line: rgba(17, 17, 17, 0.12);
-    --surface: #f7f7f7;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
-
-  .noor-page { position: relative; min-height: 100dvh; background: var(--bg); }
-  .noor-page :focus-visible { outline: 2px solid var(--noor-accent); outline-offset: 2px; }
-
-  /* Loader */
-  .loader {
-    position: fixed; inset: 0; z-index: 60; background: #ffffff;
-    display: flex; flex-direction: column; justify-content: space-between; padding: 28px;
-    transition: opacity 0.45s ease, visibility 0.45s ease;
-  }
-  .noor-page:not(.is-loading) .loader { opacity: 0; visibility: hidden; pointer-events: none; }
-  .loader__logo { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: 0.02em; }
-  .loader__count { display: flex; align-items: baseline; justify-content: space-between; }
-  .loader__label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .loader__num { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: clamp(56px, 9vw, 112px); line-height: 0.9; }
-  .loader__num i { font-style: normal; font-size: 0.45em; margin-left: 4px; }
-
-  /* Floating pill header */
-  .top {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 30;
-    width: min(94vw, 1120px); height: 54px; padding: 6px 8px 6px 18px;
-    border-radius: 999px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
-    border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .logo { font-family: 'Big Shoulders', sans-serif; font-weight: 900; font-size: 24px; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; }
-  .nav { position: relative; display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 62%; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav__pill {
-    position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px;
-    background: var(--ink); z-index: 0; transition: transform 0.28s cubic-bezier(.22,1,.36,1), width 0.28s cubic-bezier(.22,1,.36,1);
-    pointer-events: none;
-  }
-  .nav a {
-    position: relative; z-index: 1; text-decoration: none; font-size: 13px; font-weight: 500;
-    color: var(--ink); padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: color 0.2s ease;
-  }
-  .nav a.is-active { color: #ffffff; }
-
-  .bagbtn {
-    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
-    border-radius: 999px; border: 1px solid var(--line); background: #ffffff; color: var(--ink);
-    font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .bagbtn svg { width: 15px; height: 15px; }
-  .bagbtn__n {
-    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
-    background: var(--ink); color: #ffffff; font-size: 11px; font-weight: 700;
-    display: inline-grid; place-items: center;
-  }
-
-  /* Main single-screen stage */
-  .nr-stage {
-    position: relative; width: 100%; min-height: 100dvh; padding-top: 84px;
-    display: grid; grid-template-columns: 240px minmax(260px, 1fr) 260px;
-    align-items: center; gap: 20px; max-width: 1380px; margin: 0 auto; padding-inline: 24px;
-  }
-  .headline {
-    grid-column: 1 / -1; text-align: center; font-family: 'Big Shoulders', sans-serif;
-    font-weight: 900; font-size: clamp(44px, 7.5vw, 112px); line-height: 0.92;
-    letter-spacing: -0.01em; text-transform: uppercase; pointer-events: none; z-index: 2;
-  }
-  .headline span { display: inline-block; margin-inline: 0.14em; }
-
-  .belt {
-    position: relative; width: 100%; height: 320px; grid-column: 2;
-    display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; touch-action: pan-y;
-  }
-  .belt:active { cursor: grabbing; }
-  .belt__canvas { position: relative; width: 100%; height: 100%; }
-  .card {
-    position: absolute; left: 50%; top: 50%; width: 112px; height: 112px;
-    margin-left: -56px; margin-top: -56px; border-radius: 14px; background: var(--surface);
-    border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .card.is-selected { border-color: var(--noor-accent); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
-  .card img { width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
-  .card__tag { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
-
-  .model {
-    position: relative; grid-column: 2; justify-self: center;
-    width: min(86vw, 460px); aspect-ratio: 1115 / 1672; overflow: hidden; z-index: 4;
-  }
-  .model__img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0; pointer-events: none;
-  }
-  .model__img.is-on { opacity: 1; z-index: 1; }
-  .model__img.is-revealing { opacity: 1; z-index: 2; }
-
-  .sweep-canvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 5;
-  }
-
-  .wearing {
-    grid-column: 1; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 6;
-  }
-  .wearing__label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--noor-accent); }
-  .wearing__img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #ffffff; border-radius: 10px; padding: 8px; }
-  .wearing__row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
-  .wearing__name { font-weight: 600; }
-  .wearing__price { font-weight: 700; }
-
-  .info {
-    grid-column: 3; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 6;
-  }
-  .info__meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .info__cat { color: var(--noor-accent); text-transform: uppercase; letter-spacing: 0.06em; }
-  .info__name { font-family: 'Big Shoulders', sans-serif; font-size: 36px; font-weight: 900; line-height: 0.98; text-transform: uppercase; }
-  .info__desc { font-size: 13px; line-height: 1.45; color: var(--muted); }
-  .info__price { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
-  .info__price b { font-size: 20px; }
-  .info__price span { font-size: 12px; color: var(--muted); }
-  .info__actions { display: flex; gap: 8px; margin-top: 6px; }
-
-  .nr-btn {
-    border: 1px solid var(--ink); border-radius: 999px; padding: 10px 16px;
-    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
-  .nr-btn--dark { background: var(--ink); color: #ffffff; flex: 1; }
-  .nr-btn--line { background: #ffffff; color: var(--ink); }
-  .nr-btn--block { width: 100%; }
-  .nr-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  /* Flying cloth */
-  .fly { position: fixed; left: 0; top: 0; width: 76px; height: 76px; z-index: 55; pointer-events: none; display: none; }
-  .fly.is-active { display: block; }
-  .fly img { width: 100%; height: 100%; object-fit: contain; }
-
-  /* Added to your bag popup */
-  .toast {
-    position: fixed; right: 20px; bottom: 20px; width: min(92vw, 350px);
-    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
-    padding: 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.14); z-index: 45;
-  }
-  .toast__head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
-  .toast__check { width: 20px; height: 20px; border-radius: 50%; background: var(--noor-accent); color: #fff; display: inline-grid; place-items: center; font-size: 12px; }
-  .toast__x { margin-left: auto; background: none; border: none; font-size: 18px; cursor: pointer; }
-  .toast__item { display: flex; gap: 12px; align-items: center; }
-  .toast__item img { width: 64px; height: 64px; object-fit: contain; background: var(--surface); border-radius: 10px; padding: 4px; }
-  .toast__item h3 { font-size: 14px; font-weight: 700; }
-  .toast__meta { font-size: 12px; color: var(--muted); }
-  .toast__row { display: flex; justify-content: space-between; font-size: 12px; margin-top: 4px; }
-  .toast__count { display: block; font-size: 11px; color: var(--muted); margin-top: 8px; }
-  .toast__actions { display: flex; gap: 8px; margin-top: 10px; }
-
-  /* Drawer */
-  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 50; }
-  .drawer {
-    position: fixed; top: 0; right: 0; width: min(92vw, 390px); height: 100dvh;
-    background: #ffffff; z-index: 52; padding: 20px; display: flex; flex-direction: column;
-    box-shadow: -12px 0 36px rgba(0,0,0,0.14);
-  }
-  .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .drawer__x { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
-  .drawer__list { list-style: none; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-block: 14px; }
-  .drawer__row { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .drawer__row img { width: 56px; height: 56px; object-fit: contain; background: var(--surface); border-radius: 8px; }
-  .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
-  .qty-ctrl button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
-  .drawer__empty { color: var(--muted); font-size: 13px; text-align: center; margin-block: 24px; }
-  .drawer__foot { border-top: 1px solid var(--line); padding-top: 14px; }
-  .drawer__total { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 12px; }
-  .drawer__note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
-
-  @media (max-width: 900px) {
-    .nr-stage { grid-template-columns: 1fr; padding-bottom: 36px; }
-    .headline, .belt, .model, .wearing, .info { grid-column: 1; }
-    .belt { height: 220px; }
-    .model { width: min(86vw, 340px); }
-    .nav { max-width: 52%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .loader, .nav__pill, .card, .fly, .model__img { transition: none !important; animation: none !important; }
-  }
-</style>
-</head>
-<body>
-<div class="noor-page is-loading" id="noorPage">
-
-<!-- Loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <span class="loader__logo">Noor.</span>
-  <div class="loader__count">
-    <span class="loader__label">Loading looks</span>
-    <span class="loader__num"><b id="loadNum">0</b><i>%</i></span>
-  </div>
-</div>
-
-<header class="top" id="top">
-  <a class="logo" href="#" aria-label="Noor home">Noor.</a>
-  <nav class="nav" aria-label="Clothing categories">
-    <span class="nav__pill" id="navPill" aria-hidden="true"></span>
-    <a href="#" data-cat="all" class="is-active">New in</a>
-    <a href="#" data-cat="Outerwear">Outerwear</a>
-    <a href="#" data-cat="Topwear">Topwear</a>
-    <a href="#" data-cat="Bottoms">Bottoms</a>
-    <a href="#" data-cat="Knitwear">Knitwear</a>
-    <a href="#" data-cat="Sets">Sets</a>
-  </nav>
-  <button class="bagbtn" id="bagBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5h10l-.8 8.5H3.8L3 5.5Z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Bag <span class="bagbtn__n" id="bagCount">0</span></button>
-</header>
-
-<main class="nr-stage" id="stage">
-  <h1 class="headline" id="headline"><span>One model.</span><span>Every cloth.</span></h1>
-
-  <div class="belt" id="belt" role="listbox" aria-label="Clothes. Use left and right arrow keys to change outfit.">
-    <div class="belt__canvas" id="beltCanvas"></div>
-  </div>
-
-  <div class="model" id="model">
-    <img class="model__img is-on" id="modelA" src="assets/model-base.webp" srcset="assets/model-base-m.webp 640w, assets/model-base.webp 1115w" sizes="(max-width: 760px) 86vw, 600px" alt="Model in a tailored blazer, crisp top and trousers" width="1115" height="1672" fetchpriority="high">
-    <img class="model__img" id="modelB" alt="" width="1115" height="1672" decoding="async" aria-hidden="true">
-    <canvas class="sweep-canvas" id="sweepCanvas" width="460" height="690" aria-hidden="true"></canvas>
-  </div>
-
-  <aside class="wearing" id="wearing" aria-live="polite">
-    <span class="wearing__label">Now wearing</span>
-    <img class="wearing__img" id="wearImg" src="assets/cloth-blazer.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
-    <div class="wearing__row"><span class="wearing__name" id="wearName">—</span><span class="wearing__price" id="wearPrice"></span></div>
-  </aside>
-
-  <section class="info" id="info" aria-live="polite">
-    <div class="info__meta"><span id="infoIdx">01 / 09</span><span class="info__cat" id="infoCat">Outerwear</span></div>
-    <h2 class="info__name" id="infoName">The Plaid Blazer</h2>
-    <p class="info__desc" id="infoDesc"></p>
-    <div class="info__price"><b id="infoPrice"></b><span id="infoSpec"></span></div>
-    <div class="info__actions">
-      <button class="nr-btn nr-btn--dark" id="addBtn" type="button">Add to bag</button>
-      <button class="nr-btn nr-btn--line" id="nextBtn" type="button">Next →</button>
+  <div class="grid" id="grid">
+    <div class="cell" data-idx="0">
+      <div class="cell__head"><strong>STILL 01 · OPEN</strong><span>Bento Unfold · Beat 05</span></div>
+      <canvas class="still" id="c0" width="1440" height="1440"></canvas>
     </div>
-  </section>
-</main>
-
-<div class="fly" id="fly" aria-hidden="true"><img alt="" id="flyImg"></div>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <div class="toast__head">
-    <span class="toast__check" aria-hidden="true">✓</span>
-    <span class="toast__title">Added to your bag</span>
-    <button class="toast__x" id="toastX" type="button" aria-label="Close">×</button>
-  </div>
-  <div class="toast__item">
-    <img id="toastImg" alt="" width="76" height="76" decoding="async">
-    <div>
-      <h3 id="toastName">The Plaid Blazer</h3>
-      <p class="toast__meta" id="toastMeta"></p>
-      <div class="toast__row"><span id="toastQty">Qty 1</span><b id="toastPrice"></b></div>
+    <div class="cell" data-idx="1">
+      <div class="cell__head"><strong>STILL 02 · GLASS</strong><span>Liquid Orb & Lock Screen · Beat 18</span></div>
+      <canvas class="still" id="c1" width="1440" height="1440"></canvas>
+    </div>
+    <div class="cell" data-idx="2">
+      <div class="cell__head"><strong>STILL 03 · STAGE</strong><span>Phone, Mac Window & Print Card · Beat 33</span></div>
+      <canvas class="still" id="c2" width="1440" height="1440"></canvas>
+    </div>
+    <div class="cell" data-idx="3">
+      <div class="cell__head"><strong>STILL 04 · WALL</strong><span>Shadow Wall Print & Return · Beat 48</span></div>
+      <canvas class="still" id="c3" width="1440" height="1440"></canvas>
     </div>
   </div>
-  <span class="toast__count" id="toastCount"></span>
-  <div class="toast__actions">
-    <button class="nr-btn nr-btn--line" id="toastKeep" type="button">Keep shopping</button>
-    <button class="nr-btn nr-btn--dark" id="toastView" type="button">View bag</button>
-  </div>
-</div>
 
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="drawer__head">
-    <h2 id="drawerTitle">Your bag</h2>
-    <button class="drawer__x" id="drawerClose" type="button" aria-label="Close bag">Close</button>
-  </div>
-  <ul class="drawer__list" id="drawerList"></ul>
-  <p class="drawer__empty" id="drawerEmpty">Nothing here yet. Pick a piece of clothing.</p>
-  <div class="drawer__foot">
-    <div class="drawer__total"><span>Subtotal</span><b id="drawerTotal">₹0</b></div>
-    <button class="nr-btn nr-btn--dark nr-btn--block" type="button" disabled>Checkout (demo)</button>
-    <p class="drawer__note">Demo store. Nothing is charged or sent.</p>
-  </div>
-</aside>
-</div>
+  <script>
+    const S = 1440;
+    const CANVAS_BG = "#f4f2ed";
+    const INK = "#111110";
 
-<script id="noor-motion-controls">
-/* Animation controls. Defaults reproduce the original motion. */
-const uichemy_controller_bridge = {
-  "loader_min_seconds": {"value": 2.1, "label": "Loader minimum time", "group": "Opening", "help": "Shortest time the spinning cloth ring and percentage counter stay on screen.", "unit": "s", "target": ".loader"},
-  "ring_spin_speed": {"value": 0.55, "label": "Loader ring spin speed", "group": "Opening", "help": "How fast the ring of clothes turns while the page loads. 0 stops it.", "unit": "rad/s", "target": "#belt"},
-  "reveal_seconds": {"value": 1.5, "label": "Ring to line transition", "group": "Opening", "help": "Seconds for the ring of clothes to unfold into the diagonal line behind the model.", "unit": "s", "target": "#belt"},
-  "belt_speed_desktop": {"value": 40, "label": "Cloth line speed (desktop)", "group": "Bag line", "help": "How fast the line of clothes drifts on wider screens.", "unit": "px/s", "target": "#belt"},
-  "belt_speed_phone": {"value": 26, "label": "Cloth line speed (phone)", "group": "Bag line", "help": "How fast the line of clothes drifts on phones (760 px wide and below).", "unit": "px/s", "target": "#belt"},
-  "hover_slowdown": {"value": 0.12, "label": "Speed while hovering a cloth", "group": "Bag line", "help": "Share of normal drift speed kept while hovering a clothing item.", "unit": "x", "target": ".card"},
-  "fly_seconds": {"value": 0.98, "label": "Cloth flight time", "group": "Outfit swap", "help": "Seconds for a picked piece of clothing to fly onto the model.", "unit": "s", "target": "#fly"},
-  "magic_sweep_seconds": {"value": 0.82, "label": "Magic sweep time", "group": "Outfit swap", "help": "Seconds for the electric line to sweep up the model while the new look appears.", "unit": "s", "target": "#model"},
-  "spark_colour": {"value": "#968cff", "type": "color", "label": "Magic sweep glow colour", "group": "Outfit swap", "help": "Tint of the glow around the electric line. The core of the line stays white.", "target": "#model"},
-  "accent_colour": {"value": "#4a4fd6", "type": "color", "label": "Accent colour", "group": "Colours", "help": "Category label and keyboard focus colour.", "target": ".noor-page"},
-  "popup_seconds": {"value": 4.2, "label": "Added-to-bag popup time", "group": "Bag", "help": "Seconds the Added to your bag popup stays open (pauses on hover).", "unit": "s", "target": "#toast"}
-};
-(function(){
-  const num=(v,d)=>{v=v&&typeof v==='object'?v.value:v;v=parseFloat(v);return Number.isFinite(v)?v:d;};
-  const hex=(v,d)=>{v=v&&typeof v==='object'?v.value:v;return typeof v==='string'&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim())?v.trim():d;};
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-  window.NOOR_MOTION={
-    loaderMin:clamp(num(uichemy_controller_bridge.loader_min_seconds,2.1),0,20),
-    ringSpin:clamp(num(uichemy_controller_bridge.ring_spin_speed,.55),0,10),
-    reveal:clamp(num(uichemy_controller_bridge.reveal_seconds,1.5),0.05,20),
-    beltDesktop:clamp(num(uichemy_controller_bridge.belt_speed_desktop,40),0,600),
-    beltPhone:clamp(num(uichemy_controller_bridge.belt_speed_phone,26),0,600),
-    hoverSlow:clamp(num(uichemy_controller_bridge.hover_slowdown,.12),0,1),
-    fly:clamp(num(uichemy_controller_bridge.fly_seconds,.98),0.1,10),
-    sweep:clamp(num(uichemy_controller_bridge.magic_sweep_seconds,.82),0.05,10),
-    spark:hex(uichemy_controller_bridge.spark_colour,'#968cff'),
-    accent:hex(uichemy_controller_bridge.accent_colour,'#4a4fd6'),
-    popup:clamp(num(uichemy_controller_bridge.popup_seconds,4.2),0.2,30)
-  };
-})();
-</script>
+    function drawPhotoBlock(ctx, x, y, w, h, hueA, hueB, label) {
+      const g = ctx.createLinearGradient(x, y, x + w, y + h);
+      g.addColorStop(0, hueA);
+      g.addColorStop(1, hueB);
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
 
-<script>
-(function(){
-  const M = window.NOOR_MOTION;
-  const page = document.getElementById('noorPage');
-  const root = document.documentElement;
-  root.style.setProperty('--noor-accent', M.accent);
-  root.style.setProperty('--noor-spark', M.spark);
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath();
+      ctx.arc(x + w * 0.68, y + h * 0.32, Math.min(w, h) * 0.24, 0, Math.PI * 2);
+      ctx.fill();
 
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
-
-  const CLOTHES = [
-    { id: 'blazer', name: 'The Plaid Blazer', cat: 'Outerwear', colour: 'Charcoal Check', price: 4890, spec: 'Wool blend · Relaxed fit', desc: 'Structured double-breasted blazer with soft shoulder drape.', card: 'assets/cloth-blazer-240.webp', wear: 'assets/cloth-blazer.webp', look: 'assets/look-blazer.webp' },
-    { id: 'trench', name: 'The Trench Coat', cat: 'Outerwear', colour: 'Sandstone', price: 6290, spec: 'Cotton twill · Belted', desc: 'Classic storm-flap trench cut for clean movement.', card: 'assets/cloth-trench-240.webp', wear: 'assets/cloth-trench.webp', look: 'assets/look-trench.webp' },
-    { id: 'poplin', name: 'The Poplin Shirt', cat: 'Topwear', colour: 'Optic White', price: 2490, spec: 'Crisp cotton · Boxy fit', desc: 'Lightweight poplin shirt with concealed placket.', card: 'assets/cloth-poplin-240.webp', wear: 'assets/cloth-poplin.webp', look: 'assets/look-poplin.webp' },
-    { id: 'knit-polo', name: 'The Ribbed Polo', cat: 'Knitwear', colour: 'Espresso', price: 2890, spec: 'Fine merino · Slim fit', desc: 'Close-gauge knit polo with clean collar rib.', card: 'assets/cloth-polo-240.webp', wear: 'assets/cloth-polo.webp', look: 'assets/look-polo.webp' },
-    { id: 'pleated-pant', name: 'The Pleated Trouser', cat: 'Bottoms', colour: 'Ivory Chalk', price: 3590, spec: 'Drape weave · Wide leg', desc: 'Tailored single-pleat trousers with fluid leg line.', card: 'assets/cloth-trouser-240.webp', wear: 'assets/cloth-trouser.webp', look: 'assets/look-trouser.webp' },
-    { id: 'cargo-denim', name: 'The Relaxed Denim', cat: 'Bottoms', colour: 'Washed Slate', price: 3890, spec: '13oz denim · Straight', desc: 'Everyday straight-leg denim with clean seam finish.', card: 'assets/cloth-denim-240.webp', wear: 'assets/cloth-denim.webp', look: 'assets/look-denim.webp' },
-    { id: 'cardigan', name: 'The Cropped Cardigan', cat: 'Knitwear', colour: 'Cobalt Blue', price: 3290, spec: 'Soft yarn · Cropped', desc: 'Button-front knit cardigan that layers easily over tees.', card: 'assets/cloth-cardigan-240.webp', wear: 'assets/cloth-cardigan.webp', look: 'assets/look-cardigan.webp' },
-    { id: 'overshirt', name: 'The Utility Overshirt', cat: 'Topwear', colour: 'Olive Moss', price: 3190, spec: 'Brushed twill · Oversized', desc: 'Patch-pocket overshirt built for transitional weather.', card: 'assets/cloth-overshirt-240.webp', wear: 'assets/cloth-overshirt.webp', look: 'assets/look-overshirt.webp' },
-    { id: 'coord-set', name: 'The Studio Co-ord', cat: 'Sets', colour: 'Onyx Black', price: 5490, spec: '2-piece set · Relaxed', desc: 'Matched jacket and trousers designed as one silhouette.', card: 'assets/cloth-set-240.webp', wear: 'assets/cloth-set.webp', look: 'assets/look-set.webp' }
-  ];
-
-  const STORAGE_KEY = 'noor_demo_clothes_bag_v1';
-  let bag = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (Array.isArray(saved)) bag = saved;
-  } catch (_) {}
-
-  let activeIdx = 0;
-  let ringAngle = 0;
-  let beltOffset = 0;
-  let isHovered = false;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartOffset = 0;
-  let dragMoved = false;
-  let revealProgress = reduced ? 1 : 0;
-  let revealActive = false;
-  let revealStart = 0;
-  let sweepActive = false;
-  let sweepStart = 0;
-  let popupTimer = null;
-
-  const beltEl = document.getElementById('belt');
-  const beltCanvas = document.getElementById('beltCanvas');
-  const modelA = document.getElementById('modelA');
-  const modelB = document.getElementById('modelB');
-  const sweepCanvas = document.getElementById('sweepCanvas');
-  const sweepCtx = sweepCanvas.getContext('2d');
-  const wearImg = document.getElementById('wearImg');
-  const wearName = document.getElementById('wearName');
-  const wearPrice = document.getElementById('wearPrice');
-  const infoIdx = document.getElementById('infoIdx');
-  const infoCat = document.getElementById('infoCat');
-  const infoName = document.getElementById('infoName');
-  const infoDesc = document.getElementById('infoDesc');
-  const infoPrice = document.getElementById('infoPrice');
-  const infoSpec = document.getElementById('infoSpec');
-  const bagCountEl = document.getElementById('bagCount');
-  const loadNumEl = document.getElementById('loadNum');
-  const navPill = document.getElementById('navPill');
-  const navLinks = Array.from(document.querySelectorAll('.nav a'));
-  const toastEl = document.getElementById('toast');
-  const scrimEl = document.getElementById('scrim');
-  const drawerEl = document.getElementById('drawer');
-  const drawerList = document.getElementById('drawerList');
-  const drawerEmpty = document.getElementById('drawerEmpty');
-  const drawerTotal = document.getElementById('drawerTotal');
-
-  const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
-
-  const cards = CLOTHES.map((item, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card' + (i === activeIdx ? ' is-selected' : '');
-    btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
-    btn.setAttribute('aria-label', `${item.name}, ${item.cat}`);
-
-    const img = document.createElement('img');
-    img.src = isPhone() ? item.card : item.wear;
-    img.alt = item.name;
-    img.loading = 'eager';
-    img.decoding = 'async';
-
-    const tag = document.createElement('span');
-    tag.className = 'card__tag';
-    tag.textContent = item.cat;
-
-    btn.appendChild(img);
-    btn.appendChild(tag);
-
-    btn.addEventListener('pointerenter', () => { isHovered = true; });
-    btn.addEventListener('pointerleave', () => { isHovered = false; });
-    btn.addEventListener('click', (e) => {
-      if (dragMoved) return;
-      e.stopPropagation();
-      selectLook(i, true, btn);
-    });
-
-    beltCanvas.appendChild(btn);
-    return btn;
-  });
-
-  function positionCards() {
-    const n = cards.length;
-    const w = beltCanvas.clientWidth || 500;
-    const h = beltCanvas.clientHeight || 300;
-    const spacing = isPhone() ? 92 : 126;
-    const totalSpan = n * spacing;
-
-    cards.forEach((card, i) => {
-      const theta = ringAngle + (i / n) * Math.PI * 2;
-      const rx = Math.min(w, h) * 0.36;
-      const ry = Math.min(w, h) * 0.28;
-      const ringX = Math.cos(theta) * rx;
-      const ringY = Math.sin(theta) * ry;
-
-      let rawX = ((i * spacing - beltOffset) % totalSpan + totalSpan) % totalSpan;
-      if (rawX > totalSpan / 2) rawX -= totalSpan;
-      const lineX = rawX * 0.85;
-      const lineY = -rawX * 0.22;
-
-      const x = ringX + (lineX - ringX) * revealProgress;
-      const y = ringY + (lineY - ringY) * revealProgress;
-
-      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.85 + 0.15 * revealProgress).toFixed(3)})`;
-      card.classList.toggle('is-selected', i === activeIdx);
-      card.setAttribute('aria-selected', i === activeIdx ? 'true' : 'false');
-    });
-  }
-
-  function updateDetails(item, idx) {
-    infoIdx.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(CLOTHES.length).padStart(2, '0')}`;
-    infoCat.textContent = item.cat;
-    infoName.textContent = item.name;
-    infoDesc.textContent = item.desc;
-    infoPrice.textContent = fmtINR(item.price);
-    infoSpec.textContent = item.spec;
-
-    wearImg.src = isPhone() ? item.card : item.wear;
-    wearImg.alt = item.name;
-    wearName.textContent = item.name;
-    wearPrice.textContent = fmtINR(item.price);
-  }
-
-  function startMagicSweep() {
-    if (reduced) return;
-    sweepActive = true;
-    sweepStart = performance.now();
-  }
-
-  function drawSweep(now) {
-    const dpr = window.devicePixelRatio || 1;
-    const rect = modelA.getBoundingClientRect();
-    const cw = Math.max(1, Math.round(rect.width));
-    const ch = Math.max(1, Math.round(rect.height));
-    if (sweepCanvas.width !== cw * dpr || sweepCanvas.height !== ch * dpr) {
-      sweepCanvas.width = cw * dpr;
-      sweepCanvas.height = ch * dpr;
+      ctx.fillStyle = "rgba(17,17,16,0.45)";
+      ctx.font = "600 20px Geist, sans-serif";
+      ctx.fillText(label, x + 22, y + h - 22);
     }
 
-    sweepCtx.save();
-    sweepCtx.scale(dpr, dpr);
-    sweepCtx.clearRect(0, 0, cw, ch);
+    function drawLiquidGlassPanel(ctx, x, y, w, h, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.stroke();
 
-    if (!sweepActive) {
-      sweepCtx.restore();
-      return;
+      // Chromatic rim accent
+      ctx.beginPath();
+      ctx.roundRect(x + 2, y + 2, w - 4, h - 4, Math.max(2, r - 2));
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(150, 140, 255, 0.45)";
+      ctx.stroke();
+      ctx.restore();
     }
 
-    const elapsed = (now - sweepStart) / 1000;
-    const dur = Math.max(0.05, M.sweep);
-    const p = Math.min(1, elapsed / dur);
-    const yLine = ch * (1 - p);
-
-    modelB.style.clipPath = `inset(${Math.round((1 - p) * 100)}% 0 0 0)`;
-    modelB.classList.add('is-revealing');
-
-    sweepCtx.shadowColor = M.spark;
-    sweepCtx.shadowBlur = 16;
-    sweepCtx.strokeStyle = '#ffffff';
-    sweepCtx.lineWidth = 3;
-    sweepCtx.beginPath();
-    sweepCtx.moveTo(0, yLine);
-    sweepCtx.lineTo(cw, yLine);
-    sweepCtx.stroke();
-
-    sweepCtx.restore();
-
-    if (p >= 1) {
-      sweepActive = false;
-      sweepCtx.clearRect(0, 0, sweepCanvas.width, sweepCanvas.height);
-      modelA.src = modelB.src;
-      modelA.alt = `${CLOTHES[activeIdx].name} worn by model`;
-      modelA.classList.add('is-on');
-      modelB.classList.remove('is-revealing');
-      modelB.style.clipPath = '';
+    function drawCursor(ctx, x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 34);
+      ctx.lineTo(9, 25);
+      ctx.lineTo(16, 40);
+      ctx.lineTo(22, 37);
+      ctx.lineTo(15, 22);
+      ctx.lineTo(27, 22);
+      ctx.closePath();
+      ctx.fillStyle = "#111110";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      ctx.restore();
     }
-  }
 
-  function flyClothFromCard(sourceEl, item) {
-    if (reduced || !sourceEl) return;
-    const fly = document.getElementById('fly');
-    const flyImg = document.getElementById('flyImg');
-    const sRect = sourceEl.getBoundingClientRect();
-    const tRect = modelA.getBoundingClientRect();
+    // Still 1: Open / Bento Unfold
+    (function renderStill1() {
+      const ctx = document.getElementById("c0").getContext("2d");
+      ctx.fillStyle = CANVAS_BG;
+      ctx.fillRect(0, 0, S, S);
 
-    flyImg.src = isPhone() ? item.card : item.wear;
-    fly.classList.add('is-active');
+      // Wordmark header
+      ctx.fillStyle = INK;
+      ctx.font = "800 54px Archivo, sans-serif";
+      ctx.fillText("DRIFT.", 72, 108);
 
-    const startX = sRect.left + sRect.width / 2 - 38;
-    const startY = sRect.top + sRect.height / 2 - 38;
-    const endX = tRect.left + tRect.width * 0.52 - 38;
-    const endY = tRect.top + tRect.height * 0.42 - 38;
+      // Bento tiles
+      const tiles = [
+        [72, 160, 620, 520, "#d8cfc2", "#9e9282", "01 · HERO"],
+        [716, 160, 652, 250, "#c8d0d8", "#7c8b99", "02 · WIDE"],
+        [716, 430, 314, 250, "#e2c7b4", "#b88d70", "03 · SQUARE"],
+        [1054, 430, 314, 250, "#bfc8be", "#7d8c7c", "04 · FRAME"],
+        [72, 704, 410, 420, "#cfc6ba", "#8f8476", "05 · TALL"],
+        [506, 704, 524, 420, "#c5ced8", "#758494", "06 · BENTO"],
+        [1054, 704, 314, 420, "#dec7b8", "#a8836c", "07 · EDGE"]
+      ];
+      tiles.forEach(([x, y, w, h, a, b, lbl]) => drawPhotoBlock(ctx, x, y, w, h, a, b, lbl));
 
-    const anim = fly.animate([
-      { transform: `translate3d(${startX}px, ${startY}px, 0) scale(1)`, opacity: 1 },
-      { transform: `translate3d(${(startX + endX) * 0.5}px, ${Math.min(startY, endY) - 60}px, 0) scale(1.12)`, opacity: 1 },
-      { transform: `translate3d(${endX}px, ${endY}px, 0) scale(0.75)`, opacity: 0.9 }
-    ], {
-      duration: M.fly * 1000,
-      easing: 'cubic-bezier(.22,1,.36,1)',
-      fill: 'forwards'
-    });
+      // Active pill + cursor
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.roundRect(72, 1168, 220, 64, 32);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 22px Geist, sans-serif";
+      ctx.fillText("Inspect tile", 118, 1208);
 
-    anim.onfinish = () => {
-      fly.classList.remove('is-active');
-      startMagicSweep();
-    };
-  }
+      drawCursor(ctx, 980, 540, 1.35);
+    })();
 
-  function selectLook(index, animateSwap, sourceCard) {
-    const n = CLOTHES.length;
-    activeIdx = ((index % n) + n) % n;
-    const item = CLOTHES[activeIdx];
-    updateDetails(item, activeIdx);
-    positionCards();
+    // Still 2: Glass Orb & Lock Screen
+    (function renderStill2() {
+      const ctx = document.getElementById("c1").getContext("2d");
+      ctx.fillStyle = CANVAS_BG;
+      ctx.fillRect(0, 0, S, S);
 
-    const nextSrc = item.look;
-    const pre = new Image();
-    pre.decoding = 'async';
-    pre.src = nextSrc;
-    const applyImage = () => {
-      if (!animateSwap || reduced) {
-        modelA.src = nextSrc;
-        modelB.classList.remove('is-revealing');
-        modelB.style.clipPath = '';
-        return;
+      drawPhotoBlock(ctx, 180, 120, 1080, 1200, "#e6b88a", "#b5693d", "GOLDEN HOUR RELIGHT");
+
+      // Lock screen glass clock & player
+      drawLiquidGlassPanel(ctx, 290, 220, 860, 310, 48);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "700 132px Geist, sans-serif";
+      ctx.fillText("09:41", 435, 395);
+      ctx.font = "500 24px Geist, sans-serif";
+      ctx.fillText("MONDAY · 120 BPM", 585, 465);
+
+      // Glass music bar
+      drawLiquidGlassPanel(ctx, 340, 980, 760, 120, 60);
+      ctx.fillStyle = "#111110";
+      ctx.font = "600 24px Geist, sans-serif";
+      ctx.fillText("▶  Mixkit · 120 BPM Drop", 400, 1048);
+
+      // Liquid glass orb on side
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(1060, 740, 145, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.38)";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.stroke();
+      ctx.restore();
+
+      drawCursor(ctx, 1070, 750, 1.45);
+    })();
+
+    // Still 3: Stage (Phone, Mac Window & Framed Print)
+    (function renderStill3() {
+      const ctx = document.getElementById("c2").getContext("2d");
+      ctx.fillStyle = CANVAS_BG;
+      ctx.fillRect(0, 0, S, S);
+
+      // Phone frame on left
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.roundRect(90, 220, 310, 620, 46);
+      ctx.fill();
+      drawPhotoBlock(ctx, 108, 240, 274, 580, "#cfd6de", "#7f8d9c", "PHONE");
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.roundRect(195, 256, 100, 24, 12);
+      ctx.fill();
+
+      // Mac window in center-top
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(450, 150, 560, 420, 24);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(17,17,16,0.16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      drawPhotoBlock(ctx, 474, 206, 512, 336, "#dec8b6", "#9f7b63", "MAC WINDOW");
+
+      // Framed print card on right/bottom
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(770, 640, 560, 620);
+      ctx.fillStyle = "#e8e4dc";
+      ctx.fillRect(820, 690, 460, 440);
+      drawPhotoBlock(ctx, 875, 745, 350, 330, "#c7d0d8", "#738291", "FRAMED PRINT");
+
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.roundRect(875, 1165, 240, 56, 28);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "600 20px Geist, sans-serif";
+      ctx.fillText("Order print", 936, 1200);
+
+      drawCursor(ctx, 1020, 1195, 1.35);
+    })();
+
+    // Still 4: Wall (Plant Shadow Wall + Framed Print + Return)
+    (function renderStill4() {
+      const ctx = document.getElementById("c3").getContext("2d");
+      // Plain warm wall
+      ctx.fillStyle = "#e7e1d6";
+      ctx.fillRect(0, 0, S, S);
+
+      // Moving plant shadow shapes
+      ctx.fillStyle = "rgba(28, 26, 22, 0.14)";
+      for (let i = 0; i < 9; i++) {
+        ctx.beginPath();
+        ctx.ellipse(240 + i * 115, 260 + (i % 3) * 190, 95, 24, -0.55 + i * 0.08, 0, Math.PI * 2);
+        ctx.fill();
       }
-      modelB.src = nextSrc;
-      flyClothFromCard(sourceCard || cards[activeIdx], item);
-    };
 
-    if (pre.decode) {
-      pre.decode().then(applyImage).catch(applyImage);
-    } else {
-      pre.onload = applyImage;
-      pre.onerror = applyImage;
-    }
-  }
+      // Hanging framed print
+      ctx.fillStyle = "rgba(0,0,0,0.16)";
+      ctx.fillRect(412, 352, 632, 752);
+      ctx.fillStyle = INK;
+      ctx.fillRect(396, 336, 628, 748);
+      ctx.fillStyle = "#f4f2ed";
+      ctx.fillRect(436, 376, 548, 668);
+      drawPhotoBlock(ctx, 496, 436, 428, 548, "#d8cfc2", "#8b7f70", "WALL PRINT");
 
-  function moveNavPill(link) {
-    if (!link) return;
-    navPill.style.width = `${link.offsetWidth}px`;
-    navPill.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
-  }
-
-  navLinks.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.forEach((a) => a.classList.remove('is-active'));
-      link.classList.add('is-active');
-      moveNavPill(link);
-
-      const cat = link.dataset.cat;
-      if (cat && cat !== 'all') {
-        const matchIdx = CLOTHES.findIndex((item) => item.cat.toLowerCase() === cat.toLowerCase());
-        if (matchIdx !== -1) selectLook(matchIdx, true, cards[matchIdx]);
-      } else {
-        selectLook(0, true, cards[0]);
+      // Hexagonal iris guide ring
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const ang = (Math.PI / 3) * k - Math.PI / 6;
+        const px = 720 + Math.cos(ang) * 260;
+        const py = 710 + Math.sin(ang) * 260;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    })();
+
+    // Filter tabs
+    const tabs = document.querySelectorAll("#tabs button");
+    const cells = document.querySelectorAll("#grid .cell");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("is-on"));
+        btn.classList.add("is-on");
+        const f = btn.dataset.focus;
+        cells.forEach((c) => {
+          c.style.display = f === "all" || c.dataset.idx === f ? "" : "none";
+        });
+      });
     });
-  });
-
-  function saveBag() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (_) {}
-  }
-
-  function totalBagQty() {
-    return bag.reduce((sum, item) => sum + item.qty, 0);
-  }
-
-  function renderDrawer() {
-    const totalQty = totalBagQty();
-    bagCountEl.textContent = String(totalQty);
-    drawerList.innerHTML = '';
-
-    if (!bag.length) {
-      drawerEmpty.hidden = false;
-      drawerTotal.textContent = fmtINR(0);
-      return;
-    }
-
-    drawerEmpty.hidden = true;
-    let subtotal = 0;
-
-    bag.forEach((item) => {
-      subtotal += item.price * item.qty;
-      const li = document.createElement('li');
-      li.className = 'drawer__row';
-      li.innerHTML = `
-        <img src="${item.card}" alt="${item.name}">
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:700">${item.name}</div>
-          <div style="font-size:11px;color:var(--muted)">${item.cat} · ${item.colour}</div>
-          <div class="qty-ctrl">
-            <button type="button" data-dec="${item.id}" aria-label="Decrease quantity">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-inc="${item.id}" aria-label="Increase quantity">+</button>
-            <button type="button" data-rm="${item.id}" style="margin-left:8px;width:auto;border-radius:999px;padding:0 8px;font-size:11px;font-weight:500">Remove</button>
-          </div>
-        </div>
-        <strong style="font-size:13px">${fmtINR(item.price * item.qty)}</strong>
-      `;
-      drawerList.appendChild(li);
-    });
-
-    drawerTotal.textContent = fmtINR(subtotal);
-  }
-
-  drawerList.addEventListener('click', (e) => {
-    const dec = e.target.closest('[data-dec]');
-    const inc = e.target.closest('[data-inc]');
-    const rm = e.target.closest('[data-rm]');
-    if (dec) {
-      const id = dec.dataset.dec;
-      const found = bag.find((x) => x.id === id);
-      if (found) { found.qty -= 1; if (found.qty <= 0) bag = bag.filter((x) => x.id !== id); }
-    } else if (inc) {
-      const id = inc.dataset.inc;
-      const found = bag.find((x) => x.id === id);
-      if (found) found.qty += 1;
-    } else if (rm) {
-      bag = bag.filter((x) => x.id !== rm.dataset.rm);
-    } else {
-      return;
-    }
-    saveBag();
-    renderDrawer();
-  });
-
-  function hideToast() {
-    clearTimeout(popupTimer);
-    toastEl.hidden = true;
-  }
-
-  function scheduleToastHide() {
-    clearTimeout(popupTimer);
-    if (reduced) return;
-    popupTimer = setTimeout(hideToast, M.popup * 1000);
-  }
-
-  function showToastFor(item, qty) {
-    document.getElementById('toastImg').src = item.card;
-    document.getElementById('toastImg').alt = item.name;
-    document.getElementById('toastName').textContent = item.name;
-    document.getElementById('toastMeta').textContent = `${item.cat} · ${item.colour}`;
-    document.getElementById('toastQty').textContent = `Qty ${qty}`;
-    document.getElementById('toastPrice').textContent = fmtINR(item.price * qty);
-    const totalQty = totalBagQty();
-    document.getElementById('toastCount').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'} in bag`;
-    toastEl.hidden = false;
-    scheduleToastHide();
-  }
-
-  toastEl.addEventListener('pointerenter', () => clearTimeout(popupTimer));
-  toastEl.addEventListener('pointerleave', () => { if (!toastEl.hidden) scheduleToastHide(); });
-  document.getElementById('toastX').addEventListener('click', hideToast);
-  document.getElementById('toastKeep').addEventListener('click', hideToast);
-  document.getElementById('toastView').addEventListener('click', () => { hideToast(); openDrawer(); });
-
-  function openDrawer() {
-    renderDrawer();
-    scrimEl.hidden = false;
-    drawerEl.hidden = false;
-    document.getElementById('drawerClose').focus();
-  }
-
-  function closeDrawer() {
-    scrimEl.hidden = true;
-    drawerEl.hidden = true;
-    document.getElementById('bagBtn').focus();
-  }
-
-  document.getElementById('bagBtn').addEventListener('click', openDrawer);
-  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-  scrimEl.addEventListener('click', closeDrawer);
-
-  document.getElementById('addBtn').addEventListener('click', () => {
-    const item = CLOTHES[activeIdx];
-    const existing = bag.find((x) => x.id === item.id);
-    if (existing) existing.qty += 1;
-    else bag.push({ id: item.id, name: item.name, cat: item.cat, colour: item.colour, price: item.price, card: item.card, qty: 1 });
-    saveBag();
-    renderDrawer();
-    showToastFor(item, existing ? existing.qty : 1);
-  });
-
-  document.getElementById('nextBtn').addEventListener('click', () => {
-    selectLook(activeIdx + 1, true, cards[(activeIdx + 1) % cards.length]);
-  });
-
-  beltEl.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    dragMoved = false;
-    dragStartX = e.clientX;
-    dragStartOffset = beltOffset;
-    beltEl.setPointerCapture(e.pointerId);
-  });
-
-  beltEl.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 4) dragMoved = true;
-    beltOffset = dragStartOffset - dx;
-    positionCards();
-  });
-
-  beltEl.addEventListener('pointerup', (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    if (beltEl.hasPointerCapture(e.pointerId)) beltEl.releasePointerCapture(e.pointerId);
-  });
-
-  beltEl.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    beltOffset += (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * 0.8;
-    positionCards();
-  }, { passive: false });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (!drawerEl.hidden) closeDrawer();
-      else if (!toastEl.hidden) hideToast();
-      return;
-    }
-    if (!drawerEl.hidden) return;
-    if (e.key === 'ArrowRight') selectLook(activeIdx + 1, true, cards[(activeIdx + 1) % cards.length]);
-    if (e.key === 'ArrowLeft') selectLook(activeIdx - 1, true, cards[(activeIdx - 1 + cards.length) % cards.length]);
-  });
-
-  let lastFrame = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-
-    if (!revealActive && revealProgress < 1 && !reduced) {
-      ringAngle += M.ringSpin * dt;
-    }
-
-    if (revealActive) {
-      revealProgress = Math.min(1, (now - revealStart) / (M.reveal * 1000));
-      if (revealProgress >= 1) revealActive = false;
-    }
-
-    if (revealProgress >= 1 && !isDragging && !reduced) {
-      const baseSpeed = isPhone() ? M.beltPhone : M.beltDesktop;
-      const speed = isHovered ? baseSpeed * M.hoverSlow : baseSpeed;
-      beltOffset += speed * dt;
-    }
-
-    positionCards();
-    drawSweep(now);
-    requestAnimationFrame(frame);
-  }
-
-  const minLoaderMs = reduced ? 0 : M.loaderMin * 1000;
-  let pct = 0;
-  const pctTimer = setInterval(() => {
-    pct = Math.min(99, pct + 3);
-    loadNumEl.textContent = String(pct);
-  }, 45);
-
-  function finishLoader() {
-    clearInterval(pctTimer);
-    loadNumEl.textContent = '100';
-    setTimeout(() => {
-      page.classList.remove('is-loading');
-      moveNavPill(document.querySelector('.nav a.is-active'));
-      if (!reduced) {
-        revealActive = true;
-        revealStart = performance.now();
-      } else {
-        revealProgress = 1;
-        positionCards();
-      }
-      const queueIdle = () => {
-        const rest = CLOTHES.slice(1);
-        let idx = 0;
-        const step = () => {
-          if (idx >= rest.length) return;
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = rest[idx].look;
-          idx += 1;
-          if ('requestIdleCallback' in window) requestIdleCallback(step, { timeout: 1200 });
-          else setTimeout(step, 180);
-        };
-        if ('requestIdleCallback' in window) requestIdleCallback(step, { timeout: 1200 });
-        else setTimeout(step, 180);
-      };
-      setTimeout(queueIdle, Math.round(M.reveal * 1000) + 120);
-    }, 140);
-  }
-
-  const waitFirstLook = new Promise((resolve) => {
-    if (modelA.complete) resolve();
-    else {
-      modelA.addEventListener('load', resolve, { once: true });
-      modelA.addEventListener('error', resolve, { once: true });
-    }
-  });
-
-  Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    waitFirstLook,
-    new Promise((r) => setTimeout(r, minLoaderMs))
-  ]).then(finishLoader);
-
-  updateDetails(CLOTHES[activeIdx], activeIdx);
-  renderDrawer();
-  positionCards();
-  window.addEventListener('resize', () => {
-    moveNavPill(document.querySelector('.nav a.is-active'));
-    positionCards();
-  });
-  requestAnimationFrame(frame);
-})();
-</script>
+  </script>
 </body>
 </html>
