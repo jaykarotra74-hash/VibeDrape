@@ -1,347 +1,1593 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keynote Film — 4 Scene Stills (Open · Glass · Stage · Wall)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #141413;
-    color: #f4f2ed;
-    font-family: 'Geist', system-ui, sans-serif;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-  }
-  .bar {
-    width: min(100%, 1120px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .bar h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tabs button {
-    border: 1px solid rgba(255,255,255,0.16);
-    background: #1e1e1c;
-    color: #f4f2ed;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .tabs button.is-on {
-    background: #f4f2ed;
-    color: #111110;
-    border-color: #f4f2ed;
-  }
-  .grid {
-    width: min(100%, 1120px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .cell {
-    background: #1c1c1a;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .cell__head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #b7b5ae;
-  }
-  .cell__head strong { color: #ffffff; }
-  canvas.still {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 10px;
-    display: block;
-    background: #f4f2ed;
-  }
-  @media (max-width: 760px) {
-    .grid { grid-template-columns: 1fr; }
-  }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VELLUM — Seen from every side.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1A1140;
+      --fg: #FFFFFF;
+      --pill-ink: #2A1B55;
+      --root-px: min(calc(100vw / 140), calc(100vh / 78.5), 14px);
+      --room-left: 0px;
+      --room-top: 0px;
+      --room-w: 140rem;
+      --room-h: 79.16rem;
+    }
+
+    @media (max-aspect-ratio: 135/100) {
+      :root {
+        --root-px: calc(100vw / 104);
+      }
+    }
+
+    @media (max-aspect-ratio: 8/10) {
+      :root {
+        --root-px: calc(100vw / 44);
+      }
+    }
+
+    html {
+      font-size: var(--root-px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .backdrop-blur-fill {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      filter: blur(2.6rem) saturate(1.1);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .room-layer {
+      position: absolute;
+      left: var(--room-left);
+      top: var(--room-top);
+      width: var(--room-w);
+      height: var(--room-h);
+      pointer-events: none;
+    }
+
+    .room-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .design-frame {
+      position: relative;
+      width: 140rem;
+      height: 78.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Glass panel styling using pre-blurred small room image (no live backdrop blur) */
+    .glass-panel {
+      position: absolute;
+      border-radius: 2.4rem;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 1.8rem 4rem rgba(8, 4, 24, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+        inset 0 2px 0 rgba(255, 255, 255, 0.75);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: auto;
+    }
+
+    .glass-panel.is-ready {
+      opacity: 1;
+    }
+
+    .glass-bg {
+      position: absolute;
+      left: var(--bg-x, 0px);
+      top: var(--bg-y, 0px);
+      width: var(--room-w);
+      height: var(--room-h);
+      max-width: none;
+      filter: blur(1.4rem) brightness(1.5) saturate(0.84);
+      pointer-events: none;
+      transform-origin: top left;
+    }
+
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.06) 38%,
+        rgba(255, 255, 255, 0.0) 62%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+
+    .glass-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Navbar */
+    .nav-pill {
+      left: 25.5rem;
+      right: 26rem;
+      top: 3rem;
+      height: 5.3rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 2.4rem;
+    }
+
+    .nav-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--fg);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 36.7%;
+      display: flex;
+      align-items: center;
+      gap: 6.4rem;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      padding: 0.3rem 0;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-link.is-active {
+      text-decoration: underline;
+      text-underline-offset: 0.35rem;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--fg);
+      width: 2.4rem;
+      height: 2.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: -0.35rem;
+      right: -0.45rem;
+      min-width: 1.45rem;
+      height: 1.45rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--pill-ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bag-badge.is-visible {
+      transform: scale(1);
+    }
+
+    /* Floating & throwable cards */
+    .drift-card {
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .drift-card:active {
+      cursor: grabbing;
+    }
+
+    .copy-card {
+      left: 19.8rem;
+      top: 18rem;
+      width: 31.7rem;
+      height: 30rem;
+      padding: 2.4rem;
+    }
+
+    .copy-headline {
+      font-size: 4.3rem;
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 11rem;
+    }
+
+    .copy-body {
+      margin-top: 1.5rem;
+      font-size: 1.65rem;
+      font-weight: 300;
+      line-height: 1.35;
+      width: 22rem;
+    }
+
+    .copy-rule {
+      margin-top: 2rem;
+      width: 9.6rem;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .garment-card {
+      left: 87.8rem;
+      top: 13.3rem;
+      width: 29.2rem;
+      height: 22.5rem;
+      padding: 1.8rem;
+    }
+
+    .garment-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+      gap: 1.2rem;
+    }
+
+    .garment-canvas-wrap {
+      width: 11.5rem;
+      height: 15.5rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 3.2rem);
+      gap: 1.1rem;
+    }
+
+    .swatch-btn {
+      position: relative;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.22s ease;
+      background: transparent;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.14);
+    }
+
+    .swatch-btn.is-selected::after {
+      content: "";
+      position: absolute;
+      inset: -0.42rem;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+    }
+
+    .buy-card {
+      left: 91.4rem;
+      top: 38.5rem;
+      width: 31rem;
+      height: 22.6rem;
+      padding: 2rem 2.2rem;
+    }
+
+    .buy-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+    }
+
+    .buy-price {
+      font-size: 3.4rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .buy-colour-name {
+      font-size: 1.2rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .buy-size-row {
+      margin-top: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .buy-size-label {
+      font-size: 1.15rem;
+      opacity: 0.8;
+      margin-right: 0.2rem;
+    }
+
+    .size-pill {
+      min-width: 2.7rem;
+      height: 2.4rem;
+      padding: 0 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .size-pill.is-selected {
+      background: #FFFFFF;
+      color: var(--pill-ink);
+      border-color: #FFFFFF;
+    }
+
+    .add-bag-btn {
+      margin-top: 2rem;
+      width: 100%;
+      height: 4.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .add-bag-btn.is-added {
+      background: #FFFFFF;
+      color: var(--pill-ink);
+      border-color: #FFFFFF;
+    }
+
+    .add-bag-btn svg {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    /* Hint below floor light ring */
+    .turn-hint {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--ring-bottom, 56rem) + 1.2rem);
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .turn-hint.is-hidden {
+      opacity: 0;
+    }
+
+    .turn-hint svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    /* Angle strip below hint */
+    .angle-strip {
+      left: 50%;
+      top: calc(var(--ring-bottom, 56rem) + 5.2rem);
+      transform: translateX(-50%);
+      width: 31.2rem;
+      height: 10.4rem;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      z-index: 6;
+    }
+
+    .angle-thumb {
+      flex: 1;
+      height: 100%;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .angle-thumb:hover {
+      transform: translateY(-0.35rem);
+    }
+
+    .angle-thumb.is-active {
+      border-color: #FFFFFF;
+    }
+
+    .angle-thumb canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Toast dropped from navbar */
+    .top-toast {
+      position: fixed;
+      top: 9.2rem;
+      left: 50%;
+      transform: translate(-50%, -1.5rem);
+      background: #FFFFFF;
+      color: var(--pill-ink);
+      padding: 1.05rem 2rem;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      box-shadow: 0 1.2rem 3rem rgba(8, 4, 24, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      z-index: 30;
+    }
+
+    .top-toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-aspect-ratio: 135/100) and (min-aspect-ratio: 8/10) {
+      .nav-pill {
+        left: 2rem;
+        right: 2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .copy-card {
+        left: 3rem;
+        top: 10.5rem;
+        width: auto;
+        height: auto;
+        padding: 1.4rem 2rem;
+        border-radius: 1.8rem;
+      }
+      .copy-headline {
+        font-size: 3rem;
+        max-width: none;
+      }
+      .copy-body, .copy-rule {
+        display: none;
+      }
+      .garment-card {
+        left: auto;
+        right: 3rem;
+        top: 10.5rem;
+      }
+      .buy-card {
+        left: auto;
+        right: 3rem;
+        top: 35rem;
+      }
+    }
+
+    @media (max-aspect-ratio: 8/10) {
+      .nav-pill {
+        left: 1.5rem;
+        right: 1.5rem;
+        top: 1.6rem;
+        height: 4.8rem;
+        padding: 0 1.6rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .copy-card, .angle-strip {
+        display: none !important;
+      }
+      .garment-card {
+        left: 1.5rem;
+        right: auto;
+        top: auto;
+        bottom: 2rem;
+        width: 19.5rem;
+        height: 15.5rem;
+        padding: 1rem;
+        border-radius: 1.8rem;
+      }
+      .garment-layout {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .garment-canvas-wrap {
+        width: 7rem;
+        height: 8.2rem;
+      }
+      .swatches-grid {
+        grid-template-columns: repeat(3, 2.3rem);
+        gap: 0.55rem;
+      }
+      .swatch-btn {
+        width: 2.3rem;
+        height: 2.3rem;
+      }
+      .buy-card {
+        left: auto;
+        right: 1.5rem;
+        top: auto;
+        bottom: 2rem;
+        width: 20rem;
+        height: 15.5rem;
+        padding: 1.1rem 1.3rem;
+        border-radius: 1.8rem;
+      }
+      .buy-price {
+        font-size: 2.2rem;
+      }
+      .buy-size-row {
+        margin-top: 0.8rem;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+      .size-pill {
+        min-width: 2.1rem;
+        height: 1.9rem;
+        font-size: 0.8rem;
+      }
+      .add-bag-btn {
+        margin-top: 0.9rem;
+        height: 3.1rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-panel, .bag-badge, .swatch-btn, .add-bag-btn, .angle-thumb, .top-toast {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="bar">
-    <h1>4 Keyframe Stills · 1440×1440 Square Direction</h1>
-    <div class="tabs" id="tabs">
-      <button type="button" data-focus="all" class="is-on">All 4 Stills</button>
-      <button type="button" data-focus="0">1. Open (Beat 05)</button>
-      <button type="button" data-focus="1">2. Glass (Beat 18)</button>
-      <button type="button" data-focus="2">3. Stage (Beat 33)</button>
-      <button type="button" data-focus="3">4. Wall (Beat 48)</button>
-    </div>
-  </div>
+  <div class="scene" id="scene">
+    <img class="backdrop-blur-fill" id="backdropBlur" alt="" aria-hidden="true" />
 
-  <div class="grid" id="grid">
-    <div class="cell" data-idx="0">
-      <div class="cell__head"><strong>STILL 01 · OPEN</strong><span>Bento Unfold · Beat 05</span></div>
-      <canvas class="still" id="c0" width="1440" height="1440"></canvas>
+    <div class="room-layer" id="roomLayer">
+      <img class="room-fallback" id="roomFallback" alt="Model in a pale ivory dress on a light ring in a dark plum gallery" />
+      <canvas class="gl-canvas" id="glCanvas"></canvas>
     </div>
-    <div class="cell" data-idx="1">
-      <div class="cell__head"><strong>STILL 02 · GLASS</strong><span>Liquid Orb & Lock Screen · Beat 18</span></div>
-      <canvas class="still" id="c1" width="1440" height="1440"></canvas>
+
+    <video id="turnVideo" crossorigin="anonymous" muted playsinline preload="auto" style="display:none;"></video>
+
+    <div class="frame-wrap">
+      <div class="design-frame" id="designFrame">
+        <!-- Navbar -->
+        <header class="glass-panel nav-pill" id="navPill">
+          <img class="glass-bg" alt="" aria-hidden="true" />
+          <div class="glass-sheen"></div>
+          <div class="nav-inner">
+            <a class="brand" href="#" data-placeholder="true">VELLUM</a>
+            <nav class="nav-links" aria-label="Primary">
+              <button class="nav-link is-active" type="button" data-placeholder="true">SHOP</button>
+              <button class="nav-link" type="button" data-placeholder="true">NEW</button>
+              <button class="nav-link" type="button" data-placeholder="true">ABOUT</button>
+            </nav>
+            <div class="nav-icons">
+              <button class="icon-btn" type="button" aria-label="Search" data-placeholder="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+              <button class="icon-btn" type="button" aria-label="Account" data-placeholder="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="navBagBtn" type="button" aria-label="Bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 7h12l-1 13H7L6 7z" />
+                  <path d="M9 7a3 3 0 0 1 6 0" />
+                </svg>
+                <span class="bag-badge" id="bagBadge">0</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Copy Card -->
+        <section class="glass-panel drift-card copy-card" id="copyCard" data-depth="1.6" data-base-rot-y="13" data-base-rot-z="1.2">
+          <img class="glass-bg" alt="" aria-hidden="true" />
+          <div class="glass-sheen"></div>
+          <div class="glass-content">
+            <h1 class="copy-headline">Seen from<br />every side.</h1>
+            <p class="copy-body">The <span id="copyColourWord">black</span> satin slip dress. Timeless shape, modern feel. Designed for how you move, from day to night.</p>
+            <div class="copy-rule"></div>
+          </div>
+        </section>
+
+        <!-- Garment Card -->
+        <section class="glass-panel drift-card garment-card" id="garmentCard" data-depth="2.0" data-base-rot-z="-6">
+          <img class="glass-bg" alt="" aria-hidden="true" />
+          <div class="glass-sheen"></div>
+          <div class="glass-content garment-layout">
+            <div class="garment-canvas-wrap">
+              <canvas class="garment-canvas" id="garmentCanvas" width="240" height="320"></canvas>
+            </div>
+            <div class="swatches-grid" id="swatchesGrid" role="radiogroup" aria-label="Dress colour"></div>
+          </div>
+        </section>
+
+        <!-- Buy Card -->
+        <section class="glass-panel drift-card buy-card" id="buyCard" data-depth="1.3" data-base-rot-y="-11" data-base-rot-z="2.2">
+          <img class="glass-bg" alt="" aria-hidden="true" />
+          <div class="glass-sheen"></div>
+          <div class="glass-content">
+            <div class="buy-price-row">
+              <span class="buy-price">$563</span>
+              <span class="buy-colour-name" id="buyColourName">Black</span>
+            </div>
+            <div class="buy-size-row" role="group" aria-label="Size">
+              <span class="buy-size-label">Size:</span>
+              <button class="size-pill" type="button" data-size="XS">XS</button>
+              <button class="size-pill is-selected" type="button" data-size="S">S</button>
+              <button class="size-pill" type="button" data-size="M">M</button>
+              <button class="size-pill" type="button" data-size="L">L</button>
+              <button class="size-pill" type="button" data-size="XL">XL</button>
+            </div>
+            <button class="add-bag-btn" id="addBagBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 7h12l-1 13H7L6 7z" />
+                <path d="M9 7a3 3 0 0 1 6 0" />
+              </svg>
+              <span id="addBagLabel">Add to bag</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Drag Hint -->
+        <div class="turn-hint" id="turnHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12a8 8 0 0 1 14-5.3" />
+            <polyline points="18 3 18 7 14 7" />
+          </svg>
+          <span id="turnHintText">Drag to turn 360°</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)">
+            <path d="M4 12a8 8 0 0 1 14-5.3" />
+            <polyline points="18 3 18 7 14 7" />
+          </svg>
+        </div>
+
+        <!-- Angle Strip -->
+        <div class="glass-panel drift-card angle-strip" id="angleStrip" data-depth="1.8">
+          <img class="glass-bg" alt="" aria-hidden="true" />
+          <div class="glass-sheen"></div>
+          <div class="glass-content" style="display:flex;gap:0.8rem;align-items:center;justify-content:space-between;">
+            <button class="angle-thumb is-active" type="button" data-quarter="0" aria-label="Front view">
+              <canvas width="140" height="180"></canvas>
+            </button>
+            <button class="angle-thumb" type="button" data-quarter="1" aria-label="Right profile view">
+              <canvas width="140" height="180"></canvas>
+            </button>
+            <button class="angle-thumb" type="button" data-quarter="2" aria-label="Back view">
+              <canvas width="140" height="180"></canvas>
+            </button>
+            <button class="angle-thumb" type="button" data-quarter="3" aria-label="Left profile view">
+              <canvas width="140" height="180"></canvas>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="cell" data-idx="2">
-      <div class="cell__head"><strong>STILL 03 · STAGE</strong><span>Phone, Mac Window & Print Card · Beat 33</span></div>
-      <canvas class="still" id="c2" width="1440" height="1440"></canvas>
-    </div>
-    <div class="cell" data-idx="3">
-      <div class="cell__head"><strong>STILL 04 · WALL</strong><span>Shadow Wall Print & Return · Beat 48</span></div>
-      <canvas class="still" id="c3" width="1440" height="1440"></canvas>
-    </div>
+
+    <div class="top-toast" id="topToast" role="status" aria-live="polite"></div>
   </div>
 
   <script>
-    const S = 1440;
-    const CANVAS_BG = "#f4f2ed";
-    const INK = "#111110";
+    (function () {
+      const URLS = {
+        film: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261204_070611_4f04603a-f452-4fb8-a3f3-4691ebfa8d61.mp4",
+        greenRoom: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_070533_a69445a3-6cf8-44a9-a633-2e9e717e4a05.png&w=2688&q=92",
+        ivoryRoom: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_065300_cb932189-e1a5-4fdf-8f5c-d6a4a7a76edb.png&w=2688&q=90",
+        smallRoom: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_065300_cb932189-e1a5-4fdf-8f5c-d6a4a7a76edb.png&w=480&q=70",
+        dressCutout: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_065735_beafbf72-606f-4962-bc1f-bd87bf28d260.png&w=700&q=88"
+      };
 
-    function drawPhotoBlock(ctx, x, y, w, h, hueA, hueB, label) {
-      const g = ctx.createLinearGradient(x, y, x + w, y + h);
-      g.addColorStop(0, hueA);
-      g.addColorStop(1, hueB);
-      ctx.fillStyle = g;
-      ctx.fillRect(x, y, w, h);
-
-      ctx.fillStyle = "rgba(255,255,255,0.22)";
-      ctx.beginPath();
-      ctx.arc(x + w * 0.68, y + h * 0.32, Math.min(w, h) * 0.24, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "rgba(17,17,16,0.45)";
-      ctx.font = "600 20px Geist, sans-serif";
-      ctx.fillText(label, x + 22, y + h - 22);
-    }
-
-    function drawLiquidGlassPanel(ctx, x, y, w, h, r) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-      ctx.stroke();
-
-      // Chromatic rim accent
-      ctx.beginPath();
-      ctx.roundRect(x + 2, y + 2, w - 4, h - 4, Math.max(2, r - 2));
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "rgba(150, 140, 255, 0.45)";
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawCursor(ctx, x, y, scale = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, 34);
-      ctx.lineTo(9, 25);
-      ctx.lineTo(16, 40);
-      ctx.lineTo(22, 37);
-      ctx.lineTo(15, 22);
-      ctx.lineTo(27, 22);
-      ctx.closePath();
-      ctx.fillStyle = "#111110";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Still 1: Open / Bento Unfold
-    (function renderStill1() {
-      const ctx = document.getElementById("c0").getContext("2d");
-      ctx.fillStyle = CANVAS_BG;
-      ctx.fillRect(0, 0, S, S);
-
-      // Wordmark header
-      ctx.fillStyle = INK;
-      ctx.font = "800 54px Archivo, sans-serif";
-      ctx.fillText("DRIFT.", 72, 108);
-
-      // Bento tiles
-      const tiles = [
-        [72, 160, 620, 520, "#d8cfc2", "#9e9282", "01 · HERO"],
-        [716, 160, 652, 250, "#c8d0d8", "#7c8b99", "02 · WIDE"],
-        [716, 430, 314, 250, "#e2c7b4", "#b88d70", "03 · SQUARE"],
-        [1054, 430, 314, 250, "#bfc8be", "#7d8c7c", "04 · FRAME"],
-        [72, 704, 410, 420, "#cfc6ba", "#8f8476", "05 · TALL"],
-        [506, 704, 524, 420, "#c5ced8", "#758494", "06 · BENTO"],
-        [1054, 704, 314, 420, "#dec7b8", "#a8836c", "07 · EDGE"]
+      const SWATCHES = [
+        { id: "black", name: "Black", word: "black", hex: "#0C0C10", rgb: [0.04, 0.04, 0.05] },
+        { id: "plum", name: "Plum", word: "plum", hex: "#5A1650", rgb: [0.37, 0.085, 0.32] },
+        { id: "navy", name: "Navy", word: "navy", hex: "#1C2A6E", rgb: [0.11, 0.165, 0.44] },
+        { id: "mauve", name: "Mauve", word: "mauve", hex: "#A5587F", rgb: [0.66, 0.35, 0.51] },
+        { id: "ivory", name: "Ivory", word: "ivory", hex: "#EDE6D6", rgb: [0.96, 0.90, 0.80] },
+        { id: "sage", name: "Sage", word: "sage", hex: "#8A9A82", rgb: [0.54, 0.61, 0.51] }
       ];
-      tiles.forEach(([x, y, w, h, a, b, lbl]) => drawPhotoBlock(ctx, x, y, w, h, a, b, lbl));
 
-      // Active pill + cursor
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.roundRect(72, 1168, 220, 64, 32);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "600 22px Geist, sans-serif";
-      ctx.fillText("Inspect tile", 118, 1208);
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      drawCursor(ctx, 980, 540, 1.35);
-    })();
+      const sceneEl = document.getElementById("scene");
+      const backdropBlurEl = document.getElementById("backdropBlur");
+      const roomLayerEl = document.getElementById("roomLayer");
+      const roomFallbackEl = document.getElementById("roomFallback");
+      const glCanvas = document.getElementById("glCanvas");
+      const turnVideo = document.getElementById("turnVideo");
+      const turnHintEl = document.getElementById("turnHint");
+      const turnHintTextEl = document.getElementById("turnHintText");
+      const copyColourWordEl = document.getElementById("copyColourWord");
+      const buyColourNameEl = document.getElementById("buyColourName");
+      const swatchesGridEl = document.getElementById("swatchesGrid");
+      const garmentCanvas = document.getElementById("garmentCanvas");
+      const addBagBtnEl = document.getElementById("addBagBtn");
+      const addBagLabelEl = document.getElementById("addBagLabel");
+      const bagBadgeEl = document.getElementById("bagBadge");
+      const topToastEl = document.getElementById("topToast");
 
-    // Still 2: Glass Orb & Lock Screen
-    (function renderStill2() {
-      const ctx = document.getElementById("c1").getContext("2d");
-      ctx.fillStyle = CANVAS_BG;
-      ctx.fillRect(0, 0, S, S);
+      backdropBlurEl.src = URLS.smallRoom;
+      roomFallbackEl.src = URLS.ivoryRoom;
+      document.querySelectorAll(".glass-bg").forEach((img) => {
+        img.src = URLS.smallRoom;
+      });
 
-      drawPhotoBlock(ctx, 180, 120, 1080, 1200, "#e6b88a", "#b5693d", "GOLDEN HOUR RELIGHT");
+      let selectedSwatchIdx = 0;
+      let currentColour = [...SWATCHES[0].rgb];
+      let targetColour = [...SWATCHES[0].rgb];
+      let selectedSize = "S";
+      let bagCount = 0;
 
-      // Lock screen glass clock & player
-      drawLiquidGlassPanel(ctx, 290, 220, 860, 310, 48);
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.font = "700 132px Geist, sans-serif";
-      ctx.fillText("09:41", 435, 395);
-      ctx.font = "500 24px Geist, sans-serif";
-      ctx.fillText("MONDAY · 120 BPM", 585, 465);
+      // Angle state (degrees)
+      let angleDeg = 0;
+      let dragVelocity = 0;
+      let isDraggingScene = false;
+      let dragLastX = 0;
 
-      // Glass music bar
-      drawLiquidGlassPanel(ctx, 340, 980, 760, 120, 60);
-      ctx.fillStyle = "#111110";
-      ctx.font = "600 24px Geist, sans-serif";
-      ctx.fillText("▶  Mixkit · 120 BPM Drop", 400, 1048);
+      // Intro & thumbnail seek tween
+      let introStartTime = null;
+      let introActive = false;
+      let seekAnim = null;
 
-      // Liquid glass orb on side
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(1060, 740, 145, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,0.38)";
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(255,255,255,0.9)";
-      ctx.stroke();
-      ctx.restore();
+      // Pointer / follow state
+      let pointerNormX = 0;
+      let pointerNormY = 0;
+      let followAngle = 0;
 
-      drawCursor(ctx, 1070, 750, 1.45);
-    })();
+      // Cached strip frames (320 x 816 each)
+      const STRIP_W = 320;
+      const STRIP_H = 816;
+      const stripScratch = document.createElement("canvas");
+      stripScratch.width = STRIP_W;
+      stripScratch.height = STRIP_H;
+      const stripScratchCtx = stripScratch.getContext("2d", { willReadFrequently: true });
 
-    // Still 3: Stage (Phone, Mac Window & Framed Print)
-    (function renderStill3() {
-      const ctx = document.getElementById("c2").getContext("2d");
-      ctx.fillStyle = CANVAS_BG;
-      ctx.fillRect(0, 0, S, S);
+      const cachedFrames = []; // Array of HTMLCanvasElement (320x816)
+      const quarterCanvases = Array.from(document.querySelectorAll(".angle-thumb canvas"));
+      const quarterFrames = [null, null, null, null];
+      let cachingDone = false;
+      let lastCaptureMs = 0;
 
-      // Phone frame on left
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.roundRect(90, 220, 310, 620, 46);
-      ctx.fill();
-      drawPhotoBlock(ctx, 108, 240, 274, 580, "#cfd6de", "#7f8d9c", "PHONE");
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.roundRect(195, 256, 100, 24, 12);
-      ctx.fill();
+      // Dirty tracking so canvas only redraws when angle or colour changes
+      let lastDrawnAngle = null;
+      let lastDrawnColourKey = "";
+      let glReady = false;
+      let gl = null;
+      let mainProgram = null;
+      let roomTex = null;
+      let stripTex = null;
+      let garmentTex = null;
+      let dressSourceImg = null;
+      let roomSourceImg = null;
 
-      // Mac window in center-top
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.roundRect(450, 150, 560, 420, 24);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(17,17,16,0.16)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      drawPhotoBlock(ctx, 474, 206, 512, 336, "#dec8b6", "#9f7b63", "MAC WINDOW");
+      // Build swatch buttons
+      SWATCHES.forEach((sw, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn" + (idx === 0 ? " is-selected" : "");
+        btn.style.backgroundColor = sw.hex;
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", idx === 0 ? "true" : "false");
+        btn.setAttribute("aria-label", sw.name);
+        btn.addEventListener("click", () => {
+          selectedSwatchIdx = idx;
+          targetColour = [...sw.rgb];
+          copyColourWordEl.textContent = sw.word;
+          buyColourNameEl.textContent = sw.name;
+          document.querySelectorAll(".swatch-btn").forEach((b, i) => {
+            b.classList.toggle("is-selected", i === idx);
+            b.setAttribute("aria-checked", i === idx ? "true" : "false");
+          });
+          renderGarmentCard();
+          renderQuarterThumbnails();
+        });
+        swatchesGridEl.appendChild(btn);
+      });
 
-      // Framed print card on right/bottom
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(770, 640, 560, 620);
-      ctx.fillStyle = "#e8e4dc";
-      ctx.fillRect(820, 690, 460, 440);
-      drawPhotoBlock(ctx, 875, 745, 350, 330, "#c7d0d8", "#738291", "FRAMED PRINT");
-
-      ctx.fillStyle = INK;
-      ctx.beginPath();
-      ctx.roundRect(875, 1165, 240, 56, 28);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "600 20px Geist, sans-serif";
-      ctx.fillText("Order print", 936, 1200);
-
-      drawCursor(ctx, 1020, 1195, 1.35);
-    })();
-
-    // Still 4: Wall (Plant Shadow Wall + Framed Print + Return)
-    (function renderStill4() {
-      const ctx = document.getElementById("c3").getContext("2d");
-      // Plain warm wall
-      ctx.fillStyle = "#e7e1d6";
-      ctx.fillRect(0, 0, S, S);
-
-      // Moving plant shadow shapes
-      ctx.fillStyle = "rgba(28, 26, 22, 0.14)";
-      for (let i = 0; i < 9; i++) {
-        ctx.beginPath();
-        ctx.ellipse(240 + i * 115, 260 + (i % 3) * 190, 95, 24, -0.55 + i * 0.08, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Hanging framed print
-      ctx.fillStyle = "rgba(0,0,0,0.16)";
-      ctx.fillRect(412, 352, 632, 752);
-      ctx.fillStyle = INK;
-      ctx.fillRect(396, 336, 628, 748);
-      ctx.fillStyle = "#f4f2ed";
-      ctx.fillRect(436, 376, 548, 668);
-      drawPhotoBlock(ctx, 496, 436, 428, 548, "#d8cfc2", "#8b7f70", "WALL PRINT");
-
-      // Hexagonal iris guide ring
-      ctx.save();
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      for (let k = 0; k < 6; k++) {
-        const ang = (Math.PI / 3) * k - Math.PI / 6;
-        const px = 720 + Math.cos(ang) * 260;
-        const py = 710 + Math.sin(ang) * 260;
-        if (k === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    })();
-
-    // Filter tabs
-    const tabs = document.querySelectorAll("#tabs button");
-    const cells = document.querySelectorAll("#grid .cell");
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabs.forEach((b) => b.classList.remove("is-on"));
-        btn.classList.add("is-on");
-        const f = btn.dataset.focus;
-        cells.forEach((c) => {
-          c.style.display = f === "all" || c.dataset.idx === f ? "" : "none";
+      // Size pills
+      document.querySelectorAll(".size-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          selectedSize = pill.dataset.size;
+          document.querySelectorAll(".size-pill").forEach((p) => {
+            p.classList.toggle("is-selected", p === pill);
+          });
         });
       });
-    });
+
+      // Add to bag
+      let toastTimer = null;
+      let addedBtnTimer = null;
+      addBagBtnEl.addEventListener("click", () => {
+        const sw = SWATCHES[selectedSwatchIdx];
+        bagCount += 1;
+        bagBadgeEl.textContent = String(bagCount);
+        bagBadgeEl.classList.add("is-visible");
+        bagBadgeEl.style.transform = "scale(1.25)";
+        setTimeout(() => {
+          bagBadgeEl.style.transform = "scale(1)";
+        }, 160);
+
+        addBagBtnEl.classList.add("is-added");
+        addBagLabelEl.textContent = "Added \u2713";
+        clearTimeout(addedBtnTimer);
+        addedBtnTimer = setTimeout(() => {
+          addBagBtnEl.classList.remove("is-added");
+          addBagLabelEl.textContent = "Add to bag";
+        }, 1900);
+
+        topToastEl.textContent = `${sw.name} \u00b7 ${selectedSize} added to your bag`;
+        topToastEl.classList.add("is-shown");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          topToastEl.classList.remove("is-shown");
+        }, 2400);
+      });
+
+      // Placeholder links
+      document.querySelectorAll("[data-placeholder='true']").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+        });
+      });
+
+      // Layout room and glass offsets
+      function updateRoomGeometry() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 14;
+        const frameW = 140 * rootPx;
+        const roomAspect = 2688 / 1520;
+
+        let roomW = Math.max(frameW, vh * roomAspect);
+        let roomH = roomW / roomAspect;
+
+        if (vw / vh < 0.8) {
+          // Phones: scale so model fills upper part
+          roomH = vh * 0.92;
+          roomW = roomH * roomAspect;
+        }
+
+        let roomLeft = (vw - roomW) * 0.5;
+        let roomTop = (vh - roomH) * 0.5;
+
+        // If model's head (12% from top of room) comes within 1.6rem of navbar (~8.3rem from top)
+        const minHeadY = 8.3 * rootPx;
+        const headY = roomTop + roomH * 0.12;
+        if (headY < minHeadY) {
+          roomTop += (minHeadY - headY);
+        }
+
+        document.documentElement.style.setProperty("--room-left", `${roomLeft.toFixed(1)}px`);
+        document.documentElement.style.setProperty("--room-top", `${roomTop.toFixed(1)}px`);
+        document.documentElement.style.setProperty("--room-w", `${roomW.toFixed(1)}px`);
+        document.documentElement.style.setProperty("--room-h", `${roomH.toFixed(1)}px`);
+
+        // Ring bottom in design-frame rem units (ring center ~69.8% down, height ~4% -> bottom ~71.8%)
+        const ringBottomPx = roomTop + roomH * 0.718;
+        const frameRect = document.getElementById("designFrame").getBoundingClientRect();
+        const ringBottomRem = (ringBottomPx - frameRect.top) / rootPx;
+        document.documentElement.style.setProperty("--ring-bottom", `${ringBottomRem.toFixed(2)}rem`);
+
+        // Align each glass panel's pre-blurred room image to match the room behind it
+        document.querySelectorAll(".glass-panel").forEach((panel) => {
+          const pRect = panel.getBoundingClientRect();
+          const bg = panel.querySelector(".glass-bg");
+          if (!bg) return;
+          bg.style.left = `${(roomLeft - pRect.left).toFixed(1)}px`;
+          bg.style.top = `${(roomTop - pRect.top).toFixed(1)}px`;
+          bg.style.width = `${roomW.toFixed(1)}px`;
+          bg.style.height = `${roomH.toFixed(1)}px`;
+        });
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        glCanvas.width = Math.max(1, Math.round(roomW * dpr));
+        glCanvas.height = Math.max(1, Math.round(roomH * dpr));
+        if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        lastDrawnAngle = null;
+      }
+
+      // WebGL setup for room + 360 strip + live recolour + ring arc & dot
+      function initWebGL() {
+        gl = glCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true });
+        if (!gl) {
+          glCanvas.style.display = "none";
+          return;
+        }
+
+        const vsSource = `
+          attribute vec2 aPos;
+          varying vec2 vUv;
+          void main() {
+            vUv = aPos * 0.5 + 0.5;
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+
+        const fsSource = `
+          precision mediump float;
+          varying vec2 vUv;
+          uniform sampler2D uRoom;
+          uniform sampler2D uStrip;
+          uniform bool uHasStrip;
+          uniform vec3 uDressCol;
+          uniform float uAngleRad;
+
+          vec3 recolourDress(vec3 c) {
+            float maxRB = max(c.r, c.b);
+            float key = clamp((c.g - maxRB) / max(c.g, 0.0001), 0.0, 1.0);
+            float mask = smoothstep(0.03, 0.16, key);
+
+            // Fabric shading v from green channel
+            float v = clamp(c.g, 0.0, 1.0);
+            float shadowWeight = clamp(1.0 - v * 1.3, 0.0, 1.0);
+            vec3 violetShadow = vec3(0.11, 0.04, 0.22) * shadowWeight * 0.35;
+            vec3 rebuilt = uDressCol * (0.46 + 1.06 * v) + vec3(pow(v, 3.0) * 0.36) + violetShadow;
+
+            vec3 outCol = mix(c, rebuilt, mask);
+
+            // Remove leftover green spill on edges, hair strands, and reflection
+            float maxAllowedG = 0.54 * (outCol.r + outCol.b);
+            if (outCol.g > maxAllowedG) {
+              outCol.g = maxAllowedG;
+            }
+            return outCol;
+          }
+
+          void main() {
+            // Flip Y for image UVs
+            vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+            vec3 col = texture2D(uRoom, uv).rgb;
+            col = recolourDress(col);
+
+            // Model strip: x in [0.40, 0.60], y in [0.094, 1.0]
+            if (uHasStrip && uv.x >= 0.40 && uv.x <= 0.60 && uv.y >= 0.094 && uv.y <= 1.0) {
+              float sx = (uv.x - 0.40) / 0.20;
+              float sy = (uv.y - 0.094) / (1.0 - 0.094);
+              vec3 stripCol = texture2D(uStrip, vec2(sx, sy)).rgb;
+              stripCol = recolourDress(stripCol);
+
+              // Feather 10% left/right, 5% top
+              float featherX = smoothstep(0.0, 0.10, sx) * (1.0 - smoothstep(0.90, 1.0, sx));
+              float featherY = smoothstep(0.0, 0.05, sy);
+              float feather = clamp(featherX * featherY, 0.0, 1.0);
+
+              col = mix(col, stripCol, feather);
+            }
+
+            // Floor elliptical light ring at center (0.499, 0.698), width 0.29, height 0.04
+            vec2 ringCenter = vec2(0.499, 0.698);
+            vec2 radii = vec2(0.145, 0.020);
+            vec2 delta = (uv - ringCenter) / radii;
+            float dist = length(delta);
+            float ringBand = smoothstep(0.84, 0.98, dist) * (1.0 - smoothstep(1.0, 1.12, dist));
+
+            float ptAngle = atan(delta.y, delta.x);
+            float diff = mod(ptAngle - uAngleRad + 3.14159265, 6.2831853) - 3.14159265;
+            // ~57 deg arc = ~0.995 rad
+            float arcMask = smoothstep(0.55, 0.35, abs(diff));
+
+            // Bright white arc & dot on the floor ring
+            float dotDist = length(delta - vec2(cos(uAngleRad), sin(uAngleRad)));
+            float dotGlow = 1.0 - smoothstep(0.0, 0.14, dotDist);
+
+            col += vec3(0.95, 0.96, 1.0) * (ringBand * arcMask * 0.72 + ringBand * dotGlow * 0.95);
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+
+        function compile(type, src) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          return sh;
+        }
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        mainProgram = prog;
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+        const aPos = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        roomTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, roomTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        stripTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, stripTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        glReady = true;
+      }
+
+      // Garment card & quarter thumbnails 2D recolouring
+      const garmentCtx = garmentCanvas.getContext("2d");
+
+      function recolourImageOnCanvas(ctx, cw, ch, img, colRgb, fitContain) {
+        if (!img || !img.complete || !img.naturalWidth) return;
+        ctx.clearRect(0, 0, cw, ch);
+
+        let dx = 0, dy = 0, dw = cw, dh = ch;
+        if (fitContain) {
+          const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight) * 0.92;
+          dw = img.naturalWidth * scale;
+          dh = img.naturalHeight * scale;
+          dx = (cw - dw) * 0.5;
+          dy = (ch - dh) * 0.5;
+        }
+
+        ctx.drawImage(img, dx, dy, dw, dh);
+        const frame = ctx.getImageData(0, 0, cw, ch);
+        const d = frame.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const a = d[i + 3];
+          if (a === 0) continue;
+
+          // Cut out near-black dark plum background on garment cutout if needed
+          if (fitContain && d[i] < 24 && d[i + 1] < 16 && d[i + 2] < 36) {
+            d[i + 3] = 0;
+            continue;
+          }
+
+          let r = d[i] / 255;
+          let g = d[i + 1] / 255;
+          let b = d[i + 2] / 255;
+
+          const maxRB = Math.max(r, b);
+          const key = g > 0.0001 ? Math.max(0, Math.min(1, (g - maxRB) / g)) : 0;
+          const t = Math.max(0, Math.min(1, (key - 0.03) / (0.16 - 0.03)));
+          const mask = t * t * (3 - 2 * t);
+
+          const v = Math.max(0, Math.min(1, g));
+          const shadowW = Math.max(0, Math.min(1, 1 - v * 1.3));
+          const rebuiltR = colRgb[0] * (0.46 + 1.06 * v) + Math.pow(v, 3) * 0.36 + 0.11 * shadowW * 0.35;
+          const rebuiltG = colRgb[1] * (0.46 + 1.06 * v) + Math.pow(v, 3) * 0.36 + 0.04 * shadowW * 0.35;
+          const rebuiltB = colRgb[2] * (0.46 + 1.06 * v) + Math.pow(v, 3) * 0.36 + 0.22 * shadowW * 0.35;
+
+          let outR = r + (rebuiltR - r) * mask;
+          let outG = g + (rebuiltG - g) * mask;
+          let outB = b + (rebuiltB - b) * mask;
+
+          const maxAllowedG = 0.54 * (outR + outB);
+          if (outG > maxAllowedG) outG = maxAllowedG;
+
+          d[i] = Math.max(0, Math.min(255, Math.round(outR * 255)));
+          d[i + 1] = Math.max(0, Math.min(255, Math.round(outG * 255)));
+          d[i + 2] = Math.max(0, Math.min(255, Math.round(outB * 255)));
+        }
+
+        ctx.putImageData(frame, 0, 0);
+      }
+
+      function renderGarmentCard() {
+        recolourImageOnCanvas(
+          garmentCtx,
+          garmentCanvas.width,
+          garmentCanvas.height,
+          dressSourceImg,
+          targetColour,
+          true
+        );
+      }
+
+      function renderQuarterThumbnails() {
+        quarterCanvases.forEach((c, idx) => {
+          const ctx = c.getContext("2d");
+          const src = quarterFrames[idx];
+          if (!src) return;
+          ctx.clearRect(0, 0, c.width, c.height);
+          const scale = Math.min(c.width / src.width, c.height / src.height) * 0.94;
+          const dw = src.width * scale;
+          const dh = src.height * scale;
+          const dx = (c.width - dw) * 0.5;
+          const dy = (c.height - dh) * 0.5;
+          ctx.drawImage(src, dx, dy, dw, dh);
+          recolourImageOnCanvas(ctx, c.width, c.height, src, targetColour, false);
+        });
+      }
+
+      function drawMainGL(effectiveAngleDeg) {
+        if (!glReady || !roomSourceImg) return;
+        const colKey = currentColour.map((x) => x.toFixed(4)).join(",");
+        if (lastDrawnAngle === effectiveAngleDeg && lastDrawnColourKey === colKey) return;
+
+        lastDrawnAngle = effectiveAngleDeg;
+        lastDrawnColourKey = colKey;
+
+        gl.useProgram(mainProgram);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, roomTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, roomSourceImg);
+        gl.uniform1i(gl.getUniformLocation(mainProgram, "uRoom"), 0);
+
+        let hasStrip = false;
+        if (cachedFrames.length > 0) {
+          const norm = (((effectiveAngleDeg % 360) + 360) % 360) / 360;
+          const fIdx = Math.min(cachedFrames.length - 1, Math.floor(norm * cachedFrames.length));
+          const frameCanvas = cachedFrames[fIdx];
+          if (frameCanvas) {
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, stripTex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, frameCanvas);
+            gl.uniform1i(gl.getUniformLocation(mainProgram, "uStrip"), 1);
+            hasStrip = true;
+          }
+        }
+
+        gl.uniform1i(gl.getUniformLocation(mainProgram, "uHasStrip"), hasStrip ? 1 : 0);
+        gl.uniform3f(
+          gl.getUniformLocation(mainProgram, "uDressCol"),
+          currentColour[0],
+          currentColour[1],
+          currentColour[2]
+        );
+        gl.uniform1f(
+          gl.getUniformLocation(mainProgram, "uAngleRad"),
+          (effectiveAngleDeg * Math.PI) / 180
+        );
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // Cache 360° film once at 2x speed
+      function captureCurrentVideoStrip(nowMs) {
+        if (cachingDone || turnVideo.readyState < 2 || turnVideo.paused || turnVideo.ended) return;
+        if (nowMs - lastCaptureMs < 36) return;
+        lastCaptureMs = nowMs;
+
+        const vw = turnVideo.videoWidth;
+        const vh = turnVideo.videoHeight;
+        if (!vw || !vh) return;
+
+        // Vertical strip from 40% to 60% across, from 9.4% down to bottom
+        const sx = vw * 0.40;
+        const sy = vh * 0.094;
+        const sw = vw * 0.20;
+        const sh = vh * (1.0 - 0.094);
+
+        stripScratchCtx.clearRect(0, 0, STRIP_W, STRIP_H);
+        stripScratchCtx.drawImage(turnVideo, sx, sy, sw, sh, 0, 0, STRIP_W, STRIP_H);
+
+        const snap = document.createElement("canvas");
+        snap.width = STRIP_W;
+        snap.height = STRIP_H;
+        snap.getContext("2d").drawImage(stripScratch, 0, 0);
+        cachedFrames.push(snap);
+
+        const pct = Math.min(99, Math.round((turnVideo.currentTime / Math.max(turnVideo.duration || 10, 0.1)) * 100));
+        if (!cachingDone) {
+          turnHintTextEl.textContent = `Preparing 360\u00b0 \u00b7 ${pct}%`;
+        }
+      }
+
+      function finalizeFilmCache() {
+        if (cachingDone) return;
+        cachingDone = true;
+        turnHintTextEl.textContent = "Drag to turn 360\u00b0";
+
+        if (cachedFrames.length > 0) {
+          const qPercents = [0, 0.25, 0.5, 0.75];
+          qPercents.forEach((p, idx) => {
+            const i = Math.min(cachedFrames.length - 1, Math.floor(p * cachedFrames.length));
+            quarterFrames[idx] = cachedFrames[i];
+          });
+          renderQuarterThumbnails();
+        }
+
+        if (!reducedMotion) {
+          introActive = true;
+          introStartTime = performance.now();
+        }
+      }
+
+      // Drag anywhere outside panels to turn 360°
+      sceneEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".glass-panel")) return;
+        isDraggingScene = true;
+        dragLastX = e.clientX;
+        dragVelocity = 0;
+        introActive = false;
+        seekAnim = null;
+        turnHintEl.classList.add("is-hidden");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        pointerNormX = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        pointerNormY = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+
+        if (!isDraggingScene) return;
+        const dx = e.clientX - dragLastX;
+        dragLastX = e.clientX;
+        const deltaDeg = dx * 0.42;
+        angleDeg += deltaDeg;
+        dragVelocity = deltaDeg;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDraggingScene) return;
+        isDraggingScene = false;
+        turnHintEl.classList.remove("is-hidden");
+      });
+
+      // Mouse wheel & arrow keys
+      window.addEventListener("wheel", (e) => {
+        if (reducedMotion) return;
+        introActive = false;
+        seekAnim = null;
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        angleDeg += delta * 0.18;
+        dragVelocity = delta * 0.08;
+      }, { passive: true });
+
+      window.addEventListener("keydown", (e) => {
+        if (reducedMotion) return;
+        if (e.key === "ArrowLeft") {
+          introActive = false;
+          seekAnim = null;
+          angleDeg -= 15;
+        } else if (e.key === "ArrowRight") {
+          introActive = false;
+          seekAnim = null;
+          angleDeg += 15;
+        }
+      });
+
+      // Angle strip hover & click (shortest path swing)
+      function swingToAngle(targetDeg, durationMs) {
+        if (reducedMotion) {
+          angleDeg = targetDeg;
+          return;
+        }
+        introActive = false;
+        dragVelocity = 0;
+        const currentMod = ((angleDeg % 360) + 360) % 360;
+        const desiredMod = ((targetDeg % 360) + 360) % 360;
+        let diff = desiredMod - currentMod;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+
+        seekAnim = {
+          startMs: performance.now(),
+          durationMs,
+          fromDeg: angleDeg,
+          toDeg: angleDeg + diff
+        };
+      }
+
+      document.querySelectorAll(".angle-thumb").forEach((btn) => {
+        const q = Number(btn.dataset.quarter) || 0;
+        const qDeg = q * 90;
+        btn.addEventListener("pointerenter", () => swingToAngle(qDeg, 700));
+        btn.addEventListener("click", () => swingToAngle(qDeg, 380));
+      });
+
+      // Throwable & drifting panels
+      const throwables = Array.from(document.querySelectorAll(".drift-card")).map((el) => {
+        const depth = parseFloat(el.dataset.depth) || 1.5;
+        const baseRotY = parseFloat(el.dataset.baseRotY) || 0;
+        const baseRotZ = parseFloat(el.dataset.baseRotZ) || 0;
+        return {
+          el,
+          depth,
+          baseRotY,
+          baseRotZ,
+          driftX: 0,
+          driftY: 0,
+          throwX: 0,
+          throwY: 0,
+          vx: 0,
+          vy: 0,
+          dragging: false,
+          lastX: 0,
+          lastY: 0
+        };
+      });
+
+      throwables.forEach((item) => {
+        item.el.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button, a")) return;
+          e.stopPropagation();
+          item.dragging = true;
+          item.lastX = e.clientX;
+          item.lastY = e.clientY;
+          item.vx = 0;
+          item.vy = 0;
+          item.el.setPointerCapture(e.pointerId);
+        });
+
+        item.el.addEventListener("pointermove", (e) => {
+          if (!item.dragging) return;
+          const dx = e.clientX - item.lastX;
+          const dy = e.clientY - item.lastY;
+          item.lastX = e.clientX;
+          item.lastY = e.clientY;
+          item.throwX += dx;
+          item.throwY += dy;
+          item.vx = dx;
+          item.vy = dy;
+        });
+
+        item.el.addEventListener("pointerup", (e) => {
+          if (!item.dragging) return;
+          item.dragging = false;
+          if (item.el.hasPointerCapture(e.pointerId)) item.el.releasePointerCapture(e.pointerId);
+        });
+      });
+
+      // Main animation tick
+      function tick(now) {
+        if (!reducedMotion) {
+          // Ease dress colour (~1/3 second)
+          for (let i = 0; i < 3; i++) {
+            currentColour[i] += (targetColour[i] - currentColour[i]) * 0.14;
+          }
+
+          // Intro full turn (1.5s)
+          if (introActive && introStartTime !== null) {
+            const p = Math.min(1, (now - introStartTime) / 1500);
+            const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            angleDeg = eased * 360;
+            if (p >= 1) {
+              introActive = false;
+              angleDeg = 0;
+            }
+          } else if (seekAnim) {
+            const p = Math.min(1, (now - seekAnim.startMs) / seekAnim.durationMs);
+            const eased = 1 - Math.pow(1 - p, 3);
+            angleDeg = seekAnim.fromDeg + (seekAnim.toDeg - seekAnim.fromDeg) * eased;
+            if (p >= 1) {
+              angleDeg = seekAnim.toDeg;
+              seekAnim = null;
+            }
+          } else if (!isDraggingScene) {
+            angleDeg += dragVelocity;
+            dragVelocity *= 0.945;
+            if (Math.abs(dragVelocity) < 0.01) dragVelocity = 0;
+
+            // Gentle cursor follow up to +-26 deg, eased at 6% per frame
+            const targetFollow = pointerNormX * 26;
+            followAngle += (targetFollow - followAngle) * 0.06;
+          } else {
+            followAngle += (0 - followAngle) * 0.1;
+          }
+        } else {
+          currentColour = [...targetColour];
+          followAngle = 0;
+        }
+
+        const effectiveAngle = angleDeg + followAngle;
+
+        // Highlight matching quarter thumbnail
+        const normMod = (((effectiveAngle % 360) + 360) % 360);
+        const activeQuarter = Math.round(normMod / 90) % 4;
+        document.querySelectorAll(".angle-thumb").forEach((btn, idx) => {
+          btn.classList.toggle("is-active", idx === activeQuarter);
+        });
+
+        // Update floating & throwable panels (drift against cursor up to ~1.3-2.2 rem, eased at 7%)
+        throwables.forEach((item) => {
+          if (reducedMotion) {
+            item.el.style.transform = `perspective(120rem) rotateY(${item.baseRotY}deg) rotateZ(${item.baseRotZ}deg)`;
+            return;
+          }
+
+          const targetDriftX = -pointerNormX * item.depth * 10;
+          const targetDriftY = -pointerNormY * item.depth * 7;
+          item.driftX += (targetDriftX - item.driftX) * 0.07;
+          item.driftY += (targetDriftY - item.driftY) * 0.07;
+
+          if (!item.dragging) {
+            // Spring back: stiffness 0.09, damping 0.82
+            const ax = -0.09 * item.throwX;
+            const ay = -0.09 * item.throwY;
+            item.vx = (item.vx + ax) * 0.82;
+            item.vy = (item.vy + ay) * 0.82;
+            item.throwX += item.vx;
+            item.throwY += item.vy;
+          }
+
+          const totalX = item.driftX + item.throwX;
+          const totalY = item.driftY + item.throwY;
+          const tiltY = item.baseRotY + pointerNormX * 4.5;
+          const tiltX = -pointerNormY * 3.5;
+
+          item.el.style.transform = `translate3d(${totalX.toFixed(1)}px, ${totalY.toFixed(1)}px, 0) perspective(120rem) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) rotateZ(${item.baseRotZ}deg)`;
+        });
+
+        if (!cachingDone && !reducedMotion) {
+          captureCurrentVideoStrip(now);
+        }
+
+        drawMainGL(effectiveAngle);
+        requestAnimationFrame(tick);
+      }
+
+      // Load images & start
+      initWebGL();
+      updateRoomGeometry();
+      window.addEventListener("resize", updateRoomGeometry);
+
+      const greenImg = new Image();
+      greenImg.crossOrigin = "anonymous";
+      greenImg.onload = () => {
+        roomSourceImg = greenImg;
+        lastDrawnAngle = null;
+        drawMainGL(0);
+        document.querySelectorAll(".glass-panel").forEach((p) => p.classList.add("is-ready"));
+      };
+      greenImg.src = URLS.greenRoom;
+
+      const dressImg = new Image();
+      dressImg.crossOrigin = "anonymous";
+      dressImg.onload = () => {
+        dressSourceImg = dressImg;
+        renderGarmentCard();
+      };
+      dressImg.src = URLS.dressCutout;
+
+      if (!reducedMotion) {
+        turnVideo.src = URLS.film;
+        turnVideo.addEventListener("canplay", () => {
+          turnVideo.playbackRate = 2.0;
+          turnVideo.play().catch(() => {});
+        }, { once: true });
+        turnVideo.addEventListener("ended", finalizeFilmCache, { once: true });
+      } else {
+        turnHintTextEl.textContent = "Drag to turn 360\u00b0";
+      }
+
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>
