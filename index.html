@@ -1,355 +1,1039 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observe — See the shape of the noise</title>
+  <title>MARLIN — Private Aviation Redefined</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <style>
     :root {
-      --bg: #000000;
-      --fg: #ffffff;
+      --marlin-navy: #0e1624;
+      --marlin-card: rgba(13, 21, 35, 0.78);
+      --marlin-gold: #f5b027;
+      --marlin-gold-hover: #ffbe3d;
+      --marlin-border: rgba(255, 255, 255, 0.14);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .font-serif-instrument {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #070b12;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #070b12;
+    }
+
+    .font-serif-display {
       font-family: 'Instrument Serif', serif;
     }
 
-    .liquid-glass {
-      background: rgba(0, 0, 0, 0.10);
-      background-blend-mode: luminosity;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: none;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
-      position: relative;
-      overflow: hidden;
+    /* Dark Glass Card Styling matching MARLIN video */
+    .marlin-glass {
+      background: var(--marlin-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--marlin-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .liquid-glass::before {
-      content: '';
+    .marlin-glass-soft {
+      background: rgba(16, 25, 40, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Gold Primary Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f7b733 0%, #e59a10 100%);
+      color: #0b111c;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), filter 240ms ease;
+      box-shadow: 0 8px 24px rgba(245, 176, 39, 0.32);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(245, 176, 39, 0.48);
+      filter: brightness(1.05);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Fixed Fullscreen Stage for Scroll-Driven Camera Zoom */
+    .camera-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2b6cb0 0%, #102a4c 55%, #070d18 100%);
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 750ms ease, transform 1400ms var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .scene-layer.active {
+      opacity: 1;
+    }
+
+    /* Subtle Cloud & Sunlight Vignette */
+    .atmospheric-overlay {
       position: absolute;
       inset: 0;
-      border-radius: inherit;
-      padding: 1.4px;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.15) 20%,
-        rgba(255, 255, 255, 0) 40%,
-        rgba(255, 255, 255, 0) 60%,
-        rgba(255, 255, 255, 0.15) 80%,
-        rgba(255, 255, 255, 0.45) 100%
+        rgba(7, 13, 24, 0.38) 0%,
+        rgba(7, 13, 24, 0.08) 40%,
+        rgba(7, 13, 24, 0.45) 100%
       );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
       pointer-events: none;
     }
 
-    .liquid-glass-circle {
-      background-blend-mode: luminosity;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: none;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    /* Section Scroll Track */
+    .scroll-section {
       position: relative;
-      overflow: hidden;
+      z-index: 10;
+      min-height: 115vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 5vw;
     }
 
-    .liquid-glass-circle::before {
-      content: '';
+    /* Reveal Animation for Cards */
+    .reveal-panel {
+      opacity: 0;
+      transform: translateY(36px) scale(0.96);
+      transition: opacity 700ms var(--ease-out-expo), transform 800ms var(--ease-out-expo);
+    }
+
+    .scroll-section.in-view .reveal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Right Side #01 - #07 Pill Navigation */
+    .side-rail {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      background: rgba(13, 20, 33, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 0.65rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .rail-dot {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 280ms var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .rail-dot:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .rail-dot.active {
+      background: var(--marlin-gold);
+      color: #0b111c;
+      box-shadow: 0 0 18px rgba(245, 176, 39, 0.65);
+    }
+
+    .rail-label {
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.4px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.22) 30%,
-        rgba(255, 255, 255, 0.16) 50%,
-        rgba(255, 255, 255, 0.22) 70%,
-        rgba(255, 255, 255, 0.45) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
+      right: 2.85rem;
+      background: rgba(13, 20, 33, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
       pointer-events: none;
+      transition: all 250ms var(--ease-out-expo);
+    }
+
+    .rail-dot.active .rail-label,
+    .rail-dot:hover .rail-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Cabin Hotspot Pulse (#04) */
+    .hotspot-btn {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 9999px;
+      background: rgba(245, 176, 39, 0.25);
+      border: 1.5px solid rgba(245, 176, 39, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 250ms ease;
+    }
+
+    .hotspot-btn::after {
+      content: '';
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 9999px;
+      background: #f5b027;
+      box-shadow: 0 0 12px #f5b027;
+    }
+
+    .hotspot-btn:hover {
+      transform: scale(1.18);
+    }
+
+    /* Scroll Indicator */
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-line {
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    @media (max-width: 768px) {
+      .side-rail {
+        right: 0.6rem;
+        padding: 0.45rem 0.3rem;
+      }
+      .rail-dot {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.62rem;
+      }
+      .rail-label {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="bg-black text-white min-h-screen selection:bg-white selection:text-black overflow-hidden">
-    <section class="min-h-screen relative overflow-hidden flex flex-col">
-      <!-- Background Video -->
-      <video id="hero-video" class="absolute inset-0 w-full h-full object-cover object-bottom"
-             muted autoplay loop playsinline preload="auto"></video>
 
-      <!-- Navbar -->
-      <nav class="relative z-20 px-6 py-6">
-        <div class="liquid-glass rounded-full max-w-5xl mx-auto pl-6 pr-1.5 py-1.5 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-6 h-6">
-              <path d="M4.21 16.5 A9 9 0 0 1 16.5 4.21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M16.5 4.21 A9 9 0 0 1 19.79 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.4 2.3"/>
-              <path d="M19.79 16.5 A9 9 0 0 1 4.21 16.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.01 4.7"/>
-              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
-            </svg>
-            <span class="font-semibold text-lg tracking-tight">Observe</span>
-            <div class="hidden md:flex gap-8 ml-8">
-              <a href="#" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Product</a>
-              <a href="#" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Pricing</a>
-              <a href="#" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Contact us</a>
+  <!-- FIXED 3D CAMERA ZOOM STAGE (7 Progressive Aerial-to-Cabin Scenes) -->
+  <div class="camera-stage" id="cameraStage">
+    <!-- #01 Above the World: Side Profile Jet above Clouds -->
+    <div class="scene-layer active" id="scene-0"
+         style="background-image: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #02 Journey: Closer Cloud Approach -->
+    <div class="scene-layer" id="scene-1"
+         style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #03 Cockpit / Front Angle Jet -->
+    <div class="scene-layer" id="scene-2"
+         style="background-image: url('https://images.unsplash.com/photo-1559067515-bf7d799b6d4d?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #04 Cabin Exterior-to-Interior Transition -->
+    <div class="scene-layer" id="scene-3"
+         style="background-image: url('https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #05 Business Cabin Lounge -->
+    <div class="scene-layer" id="scene-4"
+         style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #06 Rest / Private Suite Interior -->
+    <div class="scene-layer" id="scene-5"
+         style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <!-- #07 Arrival & Departure Deep Cabin View -->
+    <div class="scene-layer" id="scene-6"
+         style="background-image: url('https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=2000&q=85');"></div>
+
+    <div class="atmospheric-overlay"></div>
+  </div>
+
+  <!-- TOP FIXED NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between bg-gradient-to-b from-[#070d18]/75 to-transparent backdrop-blur-[4px]">
+    <a href="#sec-0" class="flex items-center gap-2.5 text-white">
+      <span class="w-8 h-8 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027]">
+        <iconify-icon icon="lucide:plane" class="text-lg"></iconify-icon>
+      </span>
+      <span class="font-bold tracking-[0.18em] text-base">MARLIN</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-[0.12em] text-white/85">
+      <a href="#sec-0" class="hover:text-[#f5b027] transition-colors">DESTINATIONS</a>
+      <a href="#sec-2" class="hover:text-[#f5b027] transition-colors">FLEET</a>
+      <a href="#sec-4" class="hover:text-[#f5b027] transition-colors">MEMBERSHIP</a>
+      <a href="#sec-5" class="hover:text-[#f5b027] transition-colors">ABOUT</a>
+      <a href="#sec-6" class="hover:text-[#f5b027] transition-colors">CONTACT</a>
+    </nav>
+
+    <a href="#sec-1" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase">
+      BOOK FLIGHT
+    </a>
+  </header>
+
+  <!-- RIGHT SIDE VERTICAL SECTION INDICATOR (#01 - #07) -->
+  <aside class="side-rail" aria-label="Section Navigation">
+    <button class="rail-dot active" data-target="sec-0" data-scene="0">
+      01 <span class="rail-label">ABOVE THE WORLD</span>
+    </button>
+    <button class="rail-dot" data-target="sec-1" data-scene="1">
+      02 <span class="rail-label">JOURNEY</span>
+    </button>
+    <button class="rail-dot" data-target="sec-2" data-scene="2">
+      03 <span class="rail-label">COCKPIT</span>
+    </button>
+    <button class="rail-dot" data-target="sec-3" data-scene="3">
+      04 <span class="rail-label">CABIN</span>
+    </button>
+    <button class="rail-dot" data-target="sec-4" data-scene="4">
+      05 <span class="rail-label">BUSINESS</span>
+    </button>
+    <button class="rail-dot" data-target="sec-5" data-scene="5">
+      06 <span class="rail-label">REST</span>
+    </button>
+    <button class="rail-dot" data-target="sec-6" data-scene="6">
+      07 <span class="rail-label">ARRIVAL</span>
+    </button>
+  </aside>
+
+  <!-- =========================================================
+       SECTION #01 — HERO: FLY BEYOND TIME & SKY
+       ========================================================= -->
+  <section id="sec-0" data-scene="0" class="scroll-section in-view flex-col justify-between pt-28 pb-10">
+    <div class="w-full max-w-7xl mx-auto my-auto">
+      <div class="max-w-xl reveal-panel">
+        <p class="text-xs font-bold tracking-[0.22em] text-[#f5b027] uppercase mb-3 drop-shadow">
+          PRIVATE AVIATION REDEFINED
+        </p>
+        <h1 class="font-serif-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+          <span class="text-[#f5b027]">Fly Beyond</span><br />
+          Time <span class="italic font-normal">&amp;</span> Sky
+        </h1>
+
+        <!-- Global Reach Card -->
+        <div class="marlin-glass rounded-2xl p-4 max-w-xs flex items-center gap-4 mb-6">
+          <div class="w-11 h-11 rounded-full bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027] shrink-0">
+            <iconify-icon icon="lucide:globe" class="text-xl"></iconify-icon>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold tracking-[0.14em] text-[#f5b027] uppercase">GLOBAL REACH</div>
+            <div class="text-xl font-bold text-white leading-tight">5,000+</div>
+            <div class="text-[11px] text-white/70 uppercase tracking-wider">AIRPORTS WORLDWIDE</div>
+          </div>
+        </div>
+
+        <a href="#sec-1" class="btn-gold inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-xs uppercase">
+          REQUEST A FLIGHT
+          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <div class="w-full flex flex-col items-center gap-2 mt-8">
+      <span class="px-4 py-1.5 rounded-full bg-[#0b111c]/80 border border-white/15 text-[10px] font-bold tracking-[0.18em] text-white/85 uppercase">
+        SCROLL TO EXPLORE
+      </span>
+      <div class="w-0.5 h-5 bg-[#f5b027] rounded-full scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION #02 — BOOK A FLIGHT WIDGET
+       ========================================================= -->
+  <section id="sec-1" data-scene="1" class="scroll-section justify-center">
+    <div class="w-full max-w-2xl marlin-glass rounded-3xl p-7 md:p-10 reveal-panel">
+      <h2 class="font-serif-display text-4xl md:text-5xl text-white mb-6">BOOK A FLIGHT</h2>
+
+      <!-- Trip Type Radio Pills -->
+      <div class="flex flex-wrap items-center gap-6 mb-7 text-xs font-semibold tracking-wider">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-white">
+          <input type="radio" name="tripType" value="ONE WAY" checked class="accent-[#f5b027] w-4 h-4" />
+          <span>ONE WAY</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-white/75 hover:text-white">
+          <input type="radio" name="tripType" value="ROUND TRIP" class="accent-[#f5b027] w-4 h-4" />
+          <span>ROUND TRIP</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-white/75 hover:text-white">
+          <input type="radio" name="tripType" value="MULTI CITY" class="accent-[#f5b027] w-4 h-4" />
+          <span>MULTI CITY</span>
+        </label>
+      </div>
+
+      <!-- Form Grid -->
+      <form id="flightSearchForm" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
+          <div class="border-b border-white/20 pb-2.5">
+            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">FROM</label>
+            <div class="flex items-center justify-between gap-2">
+              <input id="fromInput" type="text" value="NEW YORK, USA"
+                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
+              <span class="text-xs font-bold text-[#f5b027]">JFK</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-4">
-            <button type="button" class="text-white text-sm font-medium">Sign Up</button>
-            <button type="button" class="bg-white rounded-full px-5 py-2 text-black text-sm font-medium whitespace-nowrap">Join Waitlist</button>
+          <div class="border-b border-white/20 pb-2.5">
+            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">TO</label>
+            <div class="flex items-center justify-between gap-2">
+              <input id="toInput" type="text" value="PARIS, FRANCE"
+                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
+              <span class="text-xs font-bold text-[#f5b027]">CDG</span>
+            </div>
+          </div>
+
+          <div class="border-b border-white/20 pb-2.5">
+            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">DEPARTURE</label>
+            <div class="flex items-center justify-between gap-2">
+              <input id="dateInput" type="text" value="MAY 25, 2026"
+                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
+              <iconify-icon icon="lucide:calendar" class="text-[#f5b027] text-lg"></iconify-icon>
+            </div>
+          </div>
+
+          <div class="border-b border-white/20 pb-2.5">
+            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">PASSENGERS</label>
+            <div class="flex items-center justify-between gap-2">
+              <select id="paxInput" class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full">
+                <option value="1 PASSENGER" class="bg-[#0e1624]">1 PASSENGER</option>
+                <option value="2 PASSENGERS" class="bg-[#0e1624]">2 PASSENGERS</option>
+                <option value="4 PASSENGERS" class="bg-[#0e1624]">4 PASSENGERS</option>
+                <option value="8 PASSENGERS (FULL CABIN)" class="bg-[#0e1624]">8 PASSENGERS (FULL CABIN)</option>
+              </select>
+              <iconify-icon icon="lucide:users" class="text-[#f5b027] text-lg"></iconify-icon>
+            </div>
           </div>
         </div>
-      </nav>
 
-      <!-- Hero Content -->
-      <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">
-        <h1 class="text-6xl md:text-7xl lg:text-8xl font-serif-instrument tracking-tight whitespace-nowrap mb-4"
-            style="text-shadow: 0 0 72px rgba(0, 0, 0, 0.42), 0 4px 28px rgba(0, 0, 0, 0.28);">
-          See the shape of the <em class="italic">noise</em>
-        </h1>
+        <button type="submit" class="btn-gold w-full py-4 rounded-xl text-xs uppercase flex items-center justify-center gap-3 mt-3">
+          SEARCH FLIGHT
+          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+        </button>
 
-        <p class="text-white/70 text-sm leading-relaxed max-w-2xl md:whitespace-nowrap mb-10"
-           style="text-shadow: 0 0 30px rgba(0, 0, 0, 0.32), 0 1px 10px rgba(0, 0, 0, 0.20);">
-          Every event from your product — rendered as one picture you can actually read.
+        <div id="searchStatus" class="hidden text-center text-xs text-[#f5b027] font-medium pt-1"></div>
+      </form>
+
+      <div class="mt-6 flex items-center justify-center gap-2 text-[10px] tracking-[0.14em] text-white/60 uppercase">
+        <iconify-icon icon="lucide:shield-check" class="text-[#f5b027] text-sm"></iconify-icon>
+        <span>YOUR PRIVACY IS OUR PRIORITY. SECURE. PRIVATE. RELIABLE.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION #03 — EVERY DETAIL. EXCLUSIVELY FOR YOU.
+       ========================================================= -->
+  <section id="sec-2" data-scene="2" class="scroll-section">
+    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Main Statement Card -->
+      <div class="lg:col-span-5 marlin-glass-soft rounded-3xl p-8 md:p-11 reveal-panel">
+        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
+          Every detail.<br />
+          Exclusively<br />
+          <span class="italic text-[#f5b027]">for you.</span>
+        </h2>
+        <p class="text-sm text-white/80 leading-relaxed">
+          We combine world-class service with unmatched safety and personalized experiences.
         </p>
+      </div>
 
-        <div class="max-w-xl w-full">
-          <div class="liquid-glass rounded-full pl-6 pr-1.5 py-1.5 flex items-center gap-3">
-            <input type="email" placeholder="Enter your email"
-                   class="bg-transparent border-none outline-none flex-1 text-white placeholder:text-white/90 text-sm" />
-            <button type="button" class="bg-white rounded-full px-6 py-3 text-black text-sm font-medium whitespace-nowrap
-                           hover:scale-105 transition-transform duration-300">Join Waitlist</button>
+      <!-- Right 2x2 Feature Grid -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal-panel">
+        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:globe" class="text-xl"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Global Access</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Fly to 5,000+ destinations worldwide.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:clock" class="text-xl"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">24/7 Concierge</h3>
+          <p class="text-xs text-white/70 leading-relaxed">We're here for you, anytime, anywhere.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Luxury Redefined</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Premium aircraft and bespoke amenities.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:zap" class="text-xl"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Instant Charter</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Book and fly with complete flexibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION #04 — A CABIN BEYOND FIRST CLASS (Interactive Hotspots)
+       ========================================================= -->
+  <section id="sec-3" data-scene="3" class="scroll-section">
+    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Card -->
+      <div class="lg:col-span-5 marlin-glass rounded-3xl p-8 md:p-11 reveal-panel">
+        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
+          A cabin<br />
+          <span class="italic text-[#f5b027]">beyond first</span><br />
+          <span class="italic text-[#f5b027]">class.</span>
+        </h2>
+        <p class="text-sm text-white/80 leading-relaxed mb-7">
+          We combine world-class elegance and comfort, tailored for extraordinary experiences.
+        </p>
+        <a href="#sec-4" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold tracking-[0.14em] uppercase transition-all">
+          EXPLORE CABIN
+        </a>
+      </div>
+
+      <!-- Right Interactive Cabin Hotspot Preview -->
+      <div class="lg:col-span-7 flex flex-col items-center lg:items-end justify-center gap-6 reveal-panel">
+        <!-- Interactive Hotspot Dots -->
+        <div class="flex items-center gap-5 bg-[#0d1523]/70 backdrop-blur-md px-5 py-3 rounded-full border border-white/15">
+          <span class="text-[11px] font-bold tracking-wider text-white/75 uppercase">INSPECT:</span>
+          <button type="button" class="hotspot-btn" data-title="GOURMET DINING"
+                  data-img="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+                  aria-label="Gourmet Dining"></button>
+          <button type="button" class="hotspot-btn" data-title="PREMIUM SEATING"
+                  data-img="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80"
+                  aria-label="Premium Seating"></button>
+          <button type="button" class="hotspot-btn" data-title="PANORAMIC WINDOWS"
+                  data-img="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"
+                  aria-label="Panoramic Windows"></button>
+        </div>
+
+        <!-- Floating Preview Thumbnail Card -->
+        <div class="marlin-glass rounded-2xl p-3 w-72 sm:w-80 transition-all duration-300">
+          <div class="overflow-hidden rounded-xl h-44 mb-3">
+            <img id="hotspotPreviewImg"
+                 src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+                 alt="Cabin Feature Preview"
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+          </div>
+          <div id="hotspotPreviewTitle" class="text-center text-xs font-bold tracking-[0.16em] text-white uppercase py-1">
+            GOURMET DINING
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Social Row -->
-      <div class="relative z-10 flex justify-center gap-4 pb-12">
-        <button type="button" aria-label="Instagram" class="liquid-glass-circle w-14 h-14 flex items-center justify-center rounded-full
-                       text-white/80 hover:text-white hover:bg-white/5 transition-all">
-          <iconify-icon icon="lucide:instagram" class="text-xl"></iconify-icon>
-        </button>
-        <button type="button" aria-label="Twitter" class="liquid-glass-circle w-14 h-14 flex items-center justify-center rounded-full
-                       text-white/80 hover:text-white hover:bg-white/5 transition-all">
-          <iconify-icon icon="lucide:twitter" class="text-xl"></iconify-icon>
-        </button>
-        <button type="button" aria-label="Website" class="liquid-glass-circle w-14 h-14 flex items-center justify-center rounded-full
-                       text-white/80 hover:text-white hover:bg-white/5 transition-all">
-          <iconify-icon icon="lucide:globe" class="text-xl"></iconify-icon>
-        </button>
+  <!-- =========================================================
+       SECTION #05 — PERFECT FOR EVERY JOURNEY
+       ========================================================= -->
+  <section id="sec-4" data-scene="4" class="scroll-section">
+    <div class="w-full max-w-7xl mx-auto flex flex-col justify-between gap-12">
+      <!-- Top Left Header Card -->
+      <div class="max-w-xl marlin-glass-soft rounded-3xl p-8 md:p-10 reveal-panel">
+        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-4">
+          Perfect for<br />
+          <span class="italic text-[#f5b027]">every journey.</span>
+        </h2>
+        <p class="text-sm text-white/80 leading-relaxed">
+          Whether for business, leisure, or something in between, we make every flight exceptional.
+        </p>
       </div>
-    </section>
-  </div>
 
+      <!-- Bottom 4 Journey Category Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-panel">
+        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:briefcase" class="text-lg"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Business Travel</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Maximize productivity in the sky.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Family Getaways</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Create unforgettable memories together.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:star" class="text-lg"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">VIP Events</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Arrive in style at every important moment.</p>
+        </div>
+
+        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
+            <iconify-icon icon="lucide:cross" class="text-lg"></iconify-icon>
+          </div>
+          <h3 class="font-serif-display text-2xl text-white mb-1.5">Medical Flights</h3>
+          <p class="text-xs text-white/70 leading-relaxed">Safe, private, and compassionate care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION #06 — REST IN ABSOLUTE COMFORT
+       ========================================================= -->
+  <section id="sec-5" data-scene="5" class="scroll-section">
+    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Card -->
+      <div class="lg:col-span-5 marlin-glass-soft rounded-3xl p-8 md:p-11 reveal-panel">
+        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
+          REST IN<br />
+          ABSOLUTE<br />
+          <span class="italic text-[#f5b027]">comfort.</span>
+        </h2>
+        <p class="text-sm text-white/80 leading-relaxed">
+          Fully private suites with luxurious beds and amenities designed for total relaxation.
+        </p>
+      </div>
+
+      <!-- Right Stacked Suite Features Card -->
+      <div class="lg:col-span-7 marlin-glass rounded-3xl p-7 md:p-10 space-y-7 reveal-panel">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
+            <iconify-icon icon="lucide:shield" class="text-xl"></iconify-icon>
+          </div>
+          <div>
+            <h3 class="font-serif-display text-2xl text-white mb-1">Full Privacy</h3>
+            <p class="text-xs text-white/75 leading-relaxed">
+              Complete discretion at every altitude. Bespoke flight itineraries designed around your utmost privacy.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
+            <iconify-icon icon="lucide:bed-double" class="text-xl"></iconify-icon>
+          </div>
+          <div>
+            <h3 class="font-serif-display text-2xl text-white mb-1">Deep Comfort</h3>
+            <p class="text-xs text-white/75 leading-relaxed">
+              Fully flat beds for restful sleep. Ergonomic suite design with personal climate &amp; lighting controls.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
+            <iconify-icon icon="lucide:wine" class="text-xl"></iconify-icon>
+          </div>
+          <div>
+            <h3 class="font-serif-display text-2xl text-white mb-1">Tailored Amenities</h3>
+            <p class="text-xs text-white/75 leading-relaxed">
+              Everything you need, just for you. Curated gourmet dining, fine beverages, and luxury care items.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION #07 — YOUR NEXT JOURNEY STARTS HERE + FOOTER
+       ========================================================= -->
+  <section id="sec-6" data-scene="6" class="scroll-section flex-col justify-between pt-28 pb-0 px-0">
+    <!-- Center CTA Glass Box -->
+    <div class="w-full max-w-2xl mx-auto px-6 my-auto">
+      <div class="marlin-glass-soft rounded-3xl p-10 md:p-14 text-center reveal-panel">
+        <p class="text-[11px] font-bold tracking-[0.22em] text-white/75 uppercase mb-3">
+          ARRIVAL &amp; DEPARTURE
+        </p>
+        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.04] text-white mb-8">
+          Your Next Journey<br />
+          Starts <span class="italic text-[#f5b027]">Here.</span>
+        </h2>
+        <a href="#sec-1" class="btn-gold inline-flex items-center gap-3 px-8 py-4 rounded-xl text-xs uppercase">
+          REQUEST CHARTER
+          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Dark Navy Footer -->
+    <footer class="w-full bg-[#090f1a]/95 backdrop-blur-xl border-t border-white/10 mt-16 px-6 md:px-14 py-12">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10">
+        <!-- Brand Column -->
+        <div class="md:col-span-1 space-y-4">
+          <div class="flex items-center gap-2.5 text-white">
+            <span class="w-7 h-7 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027]">
+              <iconify-icon icon="lucide:plane" class="text-base"></iconify-icon>
+            </span>
+            <span class="font-bold tracking-[0.18em] text-sm">MARLIN</span>
+          </div>
+          <p class="text-xs text-white/60 leading-relaxed">
+            Delivering exceptional private aviation experiences worldwide.
+          </p>
+          <div class="flex items-center gap-3 text-white/70 pt-1">
+            <a href="#" aria-label="Facebook" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:facebook"></iconify-icon></a>
+            <a href="#" aria-label="Twitter" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:twitter"></iconify-icon></a>
+            <a href="#" aria-label="Instagram" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:instagram"></iconify-icon></a>
+            <a href="#" aria-label="LinkedIn" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
+          </div>
+        </div>
+
+        <!-- Destinations -->
+        <div>
+          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Destinations</h4>
+          <ul class="space-y-2.5 text-xs text-white/65">
+            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">Popular Destinations</a></li>
+            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">All Destinations</a></li>
+            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">Empty Leg Flights</a></li>
+          </ul>
+        </div>
+
+        <!-- Fleet -->
+        <div>
+          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Fleet</h4>
+          <ul class="space-y-2.5 text-xs text-white/65">
+            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">Our Aircraft</a></li>
+            <li><a href="#sec-3" class="hover:text-[#f5b027] transition-colors">Jet Options</a></li>
+            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">Compare Fleet</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Company</h4>
+          <ul class="space-y-2.5 text-xs text-white/65">
+            <li><a href="#sec-5" class="hover:text-[#f5b027] transition-colors">About Us</a></li>
+            <li><a href="#sec-5" class="hover:text-[#f5b027] transition-colors">Safety</a></li>
+            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Support</h4>
+          <ul class="space-y-2.5 text-xs text-white/65">
+            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">24/7 Concierge</a></li>
+            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">FAQ</a></li>
+            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">Travel Guidelines</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SCROLL-DRIVEN ZOOM ENGINE & INTERACTIVITY
+       ========================================================= -->
   <script>
-    const video = document.getElementById('hero-video');
-    video.src = "https://designerstephen.github.io/public-assets/videos/observe-hero.mp4";
-    video.playbackRate = 0.5;
+    (function () {
+      const sections = Array.from(document.querySelectorAll('.scroll-section'));
+      const scenes = Array.from(document.querySelectorAll('.scene-layer'));
+      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+
+      let activeSceneIndex = 0;
+
+      function setActiveScene(index) {
+        if (index === activeSceneIndex) return;
+        activeSceneIndex = index;
+
+        scenes.forEach((sc, i) => {
+          sc.classList.toggle('active', i === index);
+        });
+
+        railDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+      }
+
+      // Smooth Scroll-Driven Zoom Scale inside each active section
+      function handleScrollZoom() {
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight;
+
+        sections.forEach((sec, idx) => {
+          const rect = sec.getBoundingClientRect();
+          const sectionTop = rect.top;
+          const sectionHeight = rect.height;
+
+          // Reveal card animation when section enters viewport
+          if (sectionTop < vh * 0.75 && rect.bottom > vh * 0.2) {
+            sec.classList.add('in-view');
+          }
+
+          // Determine active scene near center of screen
+          if (sectionTop <= vh * 0.45 && rect.bottom >= vh * 0.45) {
+            setActiveScene(idx);
+          }
+
+          // Progressive camera zoom effect as user scrolls through section
+          const progress = Math.min(1, Math.max(0, (vh - sectionTop) / (vh + sectionHeight)));
+          const scaleValue = 1.02 + progress * 0.22; // Smooth 1.02x -> 1.24x zoom-in
+          if (scenes[idx]) {
+            scenes[idx].style.transform = `scale(${scaleValue.toFixed(4)})`;
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScrollZoom, { passive: true });
+      handleScrollZoom();
+
+      // Right Side Pill Click Navigation (#01 - #07)
+      railDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetId = dot.getAttribute('data-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Section #04 Cabin Hotspots (Gourmet Dining / Premium Seating / Panoramic Windows)
+      const hotspotBtns = document.querySelectorAll('.hotspot-btn');
+      const previewImg = document.getElementById('hotspotPreviewImg');
+      const previewTitle = document.getElementById('hotspotPreviewTitle');
+
+      hotspotBtns.forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          previewImg.src = btn.getAttribute('data-img');
+          previewTitle.textContent = btn.getAttribute('data-title');
+        });
+        btn.addEventListener('click', () => {
+          previewImg.src = btn.getAttribute('data-img');
+          previewTitle.textContent = btn.getAttribute('data-title');
+        });
+      });
+
+      // Section #02 Flight Search Demo Feedback
+      const flightForm = document.getElementById('flightSearchForm');
+      const searchStatus = document.getElementById('searchStatus');
+
+      flightForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const from = document.getElementById('fromInput').value.trim();
+        const to = document.getElementById('toInput').value.trim();
+        const date = document.getElementById('dateInput').value.trim();
+        const pax = document.getElementById('paxInput').value;
+
+        searchStatus.classList.remove('hidden');
+        searchStatus.textContent = `Checking private fleet availability: ${from} → ${to} on ${date} (${pax})...`;
+      });
+    })();
   </script>
 </body>
 </html>
-<!-- 10 Premium UI Animation Principles Add-on -->
+<!-- MARLIN Extra Visual & Interactive Add-on -->
 <style>
-  /* 6. Slow in, slow out & 9. Snappy timing */
-  :root {
-    --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-    --time-snappy: 180ms;
+  /* Top Scroll Progress Bar */
+  #marlinScrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 60;
+    background: linear-gradient(90deg, #f5b027, #ffd269);
+    box-shadow: 0 0 12px rgba(245, 176, 39, 0.75);
+    transition: width 80ms linear;
   }
 
-  /* 1. Squash and stretch on click */
-  .anim-squash {
-    transition: transform var(--time-snappy) var(--ease-snappy);
-  }
-  .anim-squash:active {
-    transform: scaleX(1.06) scaleY(0.92);
-  }
-
-  /* 2. Anticipation (wind-up) on hover/focus before action */
-  .anim-anticipate {
-    transition: transform 220ms var(--ease-smooth);
-  }
-  .anim-anticipate:hover {
-    transform: translateY(-2px) scale(0.98);
-  }
-  .anim-anticipate:active {
-    transform: translateY(1px) scale(1.03);
+  /* Active Rail Connector Arm matching video */
+  .rail-dot.active::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 18px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #f5b027);
+    transform: translateY(-50%);
+    pointer-events: none;
   }
 
-  /* 3. Staging the focus (dims siblings when hovering a focus group) */
-  .anim-stage-group:hover .anim-stage-item:not(:hover) {
-    opacity: 0.55;
-    transform: scale(0.98);
-    transition: opacity 200ms var(--ease-smooth), transform 200ms var(--ease-smooth);
-  }
-  .anim-stage-item {
-    transition: opacity 200ms var(--ease-smooth), transform 220ms var(--ease-snappy);
+  /* Desktop Staggered Offsets for #03 (3 cards) & #05 (4 cards) */
+  @media (min-width: 1024px) {
+    #sec-2 .lg\:col-span-7 > div:nth-child(2) {
+      transform: translateY(28px);
+    }
+    #sec-2 .lg\:col-span-7 > div:nth-child(3) {
+      transform: translateY(-18px);
+    }
+    #sec-2 .lg\:col-span-7 > div:nth-child(4) {
+      transform: translateY(14px);
+    }
+
+    #sec-4 .lg\:grid-cols-4 > div:nth-child(1) {
+      transform: translateY(-14px);
+    }
+    #sec-4 .lg\:grid-cols-4 > div:nth-child(2) {
+      transform: translateY(10px);
+    }
+    #sec-4 .lg\:grid-cols-4 > div:nth-child(3) {
+      transform: translateY(28px);
+    }
+    #sec-4 .lg\:grid-cols-4 > div:nth-child(4) {
+      transform: translateY(46px);
+    }
   }
 
-  /* 4. Pose to pose state transition */
-  .anim-pose {
-    transition: all 240ms var(--ease-snappy);
-  }
-
-  /* 5. Follow-through settle */
-  @keyframes animFollowThrough {
-    0% { transform: translateY(10px); opacity: 0; }
-    70% { transform: translateY(-3px); opacity: 1; }
-    100% { transform: translateY(0); opacity: 1; }
-  }
-  .anim-follow-through {
-    animation: animFollowThrough 360ms var(--ease-smooth) both;
-  }
-
-  /* 8. Secondary action (e.g., icon spin/pulse while active) */
-  @keyframes animSecondarySpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  .anim-secondary-active {
-    animation: animSecondarySpin 2.4s linear infinite;
-  }
-
-  /* 10. Exaggerated feedback pop */
-  @keyframes animExaggeratePop {
-    0% { transform: scale(1); }
-    35% { transform: scale(1.28) rotate(-6deg); }
-    70% { transform: scale(0.92) rotate(4deg); }
-    100% { transform: scale(1) rotate(0deg); }
-  }
-  .anim-exaggerate {
-    animation: animExaggeratePop 420ms var(--ease-snappy);
+  /* Charter Quote Drawer / Modal */
+  #marlinCharterModal {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 </style>
 
+<div id="marlinScrollProgress"></div>
+
+<!-- Interactive Charter Quote Modal -->
+<div id="marlinCharterModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 px-4">
+  <div class="marlin-glass rounded-3xl max-w-md w-full p-7 text-white relative">
+    <button id="closeCharterModal" type="button" aria-label="Close"
+            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80">
+      <iconify-icon icon="lucide:x"></iconify-icon>
+    </button>
+
+    <p class="text-[10px] font-bold tracking-[0.2em] text-[#f5b027] uppercase mb-1">
+      MARLIN FLIGHT DESK
+    </p>
+    <h3 class="font-serif-display text-3xl text-white mb-4">Charter Summary</h3>
+
+    <div id="charterSummaryDetails" class="space-y-2.5 text-xs text-white/80 bg-[#080d16]/70 rounded-2xl p-4 border border-white/10 mb-5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="confirmCharterBtn" type="button" class="btn-gold flex-1 py-3 rounded-xl text-xs uppercase">
+        CONFIRM REQUEST
+      </button>
+    </div>
+    <p id="charterConfirmMsg" class="hidden text-xs text-[#f5b027] mt-3 text-center font-medium">
+      Request logged. Concierge team will reach out shortly.
+    </p>
+  </div>
+</div>
+
 <script>
   (function () {
-    // Buttons par automatically squash & snappy timing apply karein
-    document.querySelectorAll("button").forEach((btn) => {
-      btn.classList.add("anim-squash");
+    const progressBar = document.getElementById('marlinScrollProgress');
+    const modal = document.getElementById('marlinCharterModal');
+    const closeBtn = document.getElementById('closeCharterModal');
+    const summaryBox = document.getElementById('charterSummaryDetails');
+    const confirmBtn = document.getElementById('confirmCharterBtn');
+    const confirmMsg = document.getElementById('charterConfirmMsg');
+
+    // Update top scroll progress bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      if (progressBar) {
+        progressBar.style.width = pct.toFixed(1) + '%';
+      }
+    }, { passive: true });
+
+    function openCharterModal(customRouteText) {
+      const fromVal = document.getElementById('fromInput')?.value || 'NEW YORK, USA (JFK)';
+      const toVal = document.getElementById('toInput')?.value || 'PARIS, FRANCE (CDG)';
+      const dateVal = document.getElementById('dateInput')?.value || 'MAY 25, 2026';
+      const paxVal = document.getElementById('paxInput')?.value || '1 PASSENGER';
+      const tripVal = document.querySelector('input[name="tripType"]:checked')?.value || 'ONE WAY';
+
+      confirmMsg.classList.add('hidden');
+      summaryBox.innerHTML = `
+        <div><strong class="text-white">Route:</strong> ${customRouteText || `${fromVal} → ${toVal}`}</div>
+        <div><strong class="text-white">Trip Type:</strong> ${tripVal}</div>
+        <div><strong class="text-white">Departure:</strong> ${dateVal}</div>
+        <div><strong class="text-white">Passengers:</strong> ${paxVal}</div>
+        <div><strong class="text-white">Recommended Aircraft:</strong> Gulfstream G650 / Heavy Jet</div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Hook "SEARCH FLIGHT" and "REQUEST CHARTER" buttons
+    const flightForm = document.getElementById('flightSearchForm');
+    if (flightForm) {
+      flightForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        openCharterModal();
+      });
+    }
+
+    document.querySelectorAll('a[href="#sec-1"]').forEach((el) => {
+      if (el.textContent.includes('REQUEST CHARTER')) {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openCharterModal();
+        });
+      }
     });
 
-    // 7. Moving in arcs helper: kisi element se target tak curved arc mein fly karaane ke liye
-    window.flyAlongArc = function (sourceEl, targetEl) {
-      if (!sourceEl || !targetEl) return;
-      const sRect = sourceEl.getBoundingClientRect();
-      const tRect = targetEl.getBoundingClientRect();
+    closeBtn?.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
 
-      const ghost = sourceEl.cloneNode(true);
-      ghost.style.position = "fixed";
-      ghost.style.left = sRect.left + "px";
-      ghost.style.top = sRect.top + "px";
-      ghost.style.width = sRect.width + "px";
-      ghost.style.height = sRect.height + "px";
-      ghost.style.zIndex = "9999";
-      ghost.style.pointerEvents = "none";
-      ghost.style.margin = "0";
-      document.body.appendChild(ghost);
-
-      const dx = tRect.left + tRect.width / 2 - (sRect.left + sRect.width / 2);
-      const dy = tRect.top + tRect.height / 2 - (sRect.top + sRect.height / 2);
-      const arcLift = Math.min(-90, -Math.abs(dx) * 0.25);
-
-      const anim = ghost.animate(
-        [
-          { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
-          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + arcLift}px) scale(0.85)`, opacity: 0.9, offset: 0.5 },
-          { transform: `translate(${dx}px, ${dy}px) scale(0.35)`, opacity: 0.2 }
-        ],
-        {
-          duration: 520,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
-        }
-      );
-
-      anim.onfinish = () => ghost.remove();
-    };
-
-    // 10. Exaggerated feedback trigger helper
-    window.triggerExaggeratedFeedback = function (el) {
-      if (!el) return;
-      el.classList.remove("anim-exaggerate");
-      void el.offsetWidth;
-      el.classList.add("anim-exaggerate");
-    };
-  })();
-</script>
-<!-- Full-Website Glass Effect Add-on -->
-<style>
-  :root {
-    --glass-bg: rgba(255, 255, 255, 0.08);
-    --glass-bg-hover: rgba(255, 255, 255, 0.14);
-    --glass-border: rgba(255, 255, 255, 0.22);
-    --glass-blur: blur(12px);
-    --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.25);
-  }
-
-  /* किसी भी एलिमेंट पर मैन्युअल रूप से लगाने के लिए क्लास */
-  .full-glass-surface {
-    background: var(--glass-bg) !important;
-    backdrop-filter: var(--glass-blur) !important;
-    -webkit-backdrop-filter: var(--glass-blur) !important;
-    border: 1px solid var(--glass-border) !important;
-    box-shadow: var(--glass-shadow) !important;
-  }
-
-  .full-glass-surface:hover {
-    background: var(--glass-bg-hover) !important;
-  }
-
-  /* पूरी वेबसाइट के मुख्य कंटेनर्स, बटन, लिंक्स और इनपुट पर ग्लास लुक */
-  section > div:not(.relative.z-10):not(.relative.z-20),
-  nav a,
-  nav button:not(.bg-white),
-  input[type="email"],
-  input[type="text"],
-  textarea,
-  select {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
-    transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
-  }
-
-  nav a,
-  nav button:not(.bg-white) {
-    padding: 6px 14px;
-    border-radius: 9999px;
-  }
-
-  nav a:hover,
-  nav button:not(.bg-white):hover {
-    background: var(--glass-bg-hover);
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-
-  /* वीडियो के ऊपर मौजूद टेक्स्ट और आइकन्स को साफ़ दिखने के लिए हल्की ग्लास/शैडो सपोर्ट */
-  h1, h2, h3, p, span, a, button {
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-  }
-</style>
-
-<script>
-  (function () {
-    // पेज के बाकी कार्ड्स, पैनल्स या कंटेनर्स पर भी ग्लास क्लास जोड़ने का हेल्पर
-    document.querySelectorAll(".card, .panel, .box, .modal, .container").forEach((el) => {
-      if (!el.closest("video")) {
-        el.classList.add("full-glass-surface");
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
+    });
+
+    confirmBtn?.addEventListener('click', () => {
+      confirmMsg.classList.remove('hidden');
     });
   })();
 </script>
