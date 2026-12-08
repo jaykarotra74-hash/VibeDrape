@@ -1,1039 +1,1115 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARLIN — Private Aviation Redefined</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PRO CRICKET 3D — World Championship</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --marlin-navy: #0e1624;
-      --marlin-card: rgba(13, 21, 35, 0.78);
-      --marlin-gold: #f5b027;
-      --marlin-gold-hover: #ffbe3d;
-      --marlin-border: rgba(255, 255, 255, 0.14);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body, html {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #060b14;
+      font-family: 'Plus Jakarta Sans', sans-serif; color: #fff;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: #070b12;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    body {
-      overflow-x: hidden;
-      background: #070b12;
-    }
-
-    .font-serif-display {
-      font-family: 'Instrument Serif', serif;
-    }
-
-    /* Dark Glass Card Styling matching MARLIN video */
-    .marlin-glass {
-      background: var(--marlin-card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--marlin-border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .marlin-glass-soft {
-      background: rgba(16, 25, 40, 0.58);
+    .font-sport { font-family: 'Chakra Petch', sans-serif; }
+    #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .glass-hud {
+      background: rgba(10, 17, 30, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Gold Primary Button */
-    .btn-gold {
-      background: linear-gradient(135deg, #f7b733 0%, #e59a10 100%);
-      color: #0b111c;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), filter 240ms ease;
-      box-shadow: 0 8px 24px rgba(245, 176, 39, 0.32);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 32px rgba(245, 176, 39, 0.48);
-      filter: brightness(1.05);
-    }
-
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    /* Fixed Fullscreen Stage for Scroll-Driven Camera Zoom */
-    .camera-stage {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #2b6cb0 0%, #102a4c 55%, #070d18 100%);
-    }
-
-    .scene-layer {
-      position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.02);
-      transition: opacity 750ms ease, transform 1400ms var(--ease-out-expo);
-      will-change: transform, opacity;
-    }
-
-    .scene-layer.active {
-      opacity: 1;
-    }
-
-    /* Subtle Cloud & Sunlight Vignette */
-    .atmospheric-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(7, 13, 24, 0.38) 0%,
-        rgba(7, 13, 24, 0.08) 40%,
-        rgba(7, 13, 24, 0.45) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Section Scroll Track */
-    .scroll-section {
-      position: relative;
-      z-index: 10;
-      min-height: 115vh;
-      display: flex;
-      align-items: center;
-      padding: 6rem 5vw;
-    }
-
-    /* Reveal Animation for Cards */
-    .reveal-panel {
-      opacity: 0;
-      transform: translateY(36px) scale(0.96);
-      transition: opacity 700ms var(--ease-out-expo), transform 800ms var(--ease-out-expo);
-    }
-
-    .scroll-section.in-view .reveal-panel {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Right Side #01 - #07 Pill Navigation */
-    .side-rail {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 40;
-      background: rgba(13, 20, 33, 0.78);
-      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9999px;
-      padding: 0.65rem 0.45rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
-
-    .rail-dot {
-      width: 2.1rem;
-      height: 2.1rem;
-      border-radius: 9999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: all 280ms var(--ease-out-expo);
-      cursor: pointer;
+    .btn-action {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16; font-weight: 800; letter-spacing: 0.05em;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
     }
-
-    .rail-dot:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
+    .btn-action:active { transform: scale(0.94); }
+    .shot-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 140ms ease;
     }
-
-    .rail-dot.active {
-      background: var(--marlin-gold);
-      color: #0b111c;
-      box-shadow: 0 0 18px rgba(245, 176, 39, 0.65);
+    .shot-btn:hover, .shot-btn.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
     }
-
-    .rail-label {
-      position: absolute;
-      right: 2.85rem;
-      background: rgba(13, 20, 33, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateX(8px);
-      pointer-events: none;
-      transition: all 250ms var(--ease-out-expo);
+    @keyframes bannerPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
-
-    .rail-dot.active .rail-label,
-    .rail-dot:hover .rail-label {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* Cabin Hotspot Pulse (#04) */
-    .hotspot-btn {
-      width: 2.4rem;
-      height: 2.4rem;
-      border-radius: 9999px;
-      background: rgba(245, 176, 39, 0.25);
-      border: 1.5px solid rgba(245, 176, 39, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 250ms ease;
-    }
-
-    .hotspot-btn::after {
-      content: '';
-      width: 0.65rem;
-      height: 0.65rem;
-      border-radius: 9999px;
-      background: #f5b027;
-      box-shadow: 0 0 12px #f5b027;
-    }
-
-    .hotspot-btn:hover {
-      transform: scale(1.18);
-    }
-
-    /* Scroll Indicator */
-    @keyframes scrollPulse {
-      0%, 100% { transform: translateY(0); opacity: 0.8; }
-      50% { transform: translateY(6px); opacity: 1; }
-    }
-    .scroll-line {
-      animation: scrollPulse 1.8s ease-in-out infinite;
-    }
-
-    @media (max-width: 768px) {
-      .side-rail {
-        right: 0.6rem;
-        padding: 0.45rem 0.3rem;
-      }
-      .rail-dot {
-        width: 1.75rem;
-        height: 1.75rem;
-        font-size: 0.62rem;
-      }
-      .rail-label {
-        display: none;
-      }
-    }
+    .banner-anim { animation: bannerPop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body>
 
-  <!-- FIXED 3D CAMERA ZOOM STAGE (7 Progressive Aerial-to-Cabin Scenes) -->
-  <div class="camera-stage" id="cameraStage">
-    <!-- #01 Above the World: Side Profile Jet above Clouds -->
-    <div class="scene-layer active" id="scene-0"
-         style="background-image: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=2000&q=85');"></div>
+  <!-- 3D WEBGL CANVAS -->
+  <canvas id="gameCanvas"></canvas>
 
-    <!-- #02 Journey: Closer Cloud Approach -->
-    <div class="scene-layer" id="scene-1"
-         style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85');"></div>
+  <!-- =========================================================
+       MAIN MENU / CHARACTER & STADIUM SELECTOR OVERLAY
+       ========================================================= -->
+  <div id="setupModal" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass-hud rounded-3xl max-w-4xl w-full p-6 md:p-8 space-y-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <p class="text-xs font-bold tracking-[0.22em] text-amber-400 uppercase">NEXT-GEN WEBGL ENGINE</p>
+          <h1 class="font-sport text-3xl md:text-5xl font-bold italic tracking-tight">PRO CRICKET <span class="text-amber-400">3D</span></h1>
+        </div>
+        <div class="text-xs text-white/70">Select Your Striker, Stadium &amp; Match Format</div>
+      </div>
 
-    <!-- #03 Cockpit / Front Angle Jet -->
-    <div class="scene-layer" id="scene-2"
-         style="background-image: url('https://images.unsplash.com/photo-1559067515-bf7d799b6d4d?auto=format&fit=crop&w=2000&q=85');"></div>
+      <!-- STEP 1: CHOOSE 3D BATTER CHARACTER -->
+      <div>
+        <h2 class="text-xs font-bold tracking-[0.16em] text-white/70 uppercase mb-3">1. Select 3D Striker Character</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="characterGrid">
+          <button type="button" data-char="0" class="char-card glass-hud rounded-2xl p-4 text-left border-2 border-amber-400 bg-amber-400/10 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-sport font-bold text-lg text-white">VIRAT-X (PRO)</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-600 font-bold">IND BLUE</span>
+            </div>
+            <p class="text-xs text-white/70 mb-2">Master Cover Driver • Balanced Power &amp; Timing</p>
+            <div class="text-[11px] text-amber-400 font-semibold">PWR: 92 | TIMING: 98</div>
+          </button>
 
-    <!-- #04 Cabin Exterior-to-Interior Transition -->
-    <div class="scene-layer" id="scene-3"
-         style="background-image: url('https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=2000&q=85');"></div>
+          <button type="button" data-char="1" class="char-card glass-hud rounded-2xl p-4 text-left border border-white/15 hover:border-amber-400/60 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-sport font-bold text-lg text-white">MAXWELL-360</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500 text-black font-bold">AUS GOLD</span>
+            </div>
+            <p class="text-xs text-white/70 mb-2">Explosive Big Hitter • Maximum Lofted Sixes</p>
+            <div class="text-[11px] text-amber-400 font-semibold">PWR: 99 | TIMING: 88</div>
+          </button>
 
-    <!-- #05 Business Cabin Lounge -->
-    <div class="scene-layer" id="scene-4"
-         style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=2000&q=85');"></div>
+          <button type="button" data-char="2" class="char-card glass-hud rounded-2xl p-4 text-left border border-white/15 hover:border-amber-400/60 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-sport font-bold text-lg text-white">STOKES-CLUTCH</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-600 font-bold">ENG RED</span>
+            </div>
+            <p class="text-xs text-white/70 mb-2">Aggressive Left/Right Power • Death Over Specialist</p>
+            <div class="text-[11px] text-amber-400 font-semibold">PWR: 95 | TIMING: 93</div>
+          </button>
+        </div>
+      </div>
 
-    <!-- #06 Rest / Private Suite Interior -->
-    <div class="scene-layer" id="scene-5"
-         style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=85');"></div>
+      <!-- STEP 2: CHOOSE 3D STADIUM -->
+      <div>
+        <h2 class="text-xs font-bold tracking-[0.16em] text-white/70 uppercase mb-3">2. Select International 3D Stadium</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="stadiumGrid">
+          <button type="button" data-stadium="0" class="stad-card glass-hud rounded-2xl p-4 text-left border-2 border-amber-400 bg-amber-400/10 transition-all">
+            <div class="font-sport font-bold text-base text-white">AHMEDABAD ARENA</div>
+            <p class="text-xs text-white/65 mt-1">Night Floodlights • 132,000 Capacity • Fast True Bounce</p>
+          </button>
 
-    <!-- #07 Arrival & Departure Deep Cabin View -->
-    <div class="scene-layer" id="scene-6"
-         style="background-image: url('https://images.unsplash.com/photo-1520437358207-323b43b50729?auto=format&fit=crop&w=2000&q=85');"></div>
+          <button type="button" data-stadium="1" class="stad-card glass-hud rounded-2xl p-4 text-left border border-white/15 hover:border-amber-400/60 transition-all">
+            <div class="font-sport font-bold text-base text-white">LORD'S PAVILION</div>
+            <p class="text-xs text-white/65 mt-1">Golden Sunset • Classic Slope • High Swing &amp; Seam</p>
+          </button>
 
-    <div class="atmospheric-overlay"></div>
+          <button type="button" data-stadium="2" class="stad-card glass-hud rounded-2xl p-4 text-left border border-white/15 hover:border-amber-400/60 transition-all">
+            <div class="font-sport font-bold text-base text-white">MELBOURNE MCG</div>
+            <p class="text-xs text-white/65 mt-1">Bright Daylight • Huge Boundaries • Deep Carry</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: OVERS & START -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-white/70 uppercase">Overs:</span>
+          <button type="button" data-overs="2" class="over-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-black">2 OVERS</button>
+          <button type="button" data-overs="5" class="over-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-white">5 OVERS</button>
+          <button type="button" data-overs="10" class="over-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-white">10 OVERS</button>
+        </div>
+
+        <button id="startMatchBtn" type="button" class="btn-action w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm uppercase">
+          ENTER STADIUM &amp; PLAY
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- TOP FIXED NAVBAR -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between bg-gradient-to-b from-[#070d18]/75 to-transparent backdrop-blur-[4px]">
-    <a href="#sec-0" class="flex items-center gap-2.5 text-white">
-      <span class="w-8 h-8 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027]">
-        <iconify-icon icon="lucide:plane" class="text-lg"></iconify-icon>
-      </span>
-      <span class="font-bold tracking-[0.18em] text-base">MARLIN</span>
-    </a>
-
-    <nav class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-[0.12em] text-white/85">
-      <a href="#sec-0" class="hover:text-[#f5b027] transition-colors">DESTINATIONS</a>
-      <a href="#sec-2" class="hover:text-[#f5b027] transition-colors">FLEET</a>
-      <a href="#sec-4" class="hover:text-[#f5b027] transition-colors">MEMBERSHIP</a>
-      <a href="#sec-5" class="hover:text-[#f5b027] transition-colors">ABOUT</a>
-      <a href="#sec-6" class="hover:text-[#f5b027] transition-colors">CONTACT</a>
-    </nav>
-
-    <a href="#sec-1" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase">
-      BOOK FLIGHT
-    </a>
-  </header>
-
-  <!-- RIGHT SIDE VERTICAL SECTION INDICATOR (#01 - #07) -->
-  <aside class="side-rail" aria-label="Section Navigation">
-    <button class="rail-dot active" data-target="sec-0" data-scene="0">
-      01 <span class="rail-label">ABOVE THE WORLD</span>
-    </button>
-    <button class="rail-dot" data-target="sec-1" data-scene="1">
-      02 <span class="rail-label">JOURNEY</span>
-    </button>
-    <button class="rail-dot" data-target="sec-2" data-scene="2">
-      03 <span class="rail-label">COCKPIT</span>
-    </button>
-    <button class="rail-dot" data-target="sec-3" data-scene="3">
-      04 <span class="rail-label">CABIN</span>
-    </button>
-    <button class="rail-dot" data-target="sec-4" data-scene="4">
-      05 <span class="rail-label">BUSINESS</span>
-    </button>
-    <button class="rail-dot" data-target="sec-5" data-scene="5">
-      06 <span class="rail-label">REST</span>
-    </button>
-    <button class="rail-dot" data-target="sec-6" data-scene="6">
-      07 <span class="rail-label">ARRIVAL</span>
-    </button>
-  </aside>
-
   <!-- =========================================================
-       SECTION #01 — HERO: FLY BEYOND TIME & SKY
+       IN-GAME BROADCAST HUD
        ========================================================= -->
-  <section id="sec-0" data-scene="0" class="scroll-section in-view flex-col justify-between pt-28 pb-10">
-    <div class="w-full max-w-7xl mx-auto my-auto">
-      <div class="max-w-xl reveal-panel">
-        <p class="text-xs font-bold tracking-[0.22em] text-[#f5b027] uppercase mb-3 drop-shadow">
-          PRIVATE AVIATION REDEFINED
-        </p>
-        <h1 class="font-serif-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-white mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
-          <span class="text-[#f5b027]">Fly Beyond</span><br />
-          Time <span class="italic font-normal">&amp;</span> Sky
-        </h1>
-
-        <!-- Global Reach Card -->
-        <div class="marlin-glass rounded-2xl p-4 max-w-xs flex items-center gap-4 mb-6">
-          <div class="w-11 h-11 rounded-full bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027] shrink-0">
-            <iconify-icon icon="lucide:globe" class="text-xl"></iconify-icon>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold tracking-[0.14em] text-[#f5b027] uppercase">GLOBAL REACH</div>
-            <div class="text-xl font-bold text-white leading-tight">5,000+</div>
-            <div class="text-[11px] text-white/70 uppercase tracking-wider">AIRPORTS WORLDWIDE</div>
+  <div id="hudOverlay" class="hidden fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 md:p-6">
+    <!-- Top Scoreboard Bar -->
+    <div class="flex flex-wrap items-start justify-between gap-3 pointer-events-auto">
+      <div class="glass-hud rounded-2xl px-4 py-3 flex items-center gap-5">
+        <div>
+          <div id="hudStadiumName" class="text-[10px] font-bold tracking-widest text-amber-400 uppercase">AHMEDABAD ARENA</div>
+          <div class="font-sport text-2xl md:text-3xl font-bold leading-none mt-0.5">
+            <span id="scoreRuns">0</span>/<span id="scoreWickets">0</span>
+            <span class="text-sm font-normal text-white/70 ml-2">(<span id="scoreOvers">0.0</span> / <span id="maxOvers">2.0</span> OV)</span>
           </div>
         </div>
-
-        <a href="#sec-1" class="btn-gold inline-flex items-center gap-3 px-7 py-3.5 rounded-xl text-xs uppercase">
-          REQUEST A FLIGHT
-          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
-        </a>
-      </div>
-    </div>
-
-    <!-- Bottom Scroll Cue -->
-    <div class="w-full flex flex-col items-center gap-2 mt-8">
-      <span class="px-4 py-1.5 rounded-full bg-[#0b111c]/80 border border-white/15 text-[10px] font-bold tracking-[0.18em] text-white/85 uppercase">
-        SCROLL TO EXPLORE
-      </span>
-      <div class="w-0.5 h-5 bg-[#f5b027] rounded-full scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #02 — BOOK A FLIGHT WIDGET
-       ========================================================= -->
-  <section id="sec-1" data-scene="1" class="scroll-section justify-center">
-    <div class="w-full max-w-2xl marlin-glass rounded-3xl p-7 md:p-10 reveal-panel">
-      <h2 class="font-serif-display text-4xl md:text-5xl text-white mb-6">BOOK A FLIGHT</h2>
-
-      <!-- Trip Type Radio Pills -->
-      <div class="flex flex-wrap items-center gap-6 mb-7 text-xs font-semibold tracking-wider">
-        <label class="inline-flex items-center gap-2 cursor-pointer text-white">
-          <input type="radio" name="tripType" value="ONE WAY" checked class="accent-[#f5b027] w-4 h-4" />
-          <span>ONE WAY</span>
-        </label>
-        <label class="inline-flex items-center gap-2 cursor-pointer text-white/75 hover:text-white">
-          <input type="radio" name="tripType" value="ROUND TRIP" class="accent-[#f5b027] w-4 h-4" />
-          <span>ROUND TRIP</span>
-        </label>
-        <label class="inline-flex items-center gap-2 cursor-pointer text-white/75 hover:text-white">
-          <input type="radio" name="tripType" value="MULTI CITY" class="accent-[#f5b027] w-4 h-4" />
-          <span>MULTI CITY</span>
-        </label>
-      </div>
-
-      <!-- Form Grid -->
-      <form id="flightSearchForm" class="space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-end">
-          <div class="border-b border-white/20 pb-2.5">
-            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">FROM</label>
-            <div class="flex items-center justify-between gap-2">
-              <input id="fromInput" type="text" value="NEW YORK, USA"
-                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
-              <span class="text-xs font-bold text-[#f5b027]">JFK</span>
-            </div>
-          </div>
-
-          <div class="border-b border-white/20 pb-2.5">
-            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">TO</label>
-            <div class="flex items-center justify-between gap-2">
-              <input id="toInput" type="text" value="PARIS, FRANCE"
-                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
-              <span class="text-xs font-bold text-[#f5b027]">CDG</span>
-            </div>
-          </div>
-
-          <div class="border-b border-white/20 pb-2.5">
-            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">DEPARTURE</label>
-            <div class="flex items-center justify-between gap-2">
-              <input id="dateInput" type="text" value="MAY 25, 2026"
-                     class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full" />
-              <iconify-icon icon="lucide:calendar" class="text-[#f5b027] text-lg"></iconify-icon>
-            </div>
-          </div>
-
-          <div class="border-b border-white/20 pb-2.5">
-            <label class="block text-[10px] font-bold tracking-[0.15em] text-white/55 uppercase mb-1">PASSENGERS</label>
-            <div class="flex items-center justify-between gap-2">
-              <select id="paxInput" class="bg-transparent text-white font-semibold text-sm md:text-base outline-none w-full">
-                <option value="1 PASSENGER" class="bg-[#0e1624]">1 PASSENGER</option>
-                <option value="2 PASSENGERS" class="bg-[#0e1624]">2 PASSENGERS</option>
-                <option value="4 PASSENGERS" class="bg-[#0e1624]">4 PASSENGERS</option>
-                <option value="8 PASSENGERS (FULL CABIN)" class="bg-[#0e1624]">8 PASSENGERS (FULL CABIN)</option>
-              </select>
-              <iconify-icon icon="lucide:users" class="text-[#f5b027] text-lg"></iconify-icon>
-            </div>
-          </div>
+        <div class="h-8 w-px bg-white/15"></div>
+        <div class="text-xs">
+          <div class="text-white/60">TARGET</div>
+          <div id="targetRuns" class="font-sport font-bold text-lg text-emerald-400">36</div>
         </div>
+        <div class="h-8 w-px bg-white/15"></div>
+        <div class="text-xs hidden sm:block">
+          <div class="text-white/60">LAST BALL</div>
+          <div id="lastBallBadge" class="font-sport font-bold text-base text-amber-300">-</div>
+        </div>
+      </div>
 
-        <button type="submit" class="btn-gold w-full py-4 rounded-xl text-xs uppercase flex items-center justify-center gap-3 mt-3">
-          SEARCH FLIGHT
-          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+      <!-- Camera & Menu Controls -->
+      <div class="flex items-center gap-2">
+        <button id="camToggleBtn" type="button" class="glass-hud px-3.5 py-2.5 rounded-xl text-xs font-bold hover:border-amber-400">
+          CAM: BROADCAST
         </button>
-
-        <div id="searchStatus" class="hidden text-center text-xs text-[#f5b027] font-medium pt-1"></div>
-      </form>
-
-      <div class="mt-6 flex items-center justify-center gap-2 text-[10px] tracking-[0.14em] text-white/60 uppercase">
-        <iconify-icon icon="lucide:shield-check" class="text-[#f5b027] text-sm"></iconify-icon>
-        <span>YOUR PRIVACY IS OUR PRIORITY. SECURE. PRIVATE. RELIABLE.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #03 — EVERY DETAIL. EXCLUSIVELY FOR YOU.
-       ========================================================= -->
-  <section id="sec-2" data-scene="2" class="scroll-section">
-    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left Main Statement Card -->
-      <div class="lg:col-span-5 marlin-glass-soft rounded-3xl p-8 md:p-11 reveal-panel">
-        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
-          Every detail.<br />
-          Exclusively<br />
-          <span class="italic text-[#f5b027]">for you.</span>
-        </h2>
-        <p class="text-sm text-white/80 leading-relaxed">
-          We combine world-class service with unmatched safety and personalized experiences.
-        </p>
-      </div>
-
-      <!-- Right 2x2 Feature Grid -->
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal-panel">
-        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:globe" class="text-xl"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Global Access</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Fly to 5,000+ destinations worldwide.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:clock" class="text-xl"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">24/7 Concierge</h3>
-          <p class="text-xs text-white/70 leading-relaxed">We're here for you, anytime, anywhere.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Luxury Redefined</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Premium aircraft and bespoke amenities.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:border-[#f5b027]/50 transition-colors">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:zap" class="text-xl"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Instant Charter</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Book and fly with complete flexibility.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #04 — A CABIN BEYOND FIRST CLASS (Interactive Hotspots)
-       ========================================================= -->
-  <section id="sec-3" data-scene="3" class="scroll-section">
-    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left Card -->
-      <div class="lg:col-span-5 marlin-glass rounded-3xl p-8 md:p-11 reveal-panel">
-        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
-          A cabin<br />
-          <span class="italic text-[#f5b027]">beyond first</span><br />
-          <span class="italic text-[#f5b027]">class.</span>
-        </h2>
-        <p class="text-sm text-white/80 leading-relaxed mb-7">
-          We combine world-class elegance and comfort, tailored for extraordinary experiences.
-        </p>
-        <a href="#sec-4" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold tracking-[0.14em] uppercase transition-all">
-          EXPLORE CABIN
-        </a>
-      </div>
-
-      <!-- Right Interactive Cabin Hotspot Preview -->
-      <div class="lg:col-span-7 flex flex-col items-center lg:items-end justify-center gap-6 reveal-panel">
-        <!-- Interactive Hotspot Dots -->
-        <div class="flex items-center gap-5 bg-[#0d1523]/70 backdrop-blur-md px-5 py-3 rounded-full border border-white/15">
-          <span class="text-[11px] font-bold tracking-wider text-white/75 uppercase">INSPECT:</span>
-          <button type="button" class="hotspot-btn" data-title="GOURMET DINING"
-                  data-img="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
-                  aria-label="Gourmet Dining"></button>
-          <button type="button" class="hotspot-btn" data-title="PREMIUM SEATING"
-                  data-img="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80"
-                  aria-label="Premium Seating"></button>
-          <button type="button" class="hotspot-btn" data-title="PANORAMIC WINDOWS"
-                  data-img="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"
-                  aria-label="Panoramic Windows"></button>
-        </div>
-
-        <!-- Floating Preview Thumbnail Card -->
-        <div class="marlin-glass rounded-2xl p-3 w-72 sm:w-80 transition-all duration-300">
-          <div class="overflow-hidden rounded-xl h-44 mb-3">
-            <img id="hotspotPreviewImg"
-                 src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
-                 alt="Cabin Feature Preview"
-                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
-          </div>
-          <div id="hotspotPreviewTitle" class="text-center text-xs font-bold tracking-[0.16em] text-white uppercase py-1">
-            GOURMET DINING
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #05 — PERFECT FOR EVERY JOURNEY
-       ========================================================= -->
-  <section id="sec-4" data-scene="4" class="scroll-section">
-    <div class="w-full max-w-7xl mx-auto flex flex-col justify-between gap-12">
-      <!-- Top Left Header Card -->
-      <div class="max-w-xl marlin-glass-soft rounded-3xl p-8 md:p-10 reveal-panel">
-        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-4">
-          Perfect for<br />
-          <span class="italic text-[#f5b027]">every journey.</span>
-        </h2>
-        <p class="text-sm text-white/80 leading-relaxed">
-          Whether for business, leisure, or something in between, we make every flight exceptional.
-        </p>
-      </div>
-
-      <!-- Bottom 4 Journey Category Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-panel">
-        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:briefcase" class="text-lg"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Business Travel</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Maximize productivity in the sky.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Family Getaways</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Create unforgettable memories together.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:star" class="text-lg"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">VIP Events</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Arrive in style at every important moment.</p>
-        </div>
-
-        <div class="marlin-glass rounded-2xl p-6 hover:-translate-y-1 transition-transform">
-          <div class="w-9 h-9 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] mb-4">
-            <iconify-icon icon="lucide:cross" class="text-lg"></iconify-icon>
-          </div>
-          <h3 class="font-serif-display text-2xl text-white mb-1.5">Medical Flights</h3>
-          <p class="text-xs text-white/70 leading-relaxed">Safe, private, and compassionate care.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #06 — REST IN ABSOLUTE COMFORT
-       ========================================================= -->
-  <section id="sec-5" data-scene="5" class="scroll-section">
-    <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left Card -->
-      <div class="lg:col-span-5 marlin-glass-soft rounded-3xl p-8 md:p-11 reveal-panel">
-        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.02] text-white mb-5">
-          REST IN<br />
-          ABSOLUTE<br />
-          <span class="italic text-[#f5b027]">comfort.</span>
-        </h2>
-        <p class="text-sm text-white/80 leading-relaxed">
-          Fully private suites with luxurious beds and amenities designed for total relaxation.
-        </p>
-      </div>
-
-      <!-- Right Stacked Suite Features Card -->
-      <div class="lg:col-span-7 marlin-glass rounded-3xl p-7 md:p-10 space-y-7 reveal-panel">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
-            <iconify-icon icon="lucide:shield" class="text-xl"></iconify-icon>
-          </div>
-          <div>
-            <h3 class="font-serif-display text-2xl text-white mb-1">Full Privacy</h3>
-            <p class="text-xs text-white/75 leading-relaxed">
-              Complete discretion at every altitude. Bespoke flight itineraries designed around your utmost privacy.
-            </p>
-          </div>
-        </div>
-
-        <div class="border-t border-white/10 pt-6 flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
-            <iconify-icon icon="lucide:bed-double" class="text-xl"></iconify-icon>
-          </div>
-          <div>
-            <h3 class="font-serif-display text-2xl text-white mb-1">Deep Comfort</h3>
-            <p class="text-xs text-white/75 leading-relaxed">
-              Fully flat beds for restful sleep. Ergonomic suite design with personal climate &amp; lighting controls.
-            </p>
-          </div>
-        </div>
-
-        <div class="border-t border-white/10 pt-6 flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-[#f5b027]/15 border border-[#f5b027]/35 flex items-center justify-center text-[#f5b027] shrink-0 mt-0.5">
-            <iconify-icon icon="lucide:wine" class="text-xl"></iconify-icon>
-          </div>
-          <div>
-            <h3 class="font-serif-display text-2xl text-white mb-1">Tailored Amenities</h3>
-            <p class="text-xs text-white/75 leading-relaxed">
-              Everything you need, just for you. Curated gourmet dining, fine beverages, and luxury care items.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION #07 — YOUR NEXT JOURNEY STARTS HERE + FOOTER
-       ========================================================= -->
-  <section id="sec-6" data-scene="6" class="scroll-section flex-col justify-between pt-28 pb-0 px-0">
-    <!-- Center CTA Glass Box -->
-    <div class="w-full max-w-2xl mx-auto px-6 my-auto">
-      <div class="marlin-glass-soft rounded-3xl p-10 md:p-14 text-center reveal-panel">
-        <p class="text-[11px] font-bold tracking-[0.22em] text-white/75 uppercase mb-3">
-          ARRIVAL &amp; DEPARTURE
-        </p>
-        <h2 class="font-serif-display text-5xl md:text-6xl leading-[1.04] text-white mb-8">
-          Your Next Journey<br />
-          Starts <span class="italic text-[#f5b027]">Here.</span>
-        </h2>
-        <a href="#sec-1" class="btn-gold inline-flex items-center gap-3 px-8 py-4 rounded-xl text-xs uppercase">
-          REQUEST CHARTER
-          <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
-        </a>
+        <button id="openMenuBtn" type="button" class="glass-hud px-3.5 py-2.5 rounded-xl text-xs font-bold hover:border-amber-400">
+          STADIUM / PLAYER
+        </button>
       </div>
     </div>
 
-    <!-- Bottom Dark Navy Footer -->
-    <footer class="w-full bg-[#090f1a]/95 backdrop-blur-xl border-t border-white/10 mt-16 px-6 md:px-14 py-12">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10">
-        <!-- Brand Column -->
-        <div class="md:col-span-1 space-y-4">
-          <div class="flex items-center gap-2.5 text-white">
-            <span class="w-7 h-7 rounded-lg bg-[#f5b027]/15 border border-[#f5b027]/40 flex items-center justify-center text-[#f5b027]">
-              <iconify-icon icon="lucide:plane" class="text-base"></iconify-icon>
-            </span>
-            <span class="font-bold tracking-[0.18em] text-sm">MARLIN</span>
-          </div>
-          <p class="text-xs text-white/60 leading-relaxed">
-            Delivering exceptional private aviation experiences worldwide.
-          </p>
-          <div class="flex items-center gap-3 text-white/70 pt-1">
-            <a href="#" aria-label="Facebook" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:facebook"></iconify-icon></a>
-            <a href="#" aria-label="Twitter" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:twitter"></iconify-icon></a>
-            <a href="#" aria-label="Instagram" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:instagram"></iconify-icon></a>
-            <a href="#" aria-label="LinkedIn" class="hover:text-[#f5b027] transition-colors"><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
-          </div>
-        </div>
+    <!-- Center Event Banner (FOUR! / SIX! / BOWLED!) -->
+    <div id="eventBanner" class="hidden self-center text-center">
+      <div id="eventBannerText" class="font-sport italic font-bold text-5xl md:text-7xl text-amber-400 drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
+        MAXIMUM SIX!
+      </div>
+      <div id="eventSubText" class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-white/90 mt-1">
+        104 METERS • HUGE HIT
+      </div>
+    </div>
 
-        <!-- Destinations -->
-        <div>
-          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Destinations</h4>
-          <ul class="space-y-2.5 text-xs text-white/65">
-            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">Popular Destinations</a></li>
-            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">All Destinations</a></li>
-            <li><a href="#sec-1" class="hover:text-[#f5b027] transition-colors">Empty Leg Flights</a></li>
-          </ul>
+    <!-- Bottom Batting Controls & Timing Meter -->
+    <div class="w-full max-w-3xl mx-auto pointer-events-auto space-y-3">
+      <!-- Timing Meter -->
+      <div class="glass-hud rounded-2xl p-3">
+        <div class="flex justify-between text-[10px] font-bold tracking-wider text-white/70 mb-1.5">
+          <span>EARLY</span>
+          <span class="text-emerald-400">PERFECT TIMING ZONE</span>
+          <span>LATE</span>
         </div>
-
-        <!-- Fleet -->
-        <div>
-          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Fleet</h4>
-          <ul class="space-y-2.5 text-xs text-white/65">
-            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">Our Aircraft</a></li>
-            <li><a href="#sec-3" class="hover:text-[#f5b027] transition-colors">Jet Options</a></li>
-            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">Compare Fleet</a></li>
-          </ul>
-        </div>
-
-        <!-- Company -->
-        <div>
-          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Company</h4>
-          <ul class="space-y-2.5 text-xs text-white/65">
-            <li><a href="#sec-5" class="hover:text-[#f5b027] transition-colors">About Us</a></li>
-            <li><a href="#sec-5" class="hover:text-[#f5b027] transition-colors">Safety</a></li>
-            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">Careers</a></li>
-          </ul>
-        </div>
-
-        <!-- Support -->
-        <div>
-          <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">Support</h4>
-          <ul class="space-y-2.5 text-xs text-white/65">
-            <li><a href="#sec-2" class="hover:text-[#f5b027] transition-colors">24/7 Concierge</a></li>
-            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">FAQ</a></li>
-            <li><a href="#sec-6" class="hover:text-[#f5b027] transition-colors">Travel Guidelines</a></li>
-          </ul>
+        <div class="relative h-3.5 rounded-full bg-slate-900 overflow-hidden border border-white/15">
+          <!-- Sweet spot -->
+          <div class="absolute top-0 bottom-0 left-[42%] w-[16%] bg-emerald-500/80"></div>
+          <!-- Moving indicator -->
+          <div id="timingCursor" class="absolute top-0 bottom-0 w-1.5 bg-amber-400 shadow-[0_0_10px_#fbbf24]" style="left: 0%;"></div>
         </div>
       </div>
-    </footer>
-  </section>
+
+      <!-- Shot Direction & Loft Controls -->
+      <div class="grid grid-cols-5 gap-2">
+        <button type="button" data-dir="-0.75" class="shot-btn py-3 rounded-xl text-xs font-bold">LEG GLANCE<br><span class="text-[10px] text-white/50">[A / ◄]</span></button>
+        <button type="button" data-dir="-0.35" class="shot-btn py-3 rounded-xl text-xs font-bold">ON DRIVE<br><span class="text-[10px] text-white/50">[Q]</span></button>
+        <button type="button" data-dir="0" class="shot-btn active py-3 rounded-xl text-xs font-bold">STRAIGHT<br><span class="text-[10px] text-white/50">[W / ▲]</span></button>
+        <button type="button" data-dir="0.35" class="shot-btn py-3 rounded-xl text-xs font-bold">COVER DRIVE<br><span class="text-[10px] text-white/50">[E]</span></button>
+        <button type="button" data-dir="0.75" class="shot-btn py-3 rounded-xl text-xs font-bold">CUT SHOT<br><span class="text-[10px] text-white/50">[D / ►]</span></button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="loftToggleBtn" type="button" class="glass-hud px-4 py-4 rounded-2xl text-xs font-bold border border-white/20">
+          LOFT: <span id="loftState" class="text-amber-400">ON (6s)</span>
+        </button>
+        <button id="swingBatBtn" type="button" class="btn-action flex-1 py-4 rounded-2xl text-base md:text-lg font-sport uppercase">
+          SWING BAT [SPACE / TAP]
+        </button>
+        <button id="bowlNextBtn" type="button" class="glass-hud px-4 py-4 rounded-2xl text-xs font-bold text-emerald-400 border border-emerald-400/40">
+          BOWL NEXT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCH RESULT MODAL -->
+  <div id="resultModal" class="hidden fixed inset-0 z-40 items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-hud rounded-3xl max-w-md w-full p-8 text-center space-y-4">
+      <div id="resultTitle" class="font-sport text-4xl font-bold text-amber-400">VICTORY!</div>
+      <p id="resultDesc" class="text-sm text-white/80">You chased down the target in style!</p>
+      <button id="playAgainBtn" type="button" class="btn-action w-full py-3.5 rounded-xl text-sm uppercase">
+        PLAY NEW MATCH
+      </button>
+    </div>
+  </div>
 
   <!-- =========================================================
-       SCROLL-DRIVEN ZOOM ENGINE & INTERACTIVITY
+       3D ENGINE, PHYSICS, CHARACTERS & STADIUMS (THREE.JS)
        ========================================================= -->
   <script>
     (function () {
-      const sections = Array.from(document.querySelectorAll('.scroll-section'));
-      const scenes = Array.from(document.querySelectorAll('.scene-layer'));
-      const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+      // ---------------------------------------------------------
+      // 1. CONFIGURATION DATA (Characters & Stadiums)
+      // ---------------------------------------------------------
+      const CHARACTERS = [
+        { name: "VIRAT-X", jersey: 0x1d4ed8, trim: 0xf59e0b, helmet: 0x1e3a8a, bat: 0xd97706, power: 1.05, timingBonus: 0.04 },
+        { name: "MAXWELL-360", jersey: 0xeab308, trim: 0x15803d, helmet: 0x166534, bat: 0xb45309, power: 1.22, timingBonus: 0.0 },
+        { name: "STOKES-CLUTCH", jersey: 0xdc2626, trim: 0x1e293b, helmet: 0x0f172a, bat: 0xc2410c, power: 1.14, timingBonus: 0.02 }
+      ];
 
-      let activeSceneIndex = 0;
+      const STADIUMS = [
+        {
+          name: "AHMEDABAD ARENA",
+          skyColor: 0x070d1a,
+          fogColor: 0x0b1528,
+          turfColor: 0x15803d,
+          turfStripe: 0x166534,
+          standColor: 0x1e3a8a,
+          lightIntensity: 1.35,
+          bounceFactor: 1.05
+        },
+        {
+          name: "LORD'S PAVILION",
+          skyColor: 0x3b261d,
+          fogColor: 0x4a3125,
+          turfColor: 0x2f6f3e,
+          turfStripe: 0x275d34,
+          standColor: 0x78350f,
+          lightIntensity: 1.15,
+          bounceFactor: 0.92
+        },
+        {
+          name: "MELBOURNE MCG",
+          skyColor: 0x38bdf8,
+          fogColor: 0x7dd3fc,
+          turfColor: 0x16a34a,
+          turfStripe: 0x15803d,
+          standColor: 0x334155,
+          lightIntensity: 1.5,
+          bounceFactor: 1.12
+        }
+      ];
 
-      function setActiveScene(index) {
-        if (index === activeSceneIndex) return;
-        activeSceneIndex = index;
+      // ---------------------------------------------------------
+      // 2. GAME STATE
+      // ---------------------------------------------------------
+      let selectedChar = 0;
+      let selectedStadium = 0;
+      let maxOvers = 2;
+      let runs = 0;
+      let wickets = 0;
+      let ballsBowled = 0;
+      let target = 36;
+      let shotDirection = 0; // -0.75 to +0.75
+      let isLofted = true;
+      let camMode = 0; // 0: Broadcast, 1: Batter Helmet Cam
 
-        scenes.forEach((sc, i) => {
-          sc.classList.toggle('active', i === index);
+      // Ball & Swing Physics State
+      const ballState = {
+        active: false,
+        hit: false,
+        pos: new THREE.Vector3(0, 2.1, -18),
+        vel: new THREE.Vector3(0, 0, 0),
+        swing: 0,
+        bounced: false
+      };
+
+      let batSwingAnim = 0;
+      let bowlerRunAnim = 0;
+      let isBowlingSequence = false;
+
+      // ---------------------------------------------------------
+      // 3. THREE.JS SCENE, RENDERER & LIGHTING
+      // ---------------------------------------------------------
+      const canvas = document.getElementById('gameCanvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 500);
+      camera.position.set(0, 4.6, 17.5);
+      camera.lookAt(0, 1.1, -4);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+      scene.add(ambientLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.35);
+      sunLight.position.set(28, 45, 22);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 5;
+      sunLight.shadow.camera.far = 140;
+      const d = 35;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      scene.add(sunLight);
+
+      // ---------------------------------------------------------
+      // 4. STADIUM BUILDER (Turf, Pitch, Stumps, Stands, Floodlights)
+      // ---------------------------------------------------------
+      const stadiumGroup = new THREE.Group();
+      scene.add(stadiumGroup);
+
+      let turfMat, standMat;
+
+      function buildStadium(stadiumIdx) {
+        while (stadiumGroup.children.length > 0) {
+          stadiumGroup.remove(stadiumGroup.children[0]);
+        }
+
+        const cfg = STADIUMS[stadiumIdx];
+        scene.background = new THREE.Color(cfg.skyColor);
+        scene.fog = new THREE.FogExp2(cfg.fogColor, 0.0052);
+        sunLight.intensity = cfg.lightIntensity;
+
+        // Lush Grass Outfield
+        const outfieldGeo = new THREE.CircleGeometry(78, 64);
+        turfMat = new THREE.MeshStandardMaterial({ color: cfg.turfColor, roughness: 0.85 });
+        const outfield = new THREE.Mesh(outfieldGeo, turfMat);
+        outfield.rotation.x = -Math.PI / 2;
+        outfield.receiveShadow = true;
+        stadiumGroup.add(outfield);
+
+        // Boundary Rope
+        const ropeGeo = new THREE.TorusGeometry(68, 0.25, 10, 80);
+        const ropeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x333333 });
+        const rope = new THREE.Mesh(ropeGeo, ropeMat);
+        rope.rotation.x = Math.PI / 2;
+        rope.position.y = 0.2;
+        stadiumGroup.add(rope);
+
+        // 22-Yard Cricket Pitch
+        const pitchGeo = new THREE.BoxGeometry(3.2, 0.06, 22);
+        const pitchMat = new THREE.MeshStandardMaterial({ color: 0xd6b88d, roughness: 0.9 });
+        const pitch = new THREE.Mesh(pitchGeo, pitchMat);
+        pitch.position.set(0, 0.03, 0);
+        pitch.receiveShadow = true;
+        stadiumGroup.add(pitch);
+
+        // Crease Lines
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        [-9.2, 9.2].forEach((zPos) => {
+          const crease = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.07, 0.08), lineMat);
+          crease.position.set(0, 0.04, zPos);
+          stadiumGroup.add(crease);
         });
 
-        railDots.forEach((dot, i) => {
-          dot.classList.toggle('active', i === index);
+        // Stumps (Striker & Non-Striker End)
+        function createStumps(zPos) {
+          const g = new THREE.Group();
+          const woodMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.4 });
+          [-0.14, 0, 0.14].forEach((xOff) => {
+            const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.78, 12), woodMat);
+            stump.position.set(xOff, 0.39, 0);
+            stump.castShadow = true;
+            g.add(stump);
+          });
+          const bail = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.03), woodMat);
+          bail.position.set(0, 0.79, 0);
+          g.add(bail);
+          g.position.set(0, 0, zPos);
+          return g;
+        }
+        stadiumGroup.add(createStumps(10.2));
+        stadiumGroup.add(createStumps(-10.2));
+
+        // 360-Degree Tiered Stadium Stands & Crowd Dots
+        standMat = new THREE.MeshStandardMaterial({ color: cfg.standColor, roughness: 0.7, side: THREE.DoubleSide });
+        const lowerTier = new THREE.Mesh(new THREE.CylinderGeometry(84, 72, 12, 48, 1, true), standMat);
+        lowerTier.position.y = 6;
+        stadiumGroup.add(lowerTier);
+
+        const upperTier = new THREE.Mesh(new THREE.CylinderGeometry(94, 85, 11, 48, 1, true), standMat);
+        upperTier.position.y = 17.5;
+        stadiumGroup.add(upperTier);
+
+        // 4 Stadium Floodlight Towers
+        const towerAngles = [Math.PI * 0.25, Math.PI * 0.75, -Math.PI * 0.25, -Math.PI * 0.75];
+        const towerMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 });
+        const lightPanelMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        towerAngles.forEach((ang) => {
+          const tx = Math.cos(ang) * 86;
+          const tz = Math.sin(ang) * 86;
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.1, 36, 12), towerMat);
+          pole.position.set(tx, 18, tz);
+          stadiumGroup.add(pole);
+
+          const head = new THREE.Mesh(new THREE.BoxGeometry(7, 4, 1.2), lightPanelMat);
+          head.position.set(tx, 36, tz);
+          head.lookAt(0, 0, 0);
+          stadiumGroup.add(head);
         });
       }
 
-      // Smooth Scroll-Driven Zoom Scale inside each active section
-      function handleScrollZoom() {
-        const scrollY = window.scrollY;
-        const vh = window.innerHeight;
+      // ---------------------------------------------------------
+      // 5. ARTICULATED 3D BATTER, BAT & BOWLER MODELS
+      // ---------------------------------------------------------
+      const batterGroup = new THREE.Group();
+      scene.add(batterGroup);
 
-        sections.forEach((sec, idx) => {
-          const rect = sec.getBoundingClientRect();
-          const sectionTop = rect.top;
-          const sectionHeight = rect.height;
+      let batPivot;
 
-          // Reveal card animation when section enters viewport
-          if (sectionTop < vh * 0.75 && rect.bottom > vh * 0.2) {
-            sec.classList.add('in-view');
-          }
+      function buildBatter(charIdx) {
+        while (batterGroup.children.length > 0) {
+          batterGroup.remove(batterGroup.children[0]);
+        }
+        const c = CHARACTERS[charIdx];
 
-          // Determine active scene near center of screen
-          if (sectionTop <= vh * 0.45 && rect.bottom >= vh * 0.45) {
-            setActiveScene(idx);
-          }
+        const jerseyMat = new THREE.MeshStandardMaterial({ color: c.jersey, roughness: 0.5 });
+        const trimMat = new THREE.MeshStandardMaterial({ color: c.trim, roughness: 0.4 });
+        const padMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd99b72, roughness: 0.6 });
+        const helmetMat = new THREE.MeshStandardMaterial({ color: c.helmet, metalness: 0.4, roughness: 0.3 });
 
-          // Progressive camera zoom effect as user scrolls through section
-          const progress = Math.min(1, Math.max(0, (vh - sectionTop) / (vh + sectionHeight)));
-          const scaleValue = 1.02 + progress * 0.22; // Smooth 1.02x -> 1.24x zoom-in
-          if (scenes[idx]) {
-            scenes[idx].style.transform = `scale(${scaleValue.toFixed(4)})`;
-          }
+        // Legs with Batting Pads
+        [-0.18, 0.18].forEach((x) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.85, 12), padMat);
+          leg.position.set(x, 0.45, 0);
+          leg.castShadow = true;
+          batterGroup.add(leg);
         });
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 0.72, 16), jerseyMat);
+        torso.position.set(0, 1.22, 0);
+        torso.castShadow = true;
+        batterGroup.add(torso);
+
+        // Chest Stripe
+        const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.23, 0.14, 16), trimMat);
+        stripe.position.set(0, 1.32, 0);
+        batterGroup.add(stripe);
+
+        // Head & Helmet
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), skinMat);
+        head.position.set(0, 1.76, 0);
+        batterGroup.add(head);
+
+        const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.65), helmetMat);
+        helmet.position.set(0, 1.8, 0);
+        helmet.castShadow = true;
+        batterGroup.add(helmet);
+
+        // Bat Pivot & Willow Blade
+        batPivot = new THREE.Group();
+        batPivot.position.set(-0.28, 1.25, 0.12);
+
+        const handle = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.025, 0.025, 0.32, 10),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        handle.position.y = -0.15;
+        batPivot.add(handle);
+
+        const blade = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.68, 0.045),
+          new THREE.MeshStandardMaterial({ color: c.bat, roughness: 0.45 })
+        );
+        blade.position.y = -0.62;
+        blade.castShadow = true;
+        batPivot.add(blade);
+
+        batPivot.rotation.set(0.35, 0, -0.35);
+        batterGroup.add(batPivot);
+
+        batterGroup.position.set(-0.45, 0, 9.1);
+        batterGroup.rotation.y = Math.PI * 0.42; // Side-on batting stance
       }
 
-      window.addEventListener('scroll', handleScrollZoom, { passive: true });
-      handleScrollZoom();
+      // 3D Bowler Figure
+      const bowlerGroup = new THREE.Group();
+      const bowlerBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.18, 1.5, 14),
+        new THREE.MeshStandardMaterial({ color: 0x059669 })
+      );
+      bowlerBody.position.y = 0.85;
+      bowlerBody.castShadow = true;
+      bowlerGroup.add(bowlerBody);
 
-      // Right Side Pill Click Navigation (#01 - #07)
-      railDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const targetId = dot.getAttribute('data-target');
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
+      const bowlerHead = new THREE.Mesh(
+        new THREE.SphereGeometry(0.17, 14, 14),
+        new THREE.MeshStandardMaterial({ color: 0xd99b72 })
+      );
+      bowlerHead.position.y = 1.75;
+      bowlerGroup.add(bowlerHead);
+      bowlerGroup.position.set(0.4, 0, -16);
+      scene.add(bowlerGroup);
+
+      // 3D Leather Cricket Ball + Seam + Glow Trail
+      const ballGeo = new THREE.SphereGeometry(0.085, 20, 20);
+      const ballMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.25, metalness: 0.15 });
+      const ballMesh = new THREE.Mesh(ballGeo, ballMat);
+      ballMesh.castShadow = true;
+      scene.add(ballMesh);
+
+      // ---------------------------------------------------------
+      // 6. WEB AUDIO SOUND EFFECTS (Bat Knock, Crowd Cheer)
+      // ---------------------------------------------------------
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      function playBatSound(isSweetSpot) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isSweetSpot ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isSweetSpot ? 220 : 135, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(55, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.16);
+      }
+
+      // ---------------------------------------------------------
+      // 7. BOWLING, BATTING & SCORING ENGINE
+      // ---------------------------------------------------------
+      const eventBanner = document.getElementById('eventBanner');
+      const eventBannerText = document.getElementById('eventBannerText');
+      const eventSubText = document.getElementById('eventSubText');
+      const timingCursor = document.getElementById('timingCursor');
+
+      function showBanner(title, sub, colorClass = "text-amber-400") {
+        eventBannerText.className = `font-sport italic font-bold text-5xl md:text-7xl drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] banner-anim ${colorClass}`;
+        eventBannerText.textContent = title;
+        eventSubText.textContent = sub;
+        eventBanner.classList.remove('hidden');
+        setTimeout(() => eventBanner.classList.add('hidden'), 1900);
+      }
+
+      function updateHUD() {
+        document.getElementById('scoreRuns').textContent = runs;
+        document.getElementById('scoreWickets').textContent = wickets;
+        const ov = `${Math.floor(ballsBowled / 6)}.${ballsBowled % 6}`;
+        document.getElementById('scoreOvers').textContent = ov;
+        document.getElementById('maxOvers').textContent = `${maxOvers}.0`;
+        document.getElementById('targetRuns').textContent = target;
+      }
+
+      function checkMatchEnd() {
+        const totalBalls = maxOvers * 6;
+        if (runs >= target) {
+          document.getElementById('resultTitle').textContent = "CHAMPIONS! YOU WON!";
+          document.getElementById('resultDesc').textContent = `Chased ${target} runs with ${totalBalls - ballsBowled} balls remaining!`;
+          document.getElementById('resultModal').classList.remove('hidden');
+          document.getElementById('resultModal').classList.add('flex');
+          return true;
+        }
+        if (ballsBowled >= totalBalls || wickets >= 3) {
+          document.getElementById('resultTitle').textContent = "INNINGS COMPLETE";
+          document.getElementById('resultDesc').textContent = `Final Score: ${runs}/${wickets} (Target was ${target})`;
+          document.getElementById('resultModal').classList.remove('hidden');
+          document.getElementById('resultModal').classList.add('flex');
+          return true;
+        }
+        return false;
+      }
+
+      function startDelivery() {
+        if (ballState.active || isBowlingSequence) return;
+        if (checkMatchEnd()) return;
+
+        isBowlingSequence = true;
+        bowlerRunAnim = 0;
+        bowlerGroup.position.set(0.35, 0, -17);
+        ballMesh.visible = false;
+      }
+
+      function releaseBall() {
+        const stadCfg = STADIUMS[selectedStadium];
+        ballState.active = true;
+        ballState.hit = false;
+        ballState.bounced = false;
+        ballState.pos.set(0.2, 2.05, -10.2);
+
+        const speedZ = 0.44 + Math.random() * 0.12;
+        const lineX = (Math.random() - 0.5) * 0.28;
+        ballState.vel.set(lineX * 0.025, -0.055 * stadCfg.bounceFactor, speedZ);
+        ballState.swing = (Math.random() - 0.5) * 0.0014;
+
+        ballMesh.position.copy(ballState.pos);
+        ballMesh.visible = true;
+      }
+
+      function triggerBatSwing() {
+        batSwingAnim = 1.0;
+
+        if (!ballState.active || ballState.hit) return;
+
+        // Calculate timing based on ball Z distance from striker crease (z = 9.1)
+        const dist = Math.abs(ballState.pos.z - 9.1);
+        const charStats = CHARACTERS[selectedChar];
+        const hitWindow = 2.6 + charStats.timingBonus * 10;
+
+        if (dist <= hitWindow) {
+          ballState.hit = true;
+          const quality = Math.max(0.25, 1 - dist / hitWindow); // 1.0 = Sweet Spot
+          const isSweet = quality > 0.72;
+          playBatSound(isSweet);
+
+          const power = (0.65 + quality * 0.95) * charStats.power;
+          const angleX = shotDirection * 1.15 + (Math.random() - 0.5) * 0.15;
+
+          ballState.vel.set(
+            angleX * power,
+            isLofted ? 0.34 * power : 0.08 * power,
+            -0.95 * power
+          );
+
+          // Determine Runs Scored
+          ballsBowled++;
+          let scored = 1;
+          if (isLofted && quality > 0.74) {
+            scored = 6;
+            const meters = Math.round(82 + quality * 34);
+            showBanner("MAXIMUM SIX!", `${meters} METERS • CROWD GOES WILD`, "text-amber-400");
+          } else if (quality > 0.55) {
+            scored = 4;
+            showBanner("CRACKING FOUR!", "RACED ACROSS THE TURF", "text-emerald-400");
+          } else if (quality > 0.38) {
+            scored = 2;
+            showBanner("GOOD RUNNING", "2 RUNS TAKEN", "text-sky-300");
+          } else {
+            scored = 1;
+            showBanner("QUICK SINGLE", "1 RUN ADDED", "text-white");
           }
+
+          runs += scored;
+          document.getElementById('lastBallBadge').textContent = scored === 6 ? "6 RUNS" : scored === 4 ? "4 RUNS" : `${scored}`;
+          updateHUD();
+
+          setTimeout(() => {
+            ballState.active = false;
+            if (!checkMatchEnd()) startDelivery();
+          }, 1900);
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 8. MAIN ANIMATION LOOP
+      // ---------------------------------------------------------
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // Bowler Run-up Animation
+        if (isBowlingSequence) {
+          bowlerRunAnim += 0.032;
+          bowlerGroup.position.z = -17 + bowlerRunAnim * 6.8;
+          bowlerGroup.position.y = Math.abs(Math.sin(bowlerRunAnim * 18)) * 0.14;
+
+          if (bowlerRunAnim >= 1) {
+            isBowlingSequence = false;
+            bowlerGroup.position.y = 0;
+            releaseBall();
+          }
+        }
+
+        // Bat Swing Animation
+        if (batSwingAnim > 0) {
+          batPivot.rotation.x = 0.35 - Math.sin(batSwingAnim * Math.PI) * 1.75;
+          batPivot.rotation.z = -0.35 + shotDirection * 0.8;
+          batSwingAnim -= 0.065;
+        } else {
+          batPivot.rotation.set(0.35, 0, -0.35);
+        }
+
+        // Ball Physics & Timing Meter Update
+        if (ballState.active) {
+          if (!ballState.hit) {
+            ballState.vel.x += ballState.swing;
+            ballState.vel.y -= 0.0022; // Gravity
+            ballState.pos.add(ballState.vel);
+
+            // Pitch Bounce
+            if (ballState.pos.y <= 0.12 && !ballState.bounced) {
+              ballState.bounced = true;
+              ballState.pos.y = 0.12;
+              ballState.vel.y = Math.abs(ballState.vel.y) * 0.72 * STADIUMS[selectedStadium].bounceFactor;
+            }
+
+            // Update Visual Timing Meter (z from -10.2 to +10.2)
+            const progressPct = Math.min(100, Math.max(0, ((ballState.pos.z + 10.2) / 20.4) * 100));
+            timingCursor.style.left = `${progressPct}%`;
+
+            // Missed Ball / Bowled Check
+            if (ballState.pos.z >= 10.4) {
+              ballState.active = false;
+              ballsBowled++;
+              const hitStumps = Math.abs(ballState.pos.x) < 0.24 && ballState.pos.y < 0.82;
+              if (hitStumps) {
+                wickets++;
+                document.getElementById('lastBallBadge').textContent = "OUT!";
+                showBanner("CLEAN BOWLED!", "TIMBER! STUMPS SHATTERED", "text-red-500");
+              } else {
+                document.getElementById('lastBallBadge').textContent = "DOT";
+                showBanner("DOT BALL", "GOOD DELIVERY BY BOWLER", "text-slate-300");
+              }
+              updateHUD();
+              setTimeout(() => {
+                if (!checkMatchEnd()) startDelivery();
+              }, 1600);
+            }
+          } else {
+            // Post-hit Ball Flight
+            ballState.vel.y -= 0.0065;
+            ballState.pos.add(ballState.vel);
+            if (ballState.pos.y <= 0.12) {
+              ballState.pos.y = 0.12;
+              ballState.vel.y = Math.abs(ballState.vel.y) * 0.45;
+              ballState.vel.multiplyScalar(0.96);
+            }
+          }
+
+          ballMesh.position.copy(ballState.pos);
+          ballMesh.rotation.x += 0.25;
+        }
+
+        // Camera Modes
+        if (camMode === 0) {
+          camera.position.lerp(new THREE.Vector3(0, 4.7, 17.5), 0.08);
+          camera.lookAt(ballState.hit ? ballState.pos.x * 0.35 : 0, 1.1, ballState.hit ? ballState.pos.z * 0.25 : -3);
+        } else {
+          camera.position.lerp(new THREE.Vector3(-0.35, 2.05, 10.6), 0.1);
+          camera.lookAt(0, 1.0, -8);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // ---------------------------------------------------------
+      // 9. UI EVENT LISTENERS & KEYBOARD CONTROLS
+      // ---------------------------------------------------------
+      document.querySelectorAll('.char-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.char-card').forEach((c) => {
+            c.classList.remove('border-2', 'border-amber-400', 'bg-amber-400/10');
+            c.classList.add('border', 'border-white/15');
+          });
+          card.classList.remove('border', 'border-white/15');
+          card.classList.add('border-2', 'border-amber-400', 'bg-amber-400/10');
+          selectedChar = parseInt(card.getAttribute('data-char'), 10);
+          buildBatter(selectedChar);
         });
       });
 
-      // Section #04 Cabin Hotspots (Gourmet Dining / Premium Seating / Panoramic Windows)
-      const hotspotBtns = document.querySelectorAll('.hotspot-btn');
-      const previewImg = document.getElementById('hotspotPreviewImg');
-      const previewTitle = document.getElementById('hotspotPreviewTitle');
-
-      hotspotBtns.forEach((btn) => {
-        btn.addEventListener('mouseenter', () => {
-          previewImg.src = btn.getAttribute('data-img');
-          previewTitle.textContent = btn.getAttribute('data-title');
+      document.querySelectorAll('.stad-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.stad-card').forEach((c) => {
+            c.classList.remove('border-2', 'border-amber-400', 'bg-amber-400/10');
+            c.classList.add('border', 'border-white/15');
+          });
+          card.classList.remove('border', 'border-white/15');
+          card.classList.add('border-2', 'border-amber-400', 'bg-amber-400/10');
+          selectedStadium = parseInt(card.getAttribute('data-stadium'), 10);
+          buildStadium(selectedStadium);
         });
+      });
+
+      document.querySelectorAll('.over-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          previewImg.src = btn.getAttribute('data-img');
-          previewTitle.textContent = btn.getAttribute('data-title');
+          document.querySelectorAll('.over-btn').forEach((b) => {
+            b.classList.remove('bg-amber-400', 'text-black');
+            b.classList.add('bg-white/10', 'text-white');
+          });
+          btn.classList.remove('bg-white/10', 'text-white');
+          btn.classList.add('bg-amber-400', 'text-black');
+          maxOvers = parseInt(btn.getAttribute('data-overs'), 10);
+          target = maxOvers * 18;
         });
       });
 
-      // Section #02 Flight Search Demo Feedback
-      const flightForm = document.getElementById('flightSearchForm');
-      const searchStatus = document.getElementById('searchStatus');
-
-      flightForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const from = document.getElementById('fromInput').value.trim();
-        const to = document.getElementById('toInput').value.trim();
-        const date = document.getElementById('dateInput').value.trim();
-        const pax = document.getElementById('paxInput').value;
-
-        searchStatus.classList.remove('hidden');
-        searchStatus.textContent = `Checking private fleet availability: ${from} → ${to} on ${date} (${pax})...`;
+      document.getElementById('startMatchBtn').addEventListener('click', () => {
+        runs = 0; wickets = 0; ballsBowled = 0;
+        target = maxOvers * 18;
+        document.getElementById('hudStadiumName').textContent = STADIUMS[selectedStadium].name;
+        updateHUD();
+        document.getElementById('setupModal').classList.add('hidden');
+        document.getElementById('hudOverlay').classList.remove('hidden');
+        startDelivery();
       });
+
+      document.getElementById('openMenuBtn').addEventListener('click', () => {
+        document.getElementById('setupModal').classList.remove('hidden');
+      });
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        document.getElementById('resultModal').classList.add('hidden');
+        document.getElementById('resultModal').classList.remove('flex');
+        document.getElementById('setupModal').classList.remove('hidden');
+      });
+
+      document.getElementById('camToggleBtn').addEventListener('click', (e) => {
+        camMode = camMode === 0 ? 1 : 0;
+        e.target.textContent = camMode === 0 ? "CAM: BROADCAST" : "CAM: HELMET POV";
+      });
+
+      document.getElementById('loftToggleBtn').addEventListener('click', () => {
+        isLofted = !isLofted;
+        document.getElementById('loftState').textContent = isLofted ? "ON (6s)" : "GROUND (4s)";
+      });
+
+      document.querySelectorAll('.shot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.shot-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          shotDirection = parseFloat(btn.getAttribute('data-dir'));
+        });
+      });
+
+      document.getElementById('swingBatBtn').addEventListener('click', triggerBatSwing);
+      document.getElementById('bowlNextBtn').addEventListener('click', startDelivery);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); triggerBatSwing(); }
+        if (e.key === 'a' || e.key === 'ArrowLeft') shotDirection = -0.75;
+        if (e.key === 'd' || e.key === 'ArrowRight') shotDirection = 0.75;
+        if (e.key === 'w' || e.key === 'ArrowUp') shotDirection = 0;
+        if (e.key === 'q') shotDirection = -0.35;
+        if (e.key === 'e') shotDirection = 0.35;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Initialize Default 3D World
+      buildStadium(0);
+      buildBatter(0);
+      animate();
     })();
   </script>
 </body>
 </html>
-<!-- MARLIN Extra Visual & Interactive Add-on -->
+<!-- 3D Cricket Upgrade Add-on: Ball Trail, Fielders & Boundary Detection -->
+<script>
+  (function () {
+    const checkSceneReady = setInterval(() => {
+      if (typeof THREE === 'undefined' || !window.scene) return;
+      clearInterval(checkSceneReady);
+
+      const scene = window.scene;
+
+      // 1. Add 3D Fielders around the inner ring
+      const fieldersGroup = new THREE.Group();
+      const fielderMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
+      const capMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b });
+      const positions = [
+        [-22, 0, -18],
+        [22, 0, -18],
+        [-28, 0, 6],
+        [28, 0, 6],
+        [0, 0, -34],
+        [-16, 0, -30],
+        [16, 0, -30]
+      ];
+
+      positions.forEach(([x, y, z]) => {
+        const f = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 1.45, 12), fielderMat);
+        body.position.y = 0.8;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), capMat);
+        head.position.y = 1.68;
+        f.add(body, head);
+        f.position.set(x, y, z);
+        f.lookAt(0, 0, 9);
+        fieldersGroup.add(f);
+      });
+      scene.add(fieldersGroup);
+
+      // 2. Ball Trail Dots for High-Speed / Sixes
+      const trailDots = [];
+      const dotGeo = new THREE.SphereGeometry(0.06, 10, 10);
+      const dotMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.45 });
+
+      for (let i = 0; i < 8; i++) {
+        const dot = new THREE.Mesh(dotGeo, dotMat.clone());
+        dot.visible = false;
+        scene.add(dot);
+        trailDots.push(dot);
+      }
+
+      let trailIndex = 0;
+      const ballMesh = scene.children.find(
+        (obj) => obj.geometry && obj.geometry.type === 'SphereGeometry' && obj.geometry.parameters.radius === 0.085
+      );
+
+      setInterval(() => {
+        if (!ballMesh || !ballMesh.visible) {
+          trailDots.forEach((d) => (d.visible = false));
+          return;
+        }
+        const activeDot = trailDots[trailIndex % trailDots.length];
+        activeDot.position.copy(ballMesh.position);
+        activeDot.visible = true;
+        trailIndex++;
+      }, 35);
+    }, 300);
+  })();
+</script>
+<!-- Cricket Game Polish + 10 UI Animation Principles Add-on -->
 <style>
-  /* Top Scroll Progress Bar */
-  #marlinScrollProgress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 0%;
-    z-index: 60;
-    background: linear-gradient(90deg, #f5b027, #ffd269);
-    box-shadow: 0 0 12px rgba(245, 176, 39, 0.75);
-    transition: width 80ms linear;
+  :root {
+    --ui-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+    --ui-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ui-time-snappy: 180ms;
   }
 
-  /* Active Rail Connector Arm matching video */
-  .rail-dot.active::before {
-    content: '';
-    position: absolute;
-    right: 100%;
-    top: 50%;
-    width: 18px;
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, #f5b027);
-    transform: translateY(-50%);
-    pointer-events: none;
+  /* 1. Squash & Stretch */
+  .ui-squash {
+    transition: transform var(--ui-time-snappy) var(--ui-ease-snappy);
+  }
+  .ui-squash:active {
+    transform: scaleX(1.06) scaleY(0.92);
   }
 
-  /* Desktop Staggered Offsets for #03 (3 cards) & #05 (4 cards) */
-  @media (min-width: 1024px) {
-    #sec-2 .lg\:col-span-7 > div:nth-child(2) {
-      transform: translateY(28px);
-    }
-    #sec-2 .lg\:col-span-7 > div:nth-child(3) {
-      transform: translateY(-18px);
-    }
-    #sec-2 .lg\:col-span-7 > div:nth-child(4) {
-      transform: translateY(14px);
-    }
-
-    #sec-4 .lg\:grid-cols-4 > div:nth-child(1) {
-      transform: translateY(-14px);
-    }
-    #sec-4 .lg\:grid-cols-4 > div:nth-child(2) {
-      transform: translateY(10px);
-    }
-    #sec-4 .lg\:grid-cols-4 > div:nth-child(3) {
-      transform: translateY(28px);
-    }
-    #sec-4 .lg\:grid-cols-4 > div:nth-child(4) {
-      transform: translateY(46px);
-    }
+  /* 2. Anticipation (wind-up) */
+  .ui-anticipate {
+    transition: transform 220ms var(--ui-ease-smooth);
+  }
+  .ui-anticipate:hover {
+    transform: translateY(-2px) scale(0.98);
+  }
+  .ui-anticipate:active {
+    transform: translateY(1px) scale(1.03);
   }
 
-  /* Charter Quote Drawer / Modal */
-  #marlinCharterModal {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  /* 3. Staging the focus */
+  .ui-stage-group:hover .ui-stage-item:not(:hover) {
+    opacity: 0.55;
+    transform: scale(0.98);
+    transition: opacity 200ms var(--ui-ease-smooth), transform 200ms var(--ui-ease-smooth);
+  }
+  .ui-stage-item {
+    transition: opacity 200ms var(--ui-ease-smooth), transform 220ms var(--ui-ease-snappy);
+  }
+
+  /* 4. Pose to pose */
+  .ui-pose {
+    transition: all 240ms var(--ui-ease-snappy);
+  }
+
+  /* 5. Follow-through settle */
+  @keyframes uiFollowThrough {
+    0% { transform: translateY(10px); opacity: 0; }
+    70% { transform: translateY(-3px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .ui-follow-through {
+    animation: uiFollowThrough 360ms var(--ui-ease-smooth) both;
+  }
+
+  /* 8. Secondary action */
+  @keyframes uiSecondarySpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .ui-secondary-active {
+    animation: uiSecondarySpin 2.4s linear infinite;
+  }
+
+  /* 10. Exaggerated feedback */
+  @keyframes uiExaggeratePop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.26) rotate(-5deg); }
+    70% { transform: scale(0.93) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .ui-exaggerate {
+    animation: uiExaggeratePop 420ms var(--ui-ease-snappy);
   }
 </style>
 
-<div id="marlinScrollProgress"></div>
-
-<!-- Interactive Charter Quote Modal -->
-<div id="marlinCharterModal"
-     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 px-4">
-  <div class="marlin-glass rounded-3xl max-w-md w-full p-7 text-white relative">
-    <button id="closeCharterModal" type="button" aria-label="Close"
-            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80">
-      <iconify-icon icon="lucide:x"></iconify-icon>
-    </button>
-
-    <p class="text-[10px] font-bold tracking-[0.2em] text-[#f5b027] uppercase mb-1">
-      MARLIN FLIGHT DESK
-    </p>
-    <h3 class="font-serif-display text-3xl text-white mb-4">Charter Summary</h3>
-
-    <div id="charterSummaryDetails" class="space-y-2.5 text-xs text-white/80 bg-[#080d16]/70 rounded-2xl p-4 border border-white/10 mb-5">
-      <!-- Populated dynamically -->
-    </div>
-
-    <div class="flex items-center gap-3">
-      <button id="confirmCharterBtn" type="button" class="btn-gold flex-1 py-3 rounded-xl text-xs uppercase">
-        CONFIRM REQUEST
-      </button>
-    </div>
-    <p id="charterConfirmMsg" class="hidden text-xs text-[#f5b027] mt-3 text-center font-medium">
-      Request logged. Concierge team will reach out shortly.
-    </p>
-  </div>
-</div>
-
 <script>
   (function () {
-    const progressBar = document.getElementById('marlinScrollProgress');
-    const modal = document.getElementById('marlinCharterModal');
-    const closeBtn = document.getElementById('closeCharterModal');
-    const summaryBox = document.getElementById('charterSummaryDetails');
-    const confirmBtn = document.getElementById('confirmCharterBtn');
-    const confirmMsg = document.getElementById('charterConfirmMsg');
-
-    // Update top scroll progress bar
-    window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      if (progressBar) {
-        progressBar.style.width = pct.toFixed(1) + '%';
-      }
-    }, { passive: true });
-
-    function openCharterModal(customRouteText) {
-      const fromVal = document.getElementById('fromInput')?.value || 'NEW YORK, USA (JFK)';
-      const toVal = document.getElementById('toInput')?.value || 'PARIS, FRANCE (CDG)';
-      const dateVal = document.getElementById('dateInput')?.value || 'MAY 25, 2026';
-      const paxVal = document.getElementById('paxInput')?.value || '1 PASSENGER';
-      const tripVal = document.querySelector('input[name="tripType"]:checked')?.value || 'ONE WAY';
-
-      confirmMsg.classList.add('hidden');
-      summaryBox.innerHTML = `
-        <div><strong class="text-white">Route:</strong> ${customRouteText || `${fromVal} → ${toVal}`}</div>
-        <div><strong class="text-white">Trip Type:</strong> ${tripVal}</div>
-        <div><strong class="text-white">Departure:</strong> ${dateVal}</div>
-        <div><strong class="text-white">Passengers:</strong> ${paxVal}</div>
-        <div><strong class="text-white">Recommended Aircraft:</strong> Gulfstream G650 / Heavy Jet</div>
-      `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    // Hook "SEARCH FLIGHT" and "REQUEST CHARTER" buttons
-    const flightForm = document.getElementById('flightSearchForm');
-    if (flightForm) {
-      flightForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        openCharterModal();
-      });
-    }
-
-    document.querySelectorAll('a[href="#sec-1"]').forEach((el) => {
-      if (el.textContent.includes('REQUEST CHARTER')) {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          openCharterModal();
-        });
-      }
+    // 1, 6, 9: सभी बटनों पर snappy timing व squash-stretch लागू करें
+    document.querySelectorAll("button").forEach((btn) => {
+      btn.classList.add("ui-squash", "ui-anticipate");
     });
 
-    closeBtn?.addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    });
+    // 7. Moving in arcs helper
+    window.flyAlongArc = function (sourceEl, targetEl) {
+      if (!sourceEl || !targetEl) return;
+      const sRect = sourceEl.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
 
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    });
+      const ghost = sourceEl.cloneNode(true);
+      ghost.style.position = "fixed";
+      ghost.style.left = sRect.left + "px";
+      ghost.style.top = sRect.top + "px";
+      ghost.style.width = sRect.width + "px";
+      ghost.style.height = sRect.height + "px";
+      ghost.style.zIndex = "9999";
+      ghost.style.pointerEvents = "none";
+      ghost.style.margin = "0";
+      document.body.appendChild(ghost);
 
-    confirmBtn?.addEventListener('click', () => {
-      confirmMsg.classList.remove('hidden');
-    });
+      const dx = tRect.left + tRect.width / 2 - (sRect.left + sRect.width / 2);
+      const dy = tRect.top + tRect.height / 2 - (sRect.top + sRect.height / 2);
+      const arcLift = Math.min(-90, -Math.abs(dx) * 0.25);
+
+      const anim = ghost.animate(
+        [
+          { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + arcLift}px) scale(0.85)`, opacity: 0.9, offset: 0.5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.35)`, opacity: 0.2 }
+        ],
+        {
+          duration: 520,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      );
+
+      anim.onfinish = () => ghost.remove();
+    };
+
+    // 10. Exaggerated feedback trigger helper
+    window.triggerExaggeratedFeedback = function (el) {
+      if (!el) return;
+      el.classList.remove("ui-exaggerate");
+      void el.offsetWidth;
+      el.classList.add("ui-exaggerate");
+    };
+
+    // क्रिकेट 3D सीन में बॉल के नीचे ज़मीन पर शैडो डिस्क और पॉपिंग क्रीज़ मार्कर जोड़ना
+    const waitThree = setInterval(() => {
+      if (typeof THREE === "undefined" || !window.scene) return;
+      clearInterval(waitThree);
+
+      const scene = window.scene;
+
+      // बॉल के नीचे जमीन पर शैडो मार्कर
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.14, 16),
+        new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = 0.04;
+      scene.add(shadowDisc);
+
+      // क्रीज़ के पास स्ट्राइकर फ़ील्ड मार्कर रिंग
+      const creaseRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.85, 0.95, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.28 })
+      );
+      creaseRing.rotation.x = -Math.PI / 2;
+      creaseRing.position.set(-0.45, 0.04, 9.1);
+      scene.add(creaseRing);
+
+      const ballMesh = scene.children.find(
+        (obj) => obj.geometry && obj.geometry.type === "SphereGeometry" && obj.geometry.parameters.radius === 0.085
+      );
+
+      setInterval(() => {
+        if (!ballMesh || !ballMesh.visible) {
+          shadowDisc.visible = false;
+          return;
+        }
+        shadowDisc.visible = true;
+        shadowDisc.position.set(ballMesh.position.x, 0.04, ballMesh.position.z);
+        const heightScale = Math.max(0.4, 1.3 - ballMesh.position.y * 0.25);
+        shadowDisc.scale.set(heightScale, heightScale, 1);
+      }, 30);
+    }, 300);
   })();
 </script>
