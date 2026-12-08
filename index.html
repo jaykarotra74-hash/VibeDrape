@@ -1,27 +1,27 @@
-# Sketchbook — Complete source
+# Bestsellers Book Showcase — Complete source
 
-Component: `MengToSketchbookLandingPage`
-Runtime: Full HTML + DOM/CSS + JavaScript
-Source revision: `SHA-256 e0330548b1ac`
+Component: `BestsellersBookShowcase`
+Runtime: Full HTML + DOM/CSS + embedded media
+Source revision: `SHA-256 7c1ed1ca4a4c`
 
 ## Current configured usage
 
 ```tsx
-import { MengToSketchbookLandingPage } from "@designcodeio/threeui";
+import { BestsellersBookShowcase } from "@designcodeio/threeui";
 import "@designcodeio/threeui/style.css";
 
 export function Scene() {
   return (
     <div className="shader-frame">
-      <MengToSketchbookLandingPage
-        headingFont="instrument-serif"
-        bodyFont="newsreader"
-        headingWeight="400"
+      <BestsellersBookShowcase
+        headingFont="iowan-old-style"
+        bodyFont="iowan-old-style"
+        headingWeight="500"
         bodyWeight="400"
-        primaryColor="#2b2721"
-        headingSize={30}
-        bodySize={20}
-        headingLetterSpacing={0.010}
+        primaryColor="#c3a47b"
+        headingSize={325}
+        bodySize={17}
+        headingLetterSpacing={-0.085}
       />
     </div>
   );
@@ -30,31 +30,11 @@ export function Scene() {
 
 ## Required assets
 
-Binary assets cannot be represented as executable text. Copy each asset byte-for-byte from the ThreeUI package and verify its hash:
-
-| Path | MIME type | Bytes | SHA-256 |
-| --- | --- | ---: | --- |
-| `public/landing-pages/meng-to-sketchbook/bg-wash.jpg` | image/jpeg | 250415 | `3e8bbb177216bcb41ddc75cdaca38f732b9cd7ff4aaa409921623356072eb1f6` |
-| `public/landing-pages/meng-to-sketchbook/bloom.png` | image/png | 239231 | `7786aef42d10f1fbeca055b3ed14f51a47cb2a390b360eae92119f046989943e` |
-| `public/landing-pages/meng-to-sketchbook/botanic-gardens.png` | image/png | 822127 | `48ab10869e7afd4519cdc78d62625cd529bd3b2b5ff1c3c2789a8d721733da15` |
-| `public/landing-pages/meng-to-sketchbook/botany-left.png` | image/png | 133820 | `b3ed9e8613ba8826a5e137a5f8ad4bd21b6e7a544bc25e6184891079eae0470c` |
-| `public/landing-pages/meng-to-sketchbook/botany-right.png` | image/png | 376050 | `608025a35b8697b536e9ac668e51476c79072d1efb4a04316c068073f51cf655` |
-| `public/landing-pages/meng-to-sketchbook/buddha-tooth.png` | image/png | 792335 | `cf73e3fffd80a4c81b18ac83dfdba266c9f5c51e6a66047068a39c2885bc388a` |
-| `public/landing-pages/meng-to-sketchbook/divider.png` | image/png | 170548 | `ef8ed266a6ee6f2f6fb8f235657d9ea9e4d57af6d84e75e4e81373de9d3632bb` |
-| `public/landing-pages/meng-to-sketchbook/gardens-by-the-bay.png` | image/png | 844878 | `cf1d629d6a72d8cd4a98158fac44e9093a12e55257b43adcdaa07ae3ffbad7d3` |
-| `public/landing-pages/meng-to-sketchbook/instrument-serif-italic.woff2` | font/woff2 | 15684 | `6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702` |
-| `public/landing-pages/meng-to-sketchbook/instrument-serif.woff2` | font/woff2 | 15040 | `60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d` |
-| `public/landing-pages/meng-to-sketchbook/joo-chiat.png` | image/png | 796739 | `a46701ba26b5ee31fc6484a12d908cb25d70baea92dec3013260c516e1157a0b` |
-| `public/landing-pages/meng-to-sketchbook/lau-pa-sat.png` | image/png | 872602 | `bb020724a54e6dbf72c19bc2a8113393aae43408da2bcada4a62b53eeb3b0ddb` |
-| `public/landing-pages/meng-to-sketchbook/marina-bay-sands.png` | image/png | 781481 | `c9cb4423072d69c4177833fa3f92923ce50ab7b395a257349793de3840b88608` |
-| `public/landing-pages/meng-to-sketchbook/marina-bay-skyline.png` | image/png | 804832 | `1cebb237d910a1429ff4f17f78efac059094c001629a579b598843eb0bdf363f` |
-| `public/landing-pages/meng-to-sketchbook/merlion.png` | image/png | 815697 | `bf5082288e212f62b2e15af766364d79e30050528a7ad48a020aa46d59d4666a` |
-| `public/landing-pages/meng-to-sketchbook/newsreader.woff2` | font/woff2 | 131848 | `01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a` |
-| `public/landing-pages/meng-to-sketchbook/singapore-river.png` | image/png | 744018 | `a3fc9cf2be0e3ce4b4630df6897d856ca49c6aca48f66a82e910367328bf667b` |
+No binary assets are required.
 
 ## Full implementation source
 
-This bundle contains all 6 required text source files. Preserve their paths and contents; none are excerpts.
+This bundle contains all 4 required text source files. Preserve their paths and contents; none are excerpts.
 
 ### `src/shaders/landing-pages/LandingPages.tsx`
 
@@ -978,2076 +958,6 @@ export function SylvaHero({ variant = "living-green", ...props }: SylvaHeroProps
 }
 ```
 
-### `src/shaders/landing-pages/pageTypography.ts`
-
-Role: controls-source · 377 lines · 15028 bytes · SHA-256 `809cc65797d531cd3b3ca5a56815d55d24b3ee8d293e4e4bad6fdfe6c83244cc`
-
-```typescript
-import { useMemo } from "react";
-
-/* ═══════════════════════════════════════════════════════════════════════
-   Typography and colour controls for the packaged landing pages.
-
-   Every page here is a complete authored document served byte-for-byte
-   inside a sandboxed frame, so nothing may be rewritten on the way in.
-   The controls work the only way that leaves the document untouched: one
-   stylesheet appended to the frame's own <head> once it has loaded, which
-   restates the page's own selectors with the chosen values.
-
-   At their defaults every override restates exactly what the page already
-   says, so a prop-less render paints the authored page and nothing else —
-   the same contract Trochil's controls hold.
-
-   Fonts are the one thing a stylesheet cannot conjure. Each page keeps its
-   authored face as the first option and its default, and the three shared
-   alternatives are only fetched from Google Fonts once one of them is
-   actually chosen. So a page that ships self-contained stays request-free
-   until the moment you ask it for a face it does not carry.
-   ═══════════════════════════════════════════════════════════════════════ */
-
-export type PageFont = {
-  value: string;
-  label: string;
-  stack: string;
-  /** Google Fonts css2 family spec. Absent for a face the page already carries. */
-  google?: string;
-};
-
-/** The three shared alternatives, offered by every page in this family. */
-export const INSTRUMENT_SERIF: PageFont = {
-  value: "instrument-serif",
-  label: "Instrument Serif",
-  stack: '"Instrument Serif", Georgia, serif',
-  google: "Instrument+Serif",
-};
-
-export const NEWSREADER: PageFont = {
-  value: "newsreader",
-  label: "Newsreader",
-  stack: '"Newsreader", Georgia, serif',
-  google: "Newsreader:wght@200..700",
-};
-
-export const GEIST: PageFont = {
-  value: "geist",
-  label: "Geist",
-  stack: '"Geist", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif',
-  google: "Geist:wght@100..900",
-};
-
-export type PageTypographyProps = {
-  headingFont?: string;
-  bodyFont?: string;
-  headingWeight?: string;
-  bodyWeight?: string;
-  primaryColor?: string;
-  headingSize?: number;
-  bodySize?: number;
-  headingLetterSpacing?: number;
-};
-
-/** Resolved, clamped values plus the colour helpers a recipe writes its CSS with. */
-export type PageTypography = {
-  heading: string;
-  body: string;
-  headingWeight: string;
-  bodyWeight: string;
-  primary: string;
-  headingSize: number;
-  bodySize: number;
-  headingLetterSpacing: number;
-  /**
-   * Move one of the page's authored colours by the same shift the primary
-   * took. Keeps a palette's internal relationships — a lighter tint stays
-   * the lighter tint — instead of flattening every accent onto one hex.
-   */
-  retone: (hex: string) => string;
-  /** The same shift applied to an authored `rgb()` / `rgba()` string, alpha kept. */
-  retoneRgba: (color: string) => string;
-  /**
-   * A filter that carries an authored colour onto the primary, for the parts
-   * of a page painted in WebGL where no CSS variable can reach.
-   * Returns "none" while the primary is untouched.
-   */
-  filter: (baseHex?: string) => string;
-};
-
-export type PageInlineStyleOverride = {
-  selector: string;
-  styles: Readonly<Record<string, string>>;
-};
-
-export type PageTypographyRecipe = {
-  headingFonts: readonly PageFont[];
-  bodyFonts: readonly PageFont[];
-  /** Offered weights, in slider order, and the one the page is authored at. */
-  headingWeights: readonly string[];
-  headingWeight: string;
-  bodyWeights: readonly string[];
-  bodyWeight: string;
-  /** The page's authored primary, and the base every retone and filter is measured from. */
-  primaryColor: `#${string}`;
-  /** [min, default, max] */
-  headingSize: readonly [number, number, number];
-  bodySize: readonly [number, number, number];
-  headingLetterSpacing: readonly [number, number, number];
-  css: (type: PageTypography) => string;
-  inlineStyles?: (type: PageTypography) => readonly PageInlineStyleOverride[];
-};
-
-export type LandingPageCustomization = {
-  css: string;
-  /** Set only when a chosen face has to be fetched. */
-  fontHref?: string;
-  /**
-   * Used only by preserved pages whose authored typography lives in element
-   * style attributes. Appended CSS cannot outrank those attributes without
-   * priority overrides, so these values are applied to the loaded DOM while the
-   * packaged HTML file itself remains byte-exact.
-   */
-  inlineStyles?: readonly PageInlineStyleOverride[];
-};
-
-/* ── colour ──────────────────────────────────────────────────────────── */
-
-type Hsl = { h: number; s: number; l: number };
-
-const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-function normalizeHex(value: string | undefined, fallback: string) {
-  if (typeof value !== "string") return fallback;
-  const match = value.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i);
-  if (!match) return fallback;
-  const digits = match[1].toLowerCase();
-  return `#${digits.length === 3 ? digits.replace(/./g, (d) => d + d) : digits}`;
-}
-
-function hexToHsl(hex: string): Hsl {
-  const [red, green, blue] = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255);
-  const max = Math.max(red, green, blue);
-  const min = Math.min(red, green, blue);
-  const l = (max + min) / 2;
-  const delta = max - min;
-  if (delta === 0) return { h: 0, s: 0, l };
-  const s = delta / (1 - Math.abs(2 * l - 1));
-  const base = max === red
-    ? ((green - blue) / delta) % 6
-    : max === green ? (blue - red) / delta + 2 : (red - green) / delta + 4;
-  return { h: (base * 60 + 360) % 360, s, l };
-}
-
-function hslToRgb({ h, s, l }: Hsl) {
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-  const m = l - c / 2;
-  const [r, g, b] = h < 60 ? [c, x, 0]
-    : h < 120 ? [x, c, 0]
-    : h < 180 ? [0, c, x]
-    : h < 240 ? [0, x, c]
-    : h < 300 ? [x, 0, c]
-    : [c, 0, x];
-  return [r + m, g + m, b + m].map((channel) => Math.round(clamp01(channel) * 255));
-}
-
-function hslToHex(hsl: Hsl) {
-  return `#${hslToRgb(hsl).map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-}
-
-/**
- * The shift from the page's authored primary to the chosen one, as a hue
- * rotation and a saturation / lightness ratio. Ratios rather than offsets so
- * a palette keeps its shape: a soft tint stays proportionally soft.
- */
-function colorShift(base: string, target: string) {
-  const from = hexToHsl(base);
-  const to = hexToHsl(target);
-  return {
-    hue: to.h - from.h,
-    saturation: from.s > 0.01 ? Math.min(3, to.s / from.s) : 1,
-    lightness: from.l > 0.01 ? Math.min(3, to.l / from.l) : 1,
-  };
-}
-
-/* ── options ─────────────────────────────────────────────────────────── */
-
-function selectFont(value: string | undefined, options: readonly PageFont[]) {
-  return options.find((option) => option.value === value) ?? options[0];
-}
-
-function selectWeight(value: string | undefined, options: readonly string[], fallback: string) {
-  return options.includes(value as string) ? (value as string) : fallback;
-}
-
-function clampRange(value: number | undefined, [min, fallback, max]: readonly [number, number, number]) {
-  return Number.isFinite(value) ? Math.min(max, Math.max(min, value as number)) : fallback;
-}
-
-function fontHrefFor(fonts: readonly PageFont[]) {
-  const families = [...new Set(fonts.map((font) => font.google).filter((family): family is string => Boolean(family)))];
-  if (!families.length) return undefined;
-  return `https://fonts.googleapis.com/css2?${families.map((family) => `family=${family}`).join("&")}&display=swap`;
-}
-
-/**
- * Peel the eight control props off a page's props so the rest can go straight
- * to the frame. Keeps each page component down to the two lines that differ.
- */
-export function splitTypographyProps<T extends PageTypographyProps>(props: T) {
-  const { headingFont, bodyFont, headingWeight, bodyWeight, primaryColor, headingSize, bodySize, headingLetterSpacing, ...rest } = props;
-  const type: PageTypographyProps = {
-    headingFont,
-    bodyFont,
-    headingWeight,
-    bodyWeight,
-    primaryColor,
-    headingSize,
-    bodySize,
-    headingLetterSpacing,
-  };
-  return [type, rest as Omit<T, keyof PageTypographyProps>] as const;
-}
-
-/* ── the hook every page in this family uses ─────────────────────────── */
-
-export function usePageTypography(recipe: PageTypographyRecipe, props: PageTypographyProps): LandingPageCustomization {
-  const { headingFont, bodyFont, headingWeight, bodyWeight, primaryColor, headingSize, bodySize, headingLetterSpacing } = props;
-
-  return useMemo(() => {
-    const heading = selectFont(headingFont, recipe.headingFonts);
-    const body = selectFont(bodyFont, recipe.bodyFonts);
-    const primary = normalizeHex(primaryColor, recipe.primaryColor);
-    const untouched = primary === recipe.primaryColor;
-    const shift = colorShift(recipe.primaryColor, primary);
-
-    const retone = (hex: string) => {
-      if (untouched) return hex;
-      const source = hexToHsl(normalizeHex(hex, hex));
-      return hslToHex({
-        h: (source.h + shift.hue + 360) % 360,
-        s: clamp01(source.s * shift.saturation),
-        l: clamp01(source.l * shift.lightness),
-      });
-    };
-
-    const retoneRgba = (color: string) => {
-      if (untouched) return color;
-      const match = color.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*(?:[,/]\s*([\d.]+%?)\s*)?\)$/i);
-      if (!match) return color;
-      const hex = `#${[match[1], match[2], match[3]]
-        .map((channel) => Math.round(Number(channel)).toString(16).padStart(2, "0"))
-        .join("")}`;
-      const [red, green, blue] = [1, 3, 5].map((index) => Number.parseInt(retone(hex).slice(index, index + 2), 16));
-      return match[4] === undefined
-        ? `rgb(${red}, ${green}, ${blue})`
-        : `rgba(${red}, ${green}, ${blue}, ${match[4]})`;
-    };
-
-    const filter = (baseHex: string = recipe.primaryColor) => {
-      if (untouched) return "none";
-      const local = colorShift(baseHex, retone(baseHex));
-      return [
-        `hue-rotate(${local.hue.toFixed(2)}deg)`,
-        `saturate(${Math.max(0, local.saturation).toFixed(3)})`,
-        `brightness(${Math.min(2, Math.max(0.2, local.lightness)).toFixed(3)})`,
-      ].join(" ");
-    };
-
-    const type: PageTypography = {
-      heading: heading.stack,
-      body: body.stack,
-      headingWeight: selectWeight(headingWeight, recipe.headingWeights, recipe.headingWeight),
-      bodyWeight: selectWeight(bodyWeight, recipe.bodyWeights, recipe.bodyWeight),
-      primary,
-      headingSize: clampRange(headingSize, recipe.headingSize),
-      bodySize: clampRange(bodySize, recipe.bodySize),
-      headingLetterSpacing: clampRange(headingLetterSpacing, recipe.headingLetterSpacing),
-      retone,
-      retoneRgba,
-      filter,
-    };
-
-    return { css: recipe.css(type), fontHref: fontHrefFor([heading, body]), inlineStyles: recipe.inlineStyles?.(type) };
-  }, [recipe, headingFont, bodyFont, headingWeight, bodyWeight, primaryColor, headingSize, bodySize, headingLetterSpacing]);
-}
-
-/* ── injection ───────────────────────────────────────────────────────── */
-
-const STYLE_ID = "threeui-page-typography";
-const FONT_LINK_ID = "threeui-page-typography-fonts";
-const MESSAGE_TYPE = "threeui-page-customization";
-
-/**
- * Opaque srcDoc frames cannot expose contentDocument to React. This bridge is
- * appended only to the derived srcDoc string and applies the same live style
- * contract from inside the sandbox, leaving the packaged HTML file untouched.
- */
-export const PAGE_CUSTOMIZATION_BRIDGE = `<script>
-window.addEventListener("message", function (event) {
-  var detail = event.data;
-  if (!detail || detail.type !== "${MESSAGE_TYPE}") return;
-  var head = document.head;
-  if (!head) return;
-
-  var link = document.getElementById("${FONT_LINK_ID}");
-  if (detail.fontHref) {
-    if (!link) {
-      link = document.createElement("link");
-      link.id = "${FONT_LINK_ID}";
-      link.rel = "stylesheet";
-      head.appendChild(link);
-    }
-    if (link.getAttribute("href") !== detail.fontHref) link.href = detail.fontHref;
-  } else if (link) {
-    link.remove();
-  }
-
-  var style = document.getElementById("${STYLE_ID}");
-  if (!detail.css) {
-    if (style) style.remove();
-    return;
-  }
-  if (!style) {
-    style = document.createElement("style");
-    style.id = "${STYLE_ID}";
-  }
-  if (style.textContent !== detail.css) style.textContent = detail.css;
-  head.appendChild(style);
-});
-</script>`;
-
-export function postPageCustomization(frame: HTMLIFrameElement | null, customization?: LandingPageCustomization) {
-  frame?.contentWindow?.postMessage({
-    type: MESSAGE_TYPE,
-    css: customization?.css ?? "",
-    fontHref: customization?.fontHref,
-  }, "*");
-}
-
-/**
- * Appended to the frame's own head rather than written into the document, so
- * the packaged file stays byte-exact. Re-appending on every update keeps the
- * sheet last in the head, which is what lets it win against the page's own
- * rules at equal specificity without a single !important.
- */
-export function applyPageCustomization(frame: HTMLIFrameElement | null, customization?: LandingPageCustomization) {
-  const frameDocument = frame?.contentDocument;
-  if (!frameDocument?.head) return;
-
-  const existingLink = frameDocument.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
-  if (customization?.fontHref) {
-    const link = existingLink ?? frameDocument.createElement("link");
-    link.id = FONT_LINK_ID;
-    link.rel = "stylesheet";
-    if (link.getAttribute("href") !== customization.fontHref) link.href = customization.fontHref;
-    if (!existingLink) frameDocument.head.append(link);
-  } else {
-    existingLink?.remove();
-  }
-
-  if (!customization?.css) {
-    frameDocument.getElementById(STYLE_ID)?.remove();
-    return;
-  }
-
-  const style = (frameDocument.getElementById(STYLE_ID) as HTMLStyleElement | null) ?? frameDocument.createElement("style");
-  style.id = STYLE_ID;
-  if (style.textContent !== customization.css) style.textContent = customization.css;
-  frameDocument.head.append(style);
-
-  for (const override of customization.inlineStyles ?? []) {
-    for (const element of frameDocument.querySelectorAll<HTMLElement>(override.selector)) {
-      for (const [property, value] of Object.entries(override.styles)) element.style.setProperty(property, value);
-    }
-  }
-}
-```
-
-### `src/shaders/landing-pages/pageRecipes.ts`
-
-Role: controls-source · 1679 lines · 74927 bytes · SHA-256 `c9d9849cc255bac2d1d938d088c50917f84916f1c516d2bbb27fcfd803523233`
-
-```typescript
-import {
-  GEIST,
-  INSTRUMENT_SERIF,
-  NEWSREADER,
-  type PageFont,
-  type PageInlineStyleOverride,
-  type PageTypographyRecipe,
-} from "./pageTypography";
-
-/* ═══════════════════════════════════════════════════════════════════════
-   One recipe per packaged page.
-
-   Each recipe restates the page's own typographic decisions as its defaults,
-   so the override sheet is a no-op until something is actually moved. Where a
-   page sizes its type with clamp(), the control drives the clamp's ceiling
-   and the authored floor and preferred term are left alone — the page keeps
-   responding to width exactly as written. Where a page scales off a design
-   unit, the control is expressed in that unit. Sizes that ride along with the
-   heading or body — a second heading scale, a tightened line-height, a
-   narrow-screen step-down — are carried at their authored ratio rather than
-   pinned, so the page's internal proportions survive being retuned.
-   ═══════════════════════════════════════════════════════════════════════ */
-
-/** Trim float noise from a ratio so the emitted CSS stays readable. */
-const n = (value: number) => Number(value.toFixed(3));
-const px = (value: number) => `${n(value)}px`;
-/** An authored unit-scaled size, kept on the page's own --u. */
-const unit = (value: number) => `calc(${n(value)} * var(--u))`;
-
-function withAlpha(hex: string, alpha: number) {
-  const [red, green, blue] = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-}
-
-/* ── the authored faces ──────────────────────────────────────────────── */
-
-const ONEST: PageFont = {
-  value: "onest",
-  label: "Onest",
-  stack: "'Onest', system-ui, -apple-system, 'Helvetica Neue', sans-serif",
-};
-
-const LEXEND: PageFont = {
-  value: "lexend",
-  label: "Lexend",
-  stack: "'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-};
-
-const OUTFIT: PageFont = {
-  value: "outfit",
-  label: "Outfit",
-  stack: "Outfit, 'Outfit Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-};
-
-const SPACE_GROTESK: PageFont = {
-  value: "space-grotesk",
-  label: "Space Grotesk",
-  stack: '"Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif',
-};
-
-const QUESTRIAL: PageFont = {
-  value: "questrial",
-  label: "Questrial",
-  stack: '"Questrial", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-};
-
-const ANTHRA_DISPLAY: PageFont = {
-  value: "avenir-next",
-  label: "Avenir Next",
-  stack: "'Avenir Next', 'Futura', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif",
-};
-
-const ANTHRA_UI: PageFont = {
-  value: "avenir-next",
-  label: "Avenir Next",
-  stack: "'Avenir Next', 'Helvetica Neue', Arial, sans-serif",
-};
-
-/** attune embeds both of its faces, so neither one needs fetching. */
-const INSTRUMENT_EMBEDDED: PageFont = {
-  value: "instrument-serif",
-  label: "Instrument Serif",
-  stack: "'InstrumentEmb', 'Instrument Serif', Georgia, serif",
-};
-
-const INTER_EMBEDDED: PageFont = {
-  value: "inter",
-  label: "Inter",
-  stack: "'InterEmb', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-};
-
-const IOWAN_OLD_STYLE: PageFont = {
-  value: "iowan-old-style",
-  label: "Iowan Old Style",
-  stack: '"Iowan Old Style", Baskerville, "Times New Roman", serif',
-};
-
-const INTER_LOADED: PageFont = {
-  value: "inter",
-  label: "Inter",
-  stack: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-};
-
-const GEIST_LOADED: PageFont = {
-  value: "geist",
-  label: "Geist",
-  stack: "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-};
-
-const INSTRUMENT_SERIF_LOADED: PageFont = {
-  value: "instrument-serif",
-  label: "Instrument Serif",
-  stack: '"Instrument Serif", Georgia, "Times New Roman", serif',
-};
-
-/** Sketchbook packages Newsreader as a local variable face. */
-const NEWSREADER_LOADED: PageFont = {
-  value: "newsreader",
-  label: "Newsreader",
-  stack: '"Newsreader", Georgia, "Times New Roman", serif',
-};
-
-const FIGTREE: PageFont = {
-  value: "figtree",
-  label: "Figtree",
-  stack: 'Figtree, system-ui, -apple-system, "Segoe UI", sans-serif',
-};
-
-const HANKEN_GROTESK: PageFont = {
-  value: "hanken-grotesk",
-  label: "Hanken Grotesk",
-  stack: '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif',
-};
-
-const MULISH: PageFont = {
-  value: "mulish",
-  label: "Mulish",
-  stack: "Mulish, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-};
-
-const DM_SANS: PageFont = {
-  value: "dm-sans",
-  label: "DM Sans",
-  stack: "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-};
-
-const ROBOTO_FLEX_LOADED: PageFont = {
-  value: "roboto-flex",
-  label: "Roboto Flex",
-  stack: '"Roboto Flex", "Roboto Condensed", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif',
-};
-
-/* ── Anima ────────────────────────────────────────────────────────────────
-   The opening statement is the adjustable heading while the colossal Anima
-   wordmark keeps its authored viewport scale and spacing. The same chosen
-   face and weight still carry across both so the composition stays coherent.
-   The accent retunes the interface marks and the point field follows through
-   a canvas filter when the authored near-white is moved. */
-export const ANIMA_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [GEIST_LOADED, INSTRUMENT_SERIF, NEWSREADER],
-  bodyFonts: [GEIST_LOADED, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#ededf0",
-  headingSize: [38, 62, 88],
-  bodySize: [12, 15.6, 22],
-  headingLetterSpacing: [-0.08, -0.022, 0.1],
-  css: (type) => `
-:root {
-  --sans: ${type.body};
-  --accent: ${type.primary};
-  --accent-soft: ${type.retone("#9c9ca4")};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.lede, .wordmark {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.lede {
-  font-size: ${px(type.headingSize)};
-  line-height: ${px((type.headingSize * 70) / 62)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.sub { font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-.brand .mark path { stroke: ${type.primary}; }
-.brand .mark circle { fill: ${type.retone("#9c9ca4")}; }
-#gl { filter: ${type.filter()}; }
-@media (max-width: 1180px) {
-  .lede { font-size: ${px((type.headingSize * 50) / 62)}; line-height: ${px((type.headingSize * 57) / 62)}; }
-}
-@media (max-width: 900px) {
-  .lede { font-size: ${px((type.headingSize * 42) / 62)}; line-height: ${px((type.headingSize * 49) / 62)}; }
-}
-@media (max-width: 600px) {
-  .lede {
-    font-size: ${px((type.headingSize * 33) / 62)};
-    line-height: ${px((type.headingSize * 40) / 62)};
-    letter-spacing: ${n(type.headingLetterSpacing + 0.004)}em;
-  }
-  .sub { font-size: ${px((type.bodySize * 13.8) / 15.6)}; }
-}
-`,
-};
-
-/* ── Aster Halftone Bloom ─────────────────────────────────────────────────
-   Aster's statement uses the ceiling of an authored clamp and the lede rides
-   a second responsive custom property. Its signature colour lives entirely
-   in the WebGL rose, so the primary control reaches the scene as a filter and
-   leaves the neutral glass interface unchanged at the authored default. */
-export const ASTER_HALFTONE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [ROBOTO_FLEX_LOADED, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [ROBOTO_FLEX_LOADED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#ff570e",
-  headingSize: [64, 140, 176],
-  bodySize: [14, 21, 30],
-  headingLetterSpacing: [-0.08, 0, 0.12],
-  css: (type) => `
-:root {
-  --font: ${type.body};
-  --body: clamp(16px, 1.17vw, ${px(type.bodySize)});
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1 {
-  font-family: ${type.heading};
-  font-size: clamp(38px, 7vw, ${px(type.headingSize)});
-  font-weight: ${type.headingWeight};
-  font-variation-settings: "wdth" 73, "wght" ${type.headingWeight}, "opsz" 30;
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.lede, .ghost { font-weight: ${type.bodyWeight}; }
-#gl { filter: ${type.filter()}; }
-@media (max-width: 780px) {
-  h1 { font-size: clamp(34px, 9.4vw, ${px((type.headingSize * 66) / 140)}); }
-}
-`,
-};
-
-/* ── Skyfield ─────────────────────────────────────────────────────────────
-   The opening headline and final descent statement share one responsive
-   display scale. Mid-journey labels retain their compact authored sizing,
-   while the lede follows the body control. The lime control carries through
-   the HUD, scan rail, CTAs, and the terrain scene itself. */
-export const SKYFIELD_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [GEIST_LOADED, INSTRUMENT_SERIF, NEWSREADER],
-  bodyFonts: [GEIST_LOADED, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600"],
-  headingWeight: "500",
-  bodyWeights: ["400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#c6f19d",
-  headingSize: [42, 74, 104],
-  bodySize: [12, 15.5, 22],
-  headingLetterSpacing: [-0.08, -0.05, 0.08],
-  css: (type) => `
-:root {
-  --sans: ${type.body};
-  --lime: ${type.primary};
-  --lime-hot: ${type.retone("#a8e063")};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, h1 .ln b, #outro h2 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-h1 {
-  font-size: clamp(30px, 5.05vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-#outro h2 {
-  font-size: clamp(28px, 4.3vw, ${px((type.headingSize * 62) / 74)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.005)}em;
-}
-.lede { font-size: clamp(13px, 1.06vw, ${px(type.bodySize)}); font-weight: ${type.bodyWeight}; }
-#gl { filter: ${type.filter()}; }
-@media (max-width: 820px) {
-  h1 {
-    font-size: clamp(27px, 8.4vw, ${px((type.headingSize * 46) / 74)});
-    letter-spacing: ${n(type.headingLetterSpacing + 0.008)}em;
-  }
-  #outro h2 { font-size: clamp(26px, 7.6vw, ${px((type.headingSize * 44) / 74)}); }
-  .lede { font-size: ${px((type.bodySize * 13) / 15.5)}; }
-}
-`,
-};
-
-const INTER_TIGHT: PageFont = {
-  value: "inter-tight",
-  label: "Inter Tight",
-  stack: "'Inter Tight', sans-serif",
-};
-
-const DM_MONO: PageFont = {
-  value: "dm-mono",
-  label: "DM Mono",
-  stack: "'DM Mono', monospace",
-};
-
-const SYSTEM_UI: PageFont = {
-  value: "system-ui",
-  label: "System UI",
-  stack: "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-};
-
-const BIG_SHOULDERS_DISPLAY: PageFont = {
-  value: "big-shoulders-display",
-  label: "Big Shoulders Display",
-  stack: "'Big Shoulders Display', sans-serif",
-};
-
-const BEBAS_NEUE: PageFont = {
-  value: "bebas-neue",
-  label: "Bebas Neue",
-  stack: "'Bebas Neue', sans-serif",
-};
-
-const IMPACT: PageFont = {
-  value: "impact",
-  label: "Impact",
-  stack: "Impact, 'Arial Narrow', sans-serif",
-};
-
-const ARCHIVO: PageFont = {
-  value: "archivo",
-  label: "Archivo",
-  stack: "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
-};
-
-const JETBRAINS_MONO: PageFont = {
-  value: "jetbrains-mono",
-  label: "JetBrains Mono",
-  stack: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-};
-
-const UNBOUNDED: PageFont = {
-  value: "unbounded",
-  label: "Unbounded",
-  stack: "'Unbounded', sans-serif",
-};
-
-const MANROPE: PageFont = {
-  value: "manrope",
-  label: "Manrope",
-  stack: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-};
-
-/* ── Kage ────────────────────────────────────────────────────────────────
-   Two display scales, .h-hero and .h-sec, both clamped. The control drives
-   the hero ceiling and the section ceiling follows at its authored 60/46.
-   Headings carrying .jp are left out: that class selects the Japanese face,
-   and it would lose the cascade to a bare element selector. */
-export const KAGE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [ONEST, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [ONEST, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "300",
-  primaryColor: "#e0231c",
-  headingSize: [30, 46, 72],
-  bodySize: [13, 17, 24],
-  headingLetterSpacing: [-0.06, -0.012, 0.12],
-  css: (type) => `
-:root {
-  --vermilion: ${type.primary};
-  --ember: ${type.retone("#ff5a3c")};
-}
-body { font-family: ${type.body}; }
-body, .body, .body-lg, .num { font-weight: ${type.bodyWeight}; }
-h1:not(.jp), h2:not(.jp), h3:not(.jp), .display:not(.jp) {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.display { letter-spacing: ${type.headingLetterSpacing}em; }
-.h-hero { font-size: clamp(26px, 3.05vw, ${px(type.headingSize)}); }
-.h-sec { font-size: clamp(30px, 4vw, ${px((type.headingSize * 60) / 46)}); }
-.body-lg { font-size: clamp(14px, 1.02vw, ${px(type.bodySize)}); }
-.body { font-size: ${px(Math.max(11, type.bodySize - 3))}; }
-`,
-};
-
-/* ── Sylva ───────────────────────────────────────────────────────────────
-   The world behind the copy already has four authored dressings, so the
-   colour control here is the ink rather than the scene: it moves the hero
-   type and the two tints the page derives from it, and leaves the moss to
-   the variants. Sizes ride the page's own --u design unit. */
-export const SYLVA_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [LEXEND, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [LEXEND, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["200", "300", "400", "500", "600"],
-  headingWeight: "300",
-  bodyWeights: ["200", "300", "400", "500"],
-  bodyWeight: "300",
-  primaryColor: "#ffffff",
-  headingSize: [40, 63, 92],
-  bodySize: [12, 16.5, 24],
-  headingLetterSpacing: [-0.06, -0.006, 0.12],
-  css: (type) => `
-:root {
-  --ink: ${type.primary};
-  --ink-soft: ${withAlpha(type.primary, 0.62)};
-  --ink-faint: ${withAlpha(type.primary, 0.44)};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.headline, .ghost {
-  font-family: ${type.heading};
-}
-.headline {
-  font-weight: ${type.headingWeight};
-  font-size: ${unit(type.headingSize)};
-  line-height: ${unit((type.headingSize * 65) / 63)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.lede {
-  font-weight: ${type.bodyWeight};
-  font-size: ${unit(type.bodySize)};
-  line-height: ${unit((type.bodySize * 22) / 16.5)};
-}
-@media (max-width: 900px) {
-  .headline {
-    font-size: ${unit((type.headingSize * 62) / 63)};
-    line-height: ${unit((type.headingSize * 66) / 63)};
-  }
-  .lede {
-    font-size: ${unit((type.bodySize * 19) / 16.5)};
-    line-height: ${unit((type.bodySize * 27) / 16.5)};
-  }
-}
-`,
-};
-
-/* ── Meng To Sketchbook ─────────────────────────────────────────────────
-   The page's hierarchy is intentionally quiet: its display scale is the
-   nameplate and plate titles, while the biography anchors the body scale.
-   The recipe keeps those authored ratios together and leaves the paintings,
-   paper wash, shadows, and page-curl lighting untouched. */
-export const MENG_TO_SKETCHBOOK_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [INSTRUMENT_SERIF_LOADED, NEWSREADER_LOADED, GEIST],
-  bodyFonts: [NEWSREADER_LOADED, GEIST, INSTRUMENT_SERIF_LOADED],
-  headingWeights: ["300", "400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["200", "300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#2b2721",
-  headingSize: [20, 30, 48],
-  bodySize: [14, 20, 30],
-  headingLetterSpacing: [-0.06, 0.01, 0.12],
-  css: (type) => `
-:root {
-  --ink: ${type.primary};
-  --ink-soft: ${withAlpha(type.primary, 0.58)};
-  --ink-faint: ${withAlpha(type.primary, 0.36)};
-  --hairline: ${withAlpha(type.primary, 0.14)};
-  --display: ${type.heading};
-  --font: ${type.body};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.top .name, .plate .t { font-family: ${type.heading}; font-weight: ${type.headingWeight}; }
-.top .name {
-  font-size: clamp(${px((type.headingSize * 24) / 30)}, calc(${n(type.headingSize / 30)} * 2.4vw), ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.plate .t {
-  font-size: clamp(${px((type.headingSize * 19) / 30)}, calc(${n(type.headingSize / 30)} * 2.1vw), ${px((type.headingSize * 26) / 30)});
-  letter-spacing: ${n(type.headingLetterSpacing - 0.01)}em;
-}
-.top nav { font-size: ${px((type.bodySize * 15) / 20)}; font-weight: ${type.bodyWeight === "400" ? "300" : type.bodyWeight}; }
-.hero-kicker { font-size: ${px((type.bodySize * 12) / 20)}; font-weight: ${type.bodyWeight}; }
-.sb-caption { font-size: ${px((type.bodySize * 13) / 20)}; }
-.sb-hint, .section-label, .zoom-read { font-size: ${px((type.bodySize * 11) / 20)}; }
-.bio {
-  font-size: clamp(${px((type.bodySize * 17) / 20)}, calc(${n(type.bodySize / 20)} * 1.7vw), ${px(type.bodySize)});
-  font-weight: ${type.bodyWeight === "400" ? "300" : type.bodyWeight};
-}
-.plate .n { font-size: ${px((type.bodySize * 12) / 20)}; }
-.plate .p { font-size: ${px((type.bodySize * 12.5) / 20)}; }
-.foot { font-size: ${px((type.bodySize * 11.5) / 20)}; }
-::selection { background: ${withAlpha(type.primary, 0.85)}; }
-.bio-link { text-decoration-color: ${withAlpha(type.primary, 0.28)}; }
-@media (max-width: 640px) {
-  .top .name { font-size: ${px((type.headingSize * 20) / 30)}; }
-  .top nav { font-size: ${px((type.bodySize * 13) / 20)}; }
-  .hero-kicker { font-size: ${px((type.bodySize * 10.5) / 20)}; }
-  .sb-hint { font-size: ${px((type.bodySize * 9.5) / 20)}; }
-}
-`,
-};
-
-/* ── Echo Vale ─────────────────────────────────────────────────────────
-   Unbounded carries the page's display hierarchy while Manrope handles the
-   long-form field notes. The heading control follows the 6.7rem hero cap and
-   scales every other display size and responsive clamp at the authored ratio.
-   Echo's ember is also the WebGL point colour, so the canvas receives the same
-   colour shift as the CSS accents instead of leaving a red particle layer
-   behind when the palette changes. */
-export const ECHO_VALE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [UNBOUNDED, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [MANROPE, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600"],
-  headingWeight: "500",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#e44b3c",
-  headingSize: [56, 107.2, 144],
-  bodySize: [12, 16, 24],
-  headingLetterSpacing: [-0.1, -0.07, 0.06],
-  css: (type) => `
-:root { --ember: ${type.primary}; }
-body {
-  font-family: ${type.body};
-  font-size: ${px(type.bodySize)};
-  font-weight: ${type.bodyWeight};
-}
-.display,
-.loader-count,
-.hero-copy h1,
-.hero-foot-item b,
-.intro h2,
-.section-head h2,
-.feature-card h3,
-.show-step h3,
-.show-step .step-no,
-.gallery-head h2,
-.gallery-meta h3,
-.timeline-item h3,
-.price-card h3,
-.price,
-.quote:first-child blockquote,
-.faq-title h2,
-.faq-question span:first-child,
-.cta h2,
-.nav-links a {
-  font-family: ${type.heading};
-}
-.hero-copy h1,
-.intro h2,
-.section-head h2,
-.feature-card h3,
-.show-step h3,
-.show-step .step-no,
-.gallery-head h2,
-.gallery-meta h3,
-.timeline-item h3,
-.price-card h3,
-.price,
-.faq-title h2,
-.faq-question span:first-child,
-.cta h2 {
-  font-weight: ${type.headingWeight};
-}
-.hero-copy h1 {
-  font-size: clamp(${px((type.headingSize * 2.7) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 5.75vw), ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.intro h2 {
-  font-size: clamp(${px((type.headingSize * 3) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 7.2vw), ${px((type.headingSize * 8) / 6.7)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.section-head h2 {
-  font-size: clamp(${px((type.headingSize * 2.4) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 5vw), ${px((type.headingSize * 5.7) / 6.7)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.005)}em;
-}
-.show-step h3 {
-  font-size: clamp(${px((type.headingSize * 2.1) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 3.7vw), ${px((type.headingSize * 4.6) / 6.7)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.01)}em;
-}
-.gallery-head h2 {
-  font-size: clamp(${px((type.headingSize * 3) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 6vw), ${px((type.headingSize * 7) / 6.7)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.price-card h3 {
-  font-size: clamp(${px((type.headingSize * 2) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 3vw), ${px((type.headingSize * 3.3) / 6.7)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.01)}em;
-}
-.price {
-  font-size: clamp(${px((type.headingSize * 3.8) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 6vw), ${px((type.headingSize * 7.2) / 6.7)});
-  letter-spacing: ${n(type.headingLetterSpacing - 0.01)}em;
-}
-.faq-title h2 {
-  font-size: clamp(${px((type.headingSize * 3) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 5vw), ${px((type.headingSize * 5.8) / 6.7)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.cta h2 {
-  font-size: clamp(${px((type.headingSize * 3.1) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 8.2vw), ${px((type.headingSize * 9.6) / 6.7)});
-  letter-spacing: ${n(type.headingLetterSpacing - 0.01)}em;
-}
-.feature-card h3,
-.gallery-meta h3 { letter-spacing: ${n(type.headingLetterSpacing + 0.03)}em; }
-.timeline-item h3 { letter-spacing: ${n(type.headingLetterSpacing + 0.07)}em; }
-.faq-question span:first-child { letter-spacing: ${n(type.headingLetterSpacing + 0.04)}em; }
-.quote:first-child blockquote { letter-spacing: ${n(type.headingLetterSpacing + 0.015)}em; }
-.hero-copy p {
-  font-size: clamp(${px(type.bodySize * 0.8)}, calc(${n(type.bodySize / 16)} * 1vw), ${px(type.bodySize)});
-}
-.feature-card p { font-size: ${px(type.bodySize * 0.85)}; }
-.timeline-item p, .footer-brand p { font-size: ${px(type.bodySize * 0.8)}; }
-.price-list li { font-size: ${px(type.bodySize * 0.82)}; }
-.footer-col a { font-size: ${px(type.bodySize * 0.79)}; }
-.show-step .step-no { color: ${type.retone("#b53b31")}; }
-#webgl { filter: ${type.filter()}; }
-.feature-card:nth-child(2) .feature-symbol::after {
-  box-shadow: 0 0 25px ${withAlpha(type.primary, 0.35)};
-}
-.timeline-item::before { box-shadow: 0 0 24px ${withAlpha(type.primary, 0.7)}; }
-.hero-peek figure.active {
-  box-shadow: 0 0 0 1px ${withAlpha(type.primary, 0.28)}, 0 16px 42px rgba(0, 0, 0, 0.32);
-}
-.hero-peek figure.active::before { box-shadow: 0 0 14px ${withAlpha(type.primary, 0.8)}; }
-@media (max-width: 900px) {
-  .hero-copy h1 {
-    font-size: clamp(${px((type.headingSize * 2.55) / 6.7)}, calc(${n(type.headingSize / 107.2)} * 10vw), ${px((type.headingSize * 5.5) / 6.7)});
-  }
-}
-`,
-};
-
-/* ── Anthra A-40 ─────────────────────────────────
-   The display and UI stacks are both authored from Avenir Next, while the
-   large cover mark and compact section headings use separate responsive
-   scales. The colour control owns the brass interface accent only; the
-   procedural titanium watch and its four material finishes stay authored. */
-export const ANTHRA_A40_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [ANTHRA_DISPLAY, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [ANTHRA_UI, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "500",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#c2a26a",
-  headingSize: [34, 52, 76],
-  bodySize: [13, 18, 24],
-  headingLetterSpacing: [-0.08, -0.01, 0.08],
-  css: (type) => `
-:root {
-  --display: ${type.heading};
-  --ui: ${type.body};
-  --brass: ${type.primary};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.plate h1, .plate h2 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.plate .mark {
-  font-family: ${type.heading};
-  font-weight: ${Math.min(900, Number(type.headingWeight) + 100)};
-}
-.plate h1.mark { font-size: calc(${n(type.headingSize / 52)} * 11vw); }
-.plate h2:not(.mark) {
-  font-size: clamp(30px, calc(${n(type.headingSize / 52)} * 3.1vw), ${px(type.headingSize)});
-}
-.lead {
-  font-family: ${type.body};
-  font-weight: ${type.bodyWeight};
-  font-size: clamp(15px, calc(${n(type.bodySize / 18)} * 1vw), ${px(type.bodySize)});
-}
-@media (max-width: 900px) {
-  .plate h1.mark { font-size: calc(${n(type.headingSize / 52)} * 22vw); }
-  .plate h2:not(.mark) { font-size: calc(${n(type.headingSize / 52)} * 7.4vw); }
-  .lead { font-size: ${px((type.bodySize * 15) / 18)}; }
-}
-`,
-};
-
-/* ── NOEMA N1 ───────────────────────────────────────────────────────────
-   NOEMA's display face and compact body copy are authored in Inter Tight;
-   DM Mono remains reserved for telemetry and labels. The heading slider
-   carries the page's different responsive heading ceilings at their authored
-   ratios, while the violet interface accent stays separate from the robot's
-   WebGL materials. */
-export const NOEMA_N1_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [INTER_TIGHT, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [INTER_TIGHT, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["400", "500", "600", "700"],
-  bodyWeight: "500",
-  primaryColor: "#6c4cf1",
-  headingSize: [34, 50, 76],
-  bodySize: [12, 15, 22],
-  headingLetterSpacing: [-0.07, -0.028, 0.08],
-  css: (type) => `
-:root {
-  --disp: ${type.heading};
-  --vio: ${type.primary};
-  --vio-soft: ${withAlpha(type.primary, 0.14)};
-}
-body, button, input { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, h2, h3 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.hero .line h1 { font-size: clamp(26px, 2.6vw, ${px((type.headingSize * 40) / 50)}); }
-.beat h2, .knoll .cap h2 { font-size: clamp(26px, 3vw, ${px((type.headingSize * 44) / 50)}); }
-.sheethead h2 { font-size: clamp(34px, 5vw, ${px((type.headingSize * 74) / 50)}); }
-.inside .nm h2 { font-size: clamp(42px, 6.6vw, ${px((type.headingSize * 110) / 50)}); }
-.grip h2 { font-size: clamp(28px, 3.4vw, ${px((type.headingSize * 48) / 50)}); }
-.reelsec h2, .reserve h2 { font-size: clamp(28px, 3.6vw, ${px(type.headingSize)}); }
-.beat p, .inside .nm p, .inside .stack p {
-  font-size: ${px(type.bodySize)};
-  font-weight: ${type.bodyWeight};
-}
-.grip p.lead, .reserve .price { font-size: ${px((type.bodySize * 15.5) / 15)}; }
-`,
-};
-
-/* ── MK·78 Keyboard ─────────────────────────────────────────────────────
-   The product story is authored entirely in the platform UI stack. Its
-   oversized hero, chapter headings, and end card use distinct ceilings, so
-   the heading control scales those ceilings together and leaves the keyboard
-   legends and mono telemetry at their intentionally tiny sizes. */
-export const MK78_KEYBOARD_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [SYSTEM_UI, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [SYSTEM_UI, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "650", "700"],
-  headingWeight: "650",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#f4581c",
-  headingSize: [40, 60, 88],
-  bodySize: [13, 16.5, 23],
-  headingLetterSpacing: [-0.07, -0.03, 0.06],
-  css: (type) => `
-:root { --acc: ${type.primary}; }
-body, button { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, h2, h3 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-#hero h1 { font-size: clamp(58px, 11.5vw, ${px((type.headingSize * 178) / 60)}); }
-#statement h2 { font-size: clamp(26px, 3.6vw, ${px((type.headingSize * 48) / 60)}); }
-#craft .copy h2, #lineage .lcopy h2 { font-size: clamp(26px, 3vw, ${px((type.headingSize * 38) / 60)}); }
-.fhead h2 { font-size: clamp(30px, 4.2vw, ${px((type.headingSize * 54) / 60)}); }
-.vgrid h2 { font-size: clamp(30px, 3.6vw, ${px((type.headingSize * 50) / 60)}); }
-#finish h2 { font-size: clamp(34px, 4.6vw, ${px(type.headingSize)}); }
-#end > h2 { font-size: clamp(38px, 5.4vw, ${px((type.headingSize * 72) / 60)}); }
-#hero .sub { font-size: clamp(15px, 1.6vw, ${px((type.bodySize * 19) / 16.5)}); }
-#craft .copy p { font-size: ${px((type.bodySize * 16) / 16.5)}; }
-#lineage .lcopy p { font-size: ${px((type.bodySize * 15.5) / 16.5)}; }
-.fhead p, .vgrid p { font-size: ${px(type.bodySize)}; }
-`,
-};
-
-/* ── Mara Voss ──────────────────────────────────────────────────────────
-   The archive uses Big Shoulders Display for its condensed editorial voice
-   and Inter for long reading. The 5.2rem chapter ceiling is the shared scale
-   anchor; larger hero, silence, and footer moments follow at their authored
-   ratios. Ember is the active signal colour, leaving violet and amber status
-   semantics untouched. */
-export const MARA_VOSS_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [BIG_SHOULDERS_DISPLAY, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [INTER_LOADED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700", "800"],
-  headingWeight: "600",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "300",
-  primaryColor: "#d4552b",
-  headingSize: [56, 83.2, 124],
-  bodySize: [14, 17.6, 24],
-  headingLetterSpacing: [-0.04, 0.02, 0.1],
-  css: (type) => `
-:root {
-  --font-display: ${type.heading};
-  --font-body: ${type.body};
-  --ember: ${type.primary};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.bio-title, .rec-statement, .method-title { font-weight: ${type.headingWeight}; }
-.bio-title, .rec-statement, .method-title, .cat-title, .silence-title, .footer-title {
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.hero-title { font-size: clamp(5rem, 17vw, ${px((type.headingSize * 256) / 83.2)}); letter-spacing: ${n(type.headingLetterSpacing + 0.01)}em; }
-.bio-title, .cat-title, .method-title { font-size: clamp(2.6rem, 5.5vw, ${px(type.headingSize)}); }
-.rec-statement { font-size: clamp(2.4rem, 6vw, ${px((type.headingSize * 86.4) / 83.2)}); }
-.beat-line { font-size: clamp(2.4rem, 5.5vw, ${px((type.headingSize * 80) / 83.2)}); }
-.silence-title { font-size: clamp(2.8rem, 7vw, ${px((type.headingSize * 112) / 83.2)}); }
-.footer-title { font-size: clamp(3.2rem, 10vw, ${px((type.headingSize * 152) / 83.2)}); }
-.bio-text { font-size: clamp(1rem, 1.35vw, ${px((type.bodySize * 18.4) / 17.6)}); font-weight: ${type.bodyWeight}; }
-.method-body { font-size: clamp(.98rem, 1.3vw, ${px(type.bodySize)}); font-weight: ${type.bodyWeight}; }
-.idx-note { font-size: clamp(.78rem, .92vw, ${px((type.bodySize * 15.36) / 17.6)}); }
-.log-text { font-size: clamp(.86rem, 1vw, ${px((type.bodySize * 16) / 17.6)}); }
-`,
-};
-
-/* ── Aurello ────────────────────────────────────────────────────────────
-   Bebas Neue supplies the tall campaign voice while DM Sans carries the
-   utility copy. A 145px chapter heading anchors the many oversized scales;
-   the slab-serif product name remains a deliberate brand contrast. The red,
-   ink, and wine CSS tones move as one palette without filtering the 3D can. */
-export const AURELLO_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [BEBAS_NEUE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [DM_SANS, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#f04a24",
-  headingSize: [92, 145, 210],
-  bodySize: [14, 18, 25],
-  headingLetterSpacing: [-0.06, 0, 0.08],
-  css: (type) => `
-:root {
-  --red: ${type.primary};
-  --ink: ${type.retone("#c92f19")};
-  --wine: ${type.retone("#731f17")};
-}
-body, button, input { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.hero h1 span:first-child, .intro h2, .social h2, .gas h2, .eyebrow,
-.products h2, .card h3, .contact h2, .ingredients h2, .faq h2,
-.footer-cta, .intro-lens-reveal__copy h2, .visual-frame__copy h2,
-.range-intro h2, .flavor-copy h3, .flavor-selector__heading h2,
-.flavor-selector__detail h3, .can-collection__intro h2, .can-product-card h3 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.intro h2 { font-size: clamp(62px, 9vw, ${px((type.headingSize * 150) / 145)}); }
-.social h2 { font-size: clamp(38px, 4.5vw, ${px((type.headingSize * 76) / 145)}); }
-.gas h2 { font-size: clamp(76px, 10vw, ${px((type.headingSize * 160) / 145)}); }
-.products h2, .can-collection__intro h2 { font-size: clamp(76px, 11vw, ${px((type.headingSize * 175) / 145)}); }
-.contact h2 { font-size: clamp(72px, 8vw, ${px((type.headingSize * 138) / 145)}); }
-.faq h2, .footer-cta, .intro-lens-reveal__copy h2, .visual-frame__copy h2, .range-intro h2 {
-  font-size: clamp(62px, 8.7vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.flavor-selector__heading h2 { font-size: clamp(54px, 6vw, ${px((type.headingSize * 100) / 145)}); }
-.flavor-selector__detail h3 { font-size: clamp(50px, 5.8vw, ${px((type.headingSize * 92) / 145)}); }
-.intro p { font-size: clamp(17px, 1.4vw, ${px((type.bodySize * 24) / 18)}); }
-.products-intro > p:last-child, .ingredients-head p, .faq-intro > p, .can-collection__intro p:last-child {
-  font-size: ${px(type.bodySize)};
-  font-weight: ${type.bodyWeight};
-}
-`,
-};
-
-/* ── RenderLab ──────────────────────────────────────────────────────────
-   RenderLab is a preserved single-file export with most display typography
-   authored directly in style attributes. The inline map below restates those
-   exact values at the defaults, then gives the same controls as the stylesheet
-   recipes without overpowering the authored cascade. The variable Roboto Flex pressure
-   wordmark remains its own authored interaction. */
-export const RENDERLAB_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [IMPACT, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [INTER_LOADED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "500",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#02ff6f",
-  headingSize: [128, 192, 280],
-  bodySize: [12, 14, 20],
-  headingLetterSpacing: [-0.09, -0.05, 0.04],
-  css: (type) => `
-.renderlab-site-header nav > a { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-`,
-  inlineStyles: (type): readonly PageInlineStyleOverride[] => [
-    { selector: "body", styles: { "font-family": type.body, "font-size": px(type.bodySize), "font-weight": type.bodyWeight, "--acid": type.primary } },
-    { selector: '[style*="font-family:Impact"]', styles: { "font-family": type.heading } },
-    { selector: '[style*="font-family:Impact"][style*="font-weight:500"]', styles: { "font-weight": type.headingWeight } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(3.5rem,8vw,8rem)"]', styles: { "font-size": `clamp(3.5rem, 8vw, ${px((type.headingSize * 128) / 192)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(8rem,20vw,12rem)"]', styles: { "font-size": `clamp(8rem, 20vw, ${px(type.headingSize)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(6rem,13vw,13rem)"]', styles: { "font-size": `clamp(6rem, 13vw, ${px((type.headingSize * 208) / 192)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(5rem,14vw,15rem)"]', styles: { "font-size": `clamp(5rem, 14vw, ${px((type.headingSize * 240) / 192)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(4.8rem,11vw,12rem)"]', styles: { "font-size": `clamp(4.8rem, 11vw, ${px(type.headingSize)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(8rem,22vw,24rem)"]', styles: { "font-size": `clamp(8rem, 22vw, ${px(type.headingSize * 2)})` } },
-    { selector: '[style*="font-family:Impact"][style*="font-size:clamp(3rem,8vw,8rem)"]', styles: { "font-size": `clamp(3rem, 8vw, ${px((type.headingSize * 128) / 192)})` } },
-    { selector: '[style*="font-family:Impact"][style*="letter-spacing:-.05em"]', styles: { "letter-spacing": `${type.headingLetterSpacing}em` } },
-    { selector: '[style*="font-family:Impact"][style*="letter-spacing:-.055em"]', styles: { "letter-spacing": `${n(type.headingLetterSpacing - 0.005)}em` } },
-    { selector: '[style*="font-family:Impact"][style*="letter-spacing:-.08em"]', styles: { "letter-spacing": `${n(type.headingLetterSpacing - 0.03)}em` } },
-    { selector: '[style*="font-family:Impact"][style*="letter-spacing:-.035em"]', styles: { "letter-spacing": `${n(type.headingLetterSpacing + 0.015)}em` } },
-    { selector: '[style*="font-family:Impact"][style*="letter-spacing:-.04em"]', styles: { "letter-spacing": `${n(type.headingLetterSpacing + 0.01)}em` } },
-  ],
-};
-
-/* ── Volta Atelier ──────────────────────────────────────────────────────
-   Volta already centralizes both families and its three signal colours in
-   custom properties. The main scale follows the 184px hero ceiling; every
-   named display and mono scale keeps its authored proportion beneath it. */
-export const VOLTA_ATELIER_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [ARCHIVO, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [JETBRAINS_MONO, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["500", "600", "700", "800", "900"],
-  headingWeight: "800",
-  bodyWeights: ["300", "400", "500", "600", "700"],
-  bodyWeight: "400",
-  primaryColor: "#fb3732",
-  headingSize: [120, 184, 260],
-  bodySize: [10, 13, 20],
-  headingLetterSpacing: [-0.09, -0.045, 0.04],
-  css: (type) => `
-:root {
-  --font-display: ${type.heading};
-  --font-mono: ${type.body};
-  --signal: ${type.primary};
-  --amber: ${type.retone("#ffa31a")};
-  --volt: ${type.retone("#3b49e4")};
-}
-body { font-family: var(--font-mono); font-weight: ${type.bodyWeight}; }
-h1, h2, h3, h4, .d-mega, .d-xl, .d-lg, .d-md, .d-sm { font-weight: ${type.headingWeight}; }
-.d-mega {
-  font-size: clamp(3.4rem, 13.2vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.d-xl { font-size: clamp(2.4rem, 7.6vw, ${px((type.headingSize * 96) / 184)}); }
-.d-lg { font-size: clamp(1.9rem, 4.4vw, ${px((type.headingSize * 54.4) / 184)}); }
-.d-md { font-size: clamp(1.35rem, 2.3vw, ${px((type.headingSize * 30.4) / 184)}); }
-.d-sm { font-size: clamp(1.05rem, 1.5vw, ${px((type.headingSize * 20) / 184)}); }
-.mono-xs { font-size: clamp(9.5px, .72vw, ${px((type.bodySize * 11) / 13)}); font-weight: ${type.bodyWeight}; }
-.mono-sm { font-size: clamp(11px, .86vw, ${px(type.bodySize)}); font-weight: ${type.bodyWeight}; }
-.mono-md { font-size: clamp(13px, 1.12vw, ${px((type.bodySize * 16) / 13)}); font-weight: ${type.bodyWeight}; }
-`,
-};
-
-/* ── Kairo ──────────────────────────────────────────────────────────────
-   Kairo uses one Manrope family for its display, body, and compact labels,
-   keeping Noto Sans JP for Japanese glyphs. The hero is the 192px reference
-   scale; the chapter and finale sizes retain their authored proportions. */
-export const KAIRO_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [MANROPE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [MANROPE, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["500", "600", "700", "800"],
-  headingWeight: "800",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#b4261a",
-  headingSize: [112, 192, 280],
-  bodySize: [12, 16, 24],
-  headingLetterSpacing: [-0.1, -0.06, 0.02],
-  css: (type) => `
-:root {
-  --red: ${type.primary};
-  --bright: ${type.retone("#c8392a")};
-  --sans: ${type.body};
-  --serif: ${type.heading};
-  --mono: ${type.bodyWeight} ${px(type.bodySize * 0.72)}/1.5 ${type.body};
-}
-body { font-family: ${type.body}; font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-.hero__title {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  font-size: clamp(5.4rem, 12vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-h2.split {
-  font-family: ${type.heading};
-  font-weight: ${Math.max(300, Number(type.headingWeight) - 100)};
-  font-size: clamp(3.4rem, 6.6vw, ${px(type.headingSize * 0.6)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.015)}em;
-}
-.ingredients h2.split { font-size: clamp(3rem, 5.8vw, ${px((type.headingSize * 102.4) / 192)}); }
-.recipes h2.split { font-size: clamp(3rem, 5.6vw, ${px((type.headingSize * 99.2) / 192)}); }
-.finale h2.split {
-  font-size: clamp(4.2rem, 9.5vw, ${px((type.headingSize * 160) / 192)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-h2 em, h3 em, .serif { font-family: ${type.heading}; font-weight: ${Math.max(300, Number(type.headingWeight) - 500)}; }
-.body-copy { font-size: clamp(1.02rem, 1.2vw, ${px(type.bodySize * 1.2)}); }
-.flame-layer, .ascii-layer, .gallery__layer { filter: ${type.filter()}; }
-`,
-};
-
-/* ── Inkbound River Story ───────────────────────────────────────────────
-   Inkbound's English narrative is Iowan Old Style while its navigation and
-   Japanese calligraphy keep their authored faces. The display control follows
-   the 166px opening title and carries the later chapter scales with it. */
-export const INKBOUND_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [IOWAN_OLD_STYLE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [IOWAN_OLD_STYLE, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#b34f3e",
-  headingSize: [96, 166, 240],
-  bodySize: [14, 21, 30],
-  headingLetterSpacing: [-0.1, -0.062, 0.02],
-  css: (type) => `
-:root {
-  --display: ${type.heading};
-  --seal: ${type.primary};
-  --seal-dark: ${type.retone("#8d372c")};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.red-moon { background-color: ${type.retone("#ad4a3b")}; }
-.hero-title, .chapter-title, .epilogue-title {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.hero-title {
-  font-size: clamp(64px, 11vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.chapter-title {
-  font-size: clamp(40px, 4.8vw, ${px((type.headingSize * 76) / 166)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.016)}em;
-}
-.epilogue-title {
-  font-size: clamp(58px, 9vw, ${px((type.headingSize * 138) / 166)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.002)}em;
-}
-.hero-deck, .chapter-body, .epilogue-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.hero-deck { font-size: clamp(15px, 1.35vw, ${px(type.bodySize)}); }
-.chapter-body { font-size: clamp(14px, 1.08vw, ${px((type.bodySize * 18) / 21)}); }
-.epilogue-body { font-size: clamp(14px, 1.2vw, ${px((type.bodySize * 19) / 21)}); }
-@media (max-width: 760px) {
-  .hero-title { font-size: clamp(56px, 19vw, ${px((type.headingSize * 82) / 166)}); }
-  .hero-deck { font-size: ${px((type.bodySize * 15) / 21)}; }
-  .chapter-title { font-size: clamp(38px, 12vw, ${px((type.headingSize * 58) / 166)}); }
-  .epilogue-title { font-size: clamp(54px, 18vw, ${px((type.headingSize * 78) / 166)}); }
-}
-@media (max-height: 650px) and (min-width: 761px) {
-  .hero-title { font-size: clamp(64px, 10vw, ${px((type.headingSize * 112) / 166)}); }
-}
-`,
-};
-
-/* ── Halvorsen ────────────────────────────────────────────────────────
-   Outfit is embedded as the page's single variable face, with the display
-   hierarchy distinguished by scale rather than a second family. The colour
-   control retints the bone-white interface ramp while leaving the marble and
-   planting in the Three.js hands untouched. Desktop and narrow-screen sizes
-   continue to follow the authored 96px display scale and its vw breakpoints. */
-export const HALVORSEN_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [OUTFIT, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [OUTFIT, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["200", "300", "400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["200", "300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#ecebe7",
-  headingSize: [56, 96, 136],
-  bodySize: [12, 17, 24],
-  headingLetterSpacing: [-0.08, -0.031, 0.08],
-  css: (type) => `
-:root {
-  --ink: ${type.primary};
-  --ink-soft: ${type.retone("#c3c1bb")};
-  --muted: ${type.retone("#85837d")};
-  --muted-dim: ${type.retone("#6a6964")};
-  --pill-ink: ${type.retone("#c6c3bc")};
-  --font: ${type.body};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, h2, h3, .foot-mark {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-h1 {
-  font-size: ${px(type.headingSize)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-h2 {
-  font-size: ${px((type.headingSize * 63) / 96)};
-  letter-spacing: ${n(type.headingLetterSpacing + 0.003)}em;
-}
-.foot-mark {
-  font-size: ${px((type.headingSize * 64) / 96)};
-  letter-spacing: ${n(type.headingLetterSpacing + 0.001)}em;
-}
-.card h3 {
-  font-size: ${px((type.headingSize * 24) / 96)};
-  letter-spacing: ${n(type.headingLetterSpacing + 0.011)}em;
-}
-.acc h3, .stat h3, .tcard h3 {
-  font-size: ${px((type.headingSize * 22) / 96)};
-  letter-spacing: ${n(type.headingLetterSpacing + 0.011)}em;
-}
-.hero-side p, .pill, .btn { font-size: ${px(type.bodySize)}; }
-.nav ul a { font-size: ${px((type.bodySize * 18) / 17)}; }
-.btn-ghost, .link-quiet, .btn-wide { font-size: ${px((type.bodySize * 16) / 17)}; }
-.card p, .btn-out, .tcard .more, .foot-cols a, .foot-cols span {
-  font-size: ${px((type.bodySize * 14) / 17)};
-}
-.acc p, .stories .sub p, .tcard p { font-size: ${px((type.bodySize * 13.5) / 17)}; }
-.eyebrow, .acc-num, .foot-bottom { font-size: ${px((type.bodySize * 13) / 17)}; }
-@media (max-width: 1280px) {
-  h1 { font-size: calc(${n(type.headingSize / 96)} * 7.2vw); }
-  h2, .foot-mark { font-size: calc(${n(type.headingSize / 96)} * 4.9vw); }
-}
-@media (max-width: 1024px) {
-  h1 { font-size: calc(${n(type.headingSize / 96)} * 8.4vw); }
-}
-@media (max-width: 640px) {
-  h1 { font-size: calc(${n(type.headingSize / 96)} * 10.4vw); }
-  h2, .foot-mark { font-size: calc(${n(type.headingSize / 96)} * 8.4vw); }
-}
-`,
-};
-
-/* ── Betawise Hero ───────────────────────────────────────────────────────
-   Fixed pixel type with three narrow-screen steps, all carried at their
-   authored ratio. The signature blue lives in the point cloud rather than in
-   any CSS variable, so the colour control reaches it through the canvas. */
-export const BETAWISE_HERO_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [OUTFIT, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [OUTFIT, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700"],
-  headingWeight: "500",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#1278ff",
-  headingSize: [32, 48.8, 76],
-  bodySize: [12, 15.9, 24],
-  headingLetterSpacing: [-0.06, 0.006, 0.12],
-  css: (type) => `
-body { font-family: ${type.body}; }
-h1 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  font-size: ${px(type.headingSize)};
-  line-height: ${px((type.headingSize * 53) / 48.8)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.sub {
-  font-family: ${type.body};
-  font-weight: ${type.bodyWeight};
-  font-size: ${px(type.bodySize)};
-}
-#gl { filter: ${type.filter()}; }
-@media (max-width: 1180px) {
-  h1 {
-    font-size: ${px((type.headingSize * 42) / 48.8)};
-    line-height: ${px((type.headingSize * 46) / 48.8)};
-  }
-}
-@media (max-width: 900px) {
-  h1 {
-    font-size: ${px((type.headingSize * 34) / 48.8)};
-    line-height: ${px((type.headingSize * 38) / 48.8)};
-  }
-  .sub { font-size: ${px((type.bodySize * 14) / 15.9)}; }
-}
-@media (max-width: 520px) {
-  h1 {
-    font-size: ${px((type.headingSize * 27) / 48.8)};
-    line-height: ${px((type.headingSize * 31) / 48.8)};
-    letter-spacing: ${n(type.headingLetterSpacing - 0.021)}em;
-  }
-  .sub { font-size: ${px((type.bodySize * 12.6) / 15.9)}; }
-}
-`,
-};
-
-/* ── Axonis ──────────────────────────────────────────────────────────────
-   The hero is the wordmark, sized in vw so the composition holds at any
-   width, so the heading control drives --wm in vw and the tracking rides it
-   as a fraction of that size — which is what keeps the page's own optical
-   centring, computed from --ls, correct at every setting. The authored 320
-   weight is kept as an option because Space Grotesk is a variable face and
-   the composition is drawn at it. */
-export const AXONIS_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [SPACE_GROTESK, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [SPACE_GROTESK, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["320", "400", "500", "600", "700"],
-  headingWeight: "320",
-  bodyWeights: ["400", "500", "600", "700"],
-  bodyWeight: "400",
-  primaryColor: "#ff6427",
-  headingSize: [14, 25, 34],
-  bodySize: [15, 22, 30],
-  headingLetterSpacing: [-0.02, 0.112, 0.2],
-  css: (type) => `
-:root {
-  --orange: ${type.primary};
-  --orange-soft: ${type.retone("#ffad78")};
-  --font: ${type.body};
-  --wm: ${n(type.headingSize)}vw;
-  --wmw: ${type.headingWeight};
-  --ls: calc(${n(type.headingLetterSpacing)} * var(--wm));
-}
-body { font-weight: ${type.bodyWeight}; }
-.wordmark { font-family: ${type.heading}; }
-.wordmark span {
-  background: linear-gradient(180deg,
-    ${type.retoneRgba("rgba(255,100,39,0)")} 4%,
-    ${type.retoneRgba("rgba(255,100,39,.22)")} 34%,
-    ${type.retone("#ff6b2d")} 84%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.lede {
-  font-size: ${px(type.bodySize)};
-  line-height: ${px((type.bodySize * 36) / 22)};
-  background: linear-gradient(90deg, #fff7f0 4%, ${type.retoneRgba("rgba(255,173,120,.68)")} 98%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.sub {
-  font-size: ${px((type.bodySize * 15.7) / 22)};
-  line-height: ${px((type.bodySize * 24) / 22)};
-}
-#scene { filter: ${type.filter()}; }
-@media (max-width: 1180px) {
-  .lede {
-    font-size: ${px((type.bodySize * 21) / 22)};
-    line-height: ${px((type.bodySize * 33) / 22)};
-  }
-}
-@media (max-width: 900px) {
-  .lede {
-    font-size: ${px((type.bodySize * 19) / 22)};
-    line-height: ${px((type.bodySize * 30) / 22)};
-  }
-}
-`,
-};
-
-/* ── attune ──────────────────────────────────────────────────────────────
-   Both faces are embedded in the document, so the authored pair costs no
-   request and Instrument Serif is already the heading default. The ghost
-   wordmark follows the h1 at its authored 320/66 scale and its own tighter
-   tracking. The colour control moves the whole warm palette the page derives
-   from --accent; the planet is the subject rather than the brand, so it is
-   left alone. */
-export const ATTUNE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [INSTRUMENT_EMBEDDED, NEWSREADER, GEIST],
-  bodyFonts: [INTER_EMBEDDED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600", "700"],
-  bodyWeight: "400",
-  primaryColor: "#ff7a14",
-  headingSize: [40, 66, 96],
-  bodySize: [12, 16, 22],
-  headingLetterSpacing: [-0.06, -0.02, 0.12],
-  css: (type) => `
-:root {
-  --accent: ${type.primary};
-  --accent-hi: ${type.retone("#ffa347")};
-  --accent-lo: ${type.retone("#f2610a")};
-  --hair-warm: ${type.retoneRgba("rgba(255,138,40,.34)")};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, #bigword {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-h1 {
-  font-size: clamp(35px, 4.4vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-#bigword {
-  font-size: clamp(104px, 19vw, ${px((type.headingSize * 320) / 66)});
-  letter-spacing: ${n(type.headingLetterSpacing - 0.015)}em;
-}
-.sub {
-  font-weight: ${type.bodyWeight};
-  font-size: clamp(13px, 1.08vw, ${px(type.bodySize)});
-}
-`,
-};
-
-/* ── Betawise ────────────────────────────────────────────────────────────
-   Sized on the page's own --u, which is already a viewport clamp, so the
-   control moves the design-unit count and the responsive behaviour is
-   untouched. As with the hero, the signature blue is in the globe rather
-   than in CSS, so the colour control reaches it through the canvas. */
-export const BETAWISE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [QUESTRIAL, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [QUESTRIAL, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["400", "500", "600", "700"],
-  bodyWeight: "400",
-  primaryColor: "#1a4dff",
-  headingSize: [26, 40.4, 60],
-  bodySize: [9, 12.66, 20],
-  headingLetterSpacing: [-0.06, -0.01, 0.12],
-  css: (type) => `
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-  font-size: ${unit(type.headingSize)};
-  line-height: ${unit((type.headingSize * 42.5) / 40.4)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.sub {
-  font-weight: ${type.bodyWeight};
-  font-size: ${unit(type.bodySize)};
-}
-#gl { filter: ${type.filter()}; }
-@media (max-width: 760px) {
-  h1 {
-    font-size: clamp(25px, 6.9vw, ${px((type.headingSize * 35) / 40.4)});
-    line-height: 1.1;
-    letter-spacing: ${n(type.headingLetterSpacing - 0.002)}em;
-  }
-  .sub { font-size: clamp(13px, 3.4vw, ${px((type.bodySize * 16) / 12.66)}); }
-}
-`,
-};
-
-/* ── Complete Shelf ─────────────────────────────────────────────────────
-   The visible shelf title is the selected volume, not the oversized vestigial
-   word behind the scene. Detail type follows it at the authored 107.2 / 60
-   ratio while the compact editorial labels stay on the page's mono face. */
-export const COMPLETE_SHELF_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [IOWAN_OLD_STYLE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [INTER_LOADED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#c87046",
-  headingSize: [32, 60, 88],
-  bodySize: [10, 12, 18],
-  headingLetterSpacing: [-0.1, -0.055, 0.08],
-  css: (type) => `
-:root { --accent: ${type.primary}; }
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.selection__title, .detail-title, .editorial-identity strong, .page-status strong {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.selection__title {
-  font-size: clamp(32px, 3.4vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.detail-title {
-  font-size: clamp(56px, 6.3vw, ${px((type.headingSize * 107.2) / 60)});
-  letter-spacing: ${n(type.headingLetterSpacing - 0.01)}em;
-}
-.selection__note { font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-.detail-deck { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-@media (max-width: 880px) {
-  .selection__title { font-size: clamp(32px, 9vw, ${px((type.headingSize * 56) / 60)}); }
-  .detail-title { font-size: clamp(48px, 14vw, ${px((type.headingSize * 80) / 60)}); }
-}
-@media (max-width: 560px) {
-  .selection__title { font-size: ${px((type.headingSize * 32) / 60)}; }
-}
-`,
-};
-
-/* ── Bestsellers ───────────────────────────────────────────────────────────
-   The giant italic collection word is the composition's heading. The detail
-   title and its mobile ceiling retain their authored proportions. */
-export const BESTSELLERS_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [IOWAN_OLD_STYLE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [IOWAN_OLD_STYLE, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["400", "500", "600", "700"],
-  headingWeight: "500",
-  bodyWeights: ["400", "500", "600", "700"],
-  bodyWeight: "400",
-  primaryColor: "#c3a47b",
-  headingSize: [184, 325, 420],
-  bodySize: [12, 17, 24],
-  headingLetterSpacing: [-0.12, -0.085, 0.08],
-  css: (type) => `
-:root {
-  --pink: ${type.primary};
-  --pink-bright: ${type.retone("#dbc39c")};
-  --periwinkle: ${type.retone("#b7976c")};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.brand, .hero-word, .detail-title, .cover-title {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-.hero-word {
-  font-size: clamp(184px, 22vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.detail-title {
-  font-size: clamp(52px, 5.7vw, ${px((type.headingSize * 82) / 325)});
-  letter-spacing: ${n(type.headingLetterSpacing + 0.03)}em;
-}
-.detail-description { font-size: clamp(12px, 1.28vw, ${px(type.bodySize)}); font-weight: ${type.bodyWeight}; }
-@media (max-width: 900px) {
-  .hero-word { font-size: clamp(128px, 28vw, ${px((type.headingSize * 230) / 325)}); }
-  .detail-title { font-size: clamp(48px, 10vw, ${px((type.headingSize * 70) / 325)}); }
-}
-@media (max-width: 560px) {
-  .hero-word { font-size: calc(${n(type.headingSize / 325)} * 38vw); }
-}
-`,
-};
-
-/* ── Cortexa ───────────────────────────────────────────────────────────────
-   The two corner display blocks share a scale at desktop and diverge at the
-   authored breakpoints. Their ratios are repeated so moving the control does
-   not flatten the layout into one fixed size. */
-export const CORTEXA_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [INSTRUMENT_SERIF_LOADED, NEWSREADER, GEIST_LOADED],
-  bodyFonts: [GEIST_LOADED, NEWSREADER, INSTRUMENT_SERIF_LOADED],
-  headingWeights: ["300", "400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#7f97ba",
-  headingSize: [36, 60, 88],
-  bodySize: [12, 15, 21],
-  headingLetterSpacing: [-0.08, -0.004, 0.1],
-  css: (type) => `
-:root { --dim: ${type.primary}; --dim-2: ${type.retone("#6d86a8")}; }
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, .bigtag, .brand span { font-family: ${type.heading}; font-weight: ${type.headingWeight}; }
-h1, .bigtag {
-  font-size: ${px(type.headingSize)};
-  line-height: ${px((type.headingSize * 63) / 60)};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.lede, .facts { font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-#gl { filter: ${type.filter()}; }
-@media (max-width: 1280px) {
-  h1, .bigtag { font-size: ${px((type.headingSize * 50) / 60)}; line-height: ${px((type.headingSize * 53) / 60)}; }
-}
-@media (max-width: 1120px) {
-  h1 { font-size: ${px((type.headingSize * 44) / 60)}; line-height: ${px((type.headingSize * 47) / 60)}; }
-  .bigtag { font-size: ${px((type.headingSize * 40) / 60)}; line-height: ${px((type.headingSize * 43) / 60)}; }
-}
-@media (max-width: 820px) {
-  h1 { font-size: ${px((type.headingSize * 36) / 60)}; line-height: ${px((type.headingSize * 39) / 60)}; }
-  .bigtag { font-size: ${px((type.headingSize * 31) / 60)}; line-height: ${px((type.headingSize * 34) / 60)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 14) / 15)}; }
-}
-@media (max-width: 620px) {
-  h1 { font-size: ${px((type.headingSize * 31) / 60)}; line-height: ${px((type.headingSize * 34) / 60)}; }
-  .bigtag { font-size: ${px((type.headingSize * 25) / 60)}; line-height: ${px((type.headingSize * 28) / 60)}; }
-  .lede { font-size: ${px((type.bodySize * 13.5) / 15)}; }
-}
-@media (max-height: 720px) and (min-width: 820px) {
-  h1 { font-size: ${px((type.headingSize * 42) / 60)}; line-height: ${px((type.headingSize * 45) / 60)}; }
-  .bigtag { font-size: ${px((type.headingSize * 30) / 60)}; line-height: ${px((type.headingSize * 33) / 60)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 13.5) / 15)}; }
-}
-@media (max-height: 560px) {
-  h1 { font-size: ${px((type.headingSize * 34) / 60)}; line-height: ${px((type.headingSize * 37) / 60)}; }
-  .bigtag { font-size: ${px((type.headingSize * 25) / 60)}; line-height: ${px((type.headingSize * 28) / 60)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 13) / 15)}; }
-}
-`,
-};
-
-/* ── Cathode ─────────────────────────────────────────────────────────────────
-   Cathode already expresses both main sizes as clamps, so the controls only
-   replace their ceilings and keep the authored responsive floor and slope. */
-export const CATHODE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [INTER_LOADED, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [INTER_LOADED, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#f1f1f1",
-  headingSize: [40, 64, 92],
-  bodySize: [14, 19, 26],
-  headingLetterSpacing: [-0.08, -0.016, 0.1],
-  css: (type) => `
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.title { font-family: ${type.heading}; font-weight: ${type.headingWeight}; color: ${type.primary}; }
-.title {
-  font-size: clamp(30px, 4.35vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.lede { font-size: clamp(14px, 1.22vw, ${px(type.bodySize)}); font-weight: ${type.bodyWeight}; }
-.cta { background: ${type.primary}; }
-`,
-};
-
-/* ── Cadence ───────────────────────────────────────────────────────────────
-   The page has many secondary scales; the control follows its opening 84px
-   statement and 16px explanatory copy, while the signature blue retunes the
-   blue cards and the three authored WebGL canvases together. */
-export const CADENCE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [GEIST_LOADED, INSTRUMENT_SERIF, NEWSREADER],
-  bodyFonts: [GEIST_LOADED, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#1e3e86",
-  headingSize: [48, 84, 116],
-  bodySize: [12, 16, 24],
-  headingLetterSpacing: [-0.08, -0.031, 0.08],
-  css: (type) => `
-:root { --blue: ${type.primary}; --blue-hot: ${type.retone("#a6d2ff")}; }
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-.h1, .statement, .sc-head h2, .pf-title, .chain .t1, .chain .t2, .whatis h2, .f-head h2 {
-  font-family: ${type.heading};
-  font-weight: ${type.headingWeight};
-}
-/* The page sizes .h1 fluidly at every width, so the override has to restate a
-   clamp rather than a flat px — a flat value here would pin the heading at its
-   widest size right down to 1101px and undo the page's own scaling. Each term
-   is the page's own number scaled by headingSize / 84, its authored default. */
-.h1 {
-  font-size: clamp(${px((type.headingSize * 46) / 84)}, calc(${n(type.headingSize / 84)} * 6.05vw), ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.hero-right p { font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-.hero canvas, .chain canvas, .f-stage canvas { filter: ${type.filter()}; }
-@media (max-width: 900px) {
-  .h1 {
-    font-size: clamp(${px((type.headingSize * 40) / 84)}, calc(${n(type.headingSize / 84)} * 8.4vw), ${px((type.headingSize * 76) / 84)});
-    letter-spacing: ${n(type.headingLetterSpacing + 0.003)}em;
-  }
-}
-@media (max-width: 720px) {
-  .h1 { font-size: clamp(${px((type.headingSize * 34) / 84)}, calc(${n(type.headingSize / 84)} * 10.4vw), ${px((type.headingSize * 60) / 84)}); }
-}
-`,
-};
-
-/* ── Vella Bank ────────────────────────────────────────────────────────────
-   Vella's display line mixes three authored weights. The heading control
-   moves the light base while keeping those two emphasis steps intact, so its
-   default remains the original 300 / 500 / 600 composition. The amber card
-   and moss companion card share one palette shift with the WebGL stack. */
-export const VELLA_BANK_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [FIGTREE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [FIGTREE, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "300",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#dd8940",
-  headingSize: [44, 76, 104],
-  bodySize: [13, 17.1, 24],
-  headingLetterSpacing: [-0.08, -0.038, 0.08],
-  css: (type) => {
-    const baseWeight = Number(type.headingWeight);
-    return `
-:root { --amber: ${type.primary}; --moss: ${type.retone("#93a476")}; }
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1 {
-  font-family: ${type.heading};
-  font-size: clamp(31px, 5.3vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-  font-weight: ${type.headingWeight};
-}
-h1 .w5 { font-weight: ${Math.min(900, baseWeight + 200)}; }
-h1 .w6 { font-weight: ${Math.min(900, baseWeight + 300)}; }
-.lede {
-  font-family: ${type.body};
-  font-size: clamp(13.5px, 1.19vw, ${px(type.bodySize)});
-  font-weight: ${type.bodyWeight};
-}
-#cardsCanvas { filter: ${type.filter()}; }
-`;
-  },
-};
-
-/* ── Tidecrest ─────────────────────────────────────────────────────────────
-   Tidecrest already exposes internal typography presets. These props sit
-   above them and use the default preset's raw reference-frame units. */
-export const TIDECREST_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [FIGTREE, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [HANKEN_GROTESK, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600"],
-  headingWeight: "300",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#ffffff",
-  headingSize: [30, 46, 72],
-  bodySize: [10, 12.8, 20],
-  headingLetterSpacing: [-0.1, -0.04, 0.1],
-  css: (type) => `
-:root {
-  --ink: ${type.primary};
-  --muted: ${withAlpha(type.primary, 0.6)};
-  --nav: ${withAlpha(type.primary, 0.74)};
-}
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1 {
-  font-family: ${type.heading};
-  font-size: calc(${n(type.headingSize)} * var(--s) * var(--type-scale));
-  line-height: calc(${n((type.headingSize * 50) / 46)} * var(--s) * var(--type-scale));
-  font-weight: ${type.headingWeight};
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.sub {
-  font-family: ${type.body};
-  font-size: calc(${n(type.bodySize)} * var(--s) * var(--type-scale));
-  font-weight: ${type.bodyWeight};
-}
-@media (max-width: 760px) {
-  h1 {
-    font-size: calc(${n((type.headingSize * 36) / 46)} * var(--s));
-    line-height: calc(${n((type.headingSize * 40) / 46)} * var(--s));
-  }
-  .sub { font-size: calc(${n((type.bodySize * 13.5) / 12.8)} * var(--s)); }
-}
-`,
-};
-
-/* ── Nocturne ────────────────────────────────────────────────────────────
-   The blue secondary ink is the authored accent; the sea and card are moved
-   through the same colour shift only after the control leaves its default. */
-export const NOCTURNE_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [MULISH, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [MULISH, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "600"],
-  headingWeight: "300",
-  bodyWeights: ["300", "400", "600"],
-  bodyWeight: "600",
-  primaryColor: "#8ea6cc",
-  headingSize: [36, 58.4, 84],
-  bodySize: [12, 15.7, 22],
-  headingLetterSpacing: [-0.08, 0, 0.1],
-  css: (type) => `
-:root { --ink-dim: ${type.primary}; --ink-dimmer: ${type.retone("#7d94b8")}; }
-body { font-family: ${type.body}; }
-h1, .bigtag { font-family: ${type.heading}; font-weight: ${type.headingWeight}; letter-spacing: ${type.headingLetterSpacing}em; }
-h1 { font-size: ${px(type.headingSize)}; line-height: ${px((type.headingSize * 60) / 58.4)}; }
-.bigtag { font-size: ${px((type.headingSize * 58.5) / 58.4)}; line-height: ${px((type.headingSize * 60) / 58.4)}; }
-.lede, .facts { font-family: ${type.body}; font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-#gl { filter: ${type.filter()}; }
-@media (max-width: 1180px) {
-  h1 { font-size: ${px((type.headingSize * 46) / 58.4)}; line-height: ${px((type.headingSize * 50) / 58.4)}; }
-  .bigtag { font-size: ${px((type.headingSize * 40) / 58.4)}; line-height: ${px((type.headingSize * 45) / 58.4)}; }
-}
-@media (max-width: 820px) {
-  h1 { font-size: ${px((type.headingSize * 38) / 58.4)}; line-height: ${px((type.headingSize * 42) / 58.4)}; }
-  .bigtag { font-size: ${px((type.headingSize * 32) / 58.4)}; line-height: ${px((type.headingSize * 36) / 58.4)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 14.5) / 15.7)}; }
-}
-@media (max-width: 620px) {
-  h1 { font-size: ${px((type.headingSize * 31) / 58.4)}; line-height: ${px((type.headingSize * 35) / 58.4)}; }
-  .bigtag { font-size: ${px((type.headingSize * 25) / 58.4)}; line-height: ${px((type.headingSize * 29) / 58.4)}; }
-  .lede { font-size: ${px((type.bodySize * 14) / 15.7)}; }
-}
-@media (max-width: 620px) and (max-height: 820px) {
-  .lede { font-size: ${px((type.bodySize * 13.5) / 15.7)}; }
-  .bigtag { font-size: ${px((type.headingSize * 23) / 58.4)}; line-height: ${px((type.headingSize * 27) / 58.4)}; }
-}
-@media (max-height: 860px) and (min-width: 760px) {
-  h1 { font-size: ${px((type.headingSize * 40) / 58.4)}; line-height: ${px((type.headingSize * 44) / 58.4)}; }
-  .bigtag { font-size: ${px((type.headingSize * 28) / 58.4)}; line-height: ${px((type.headingSize * 32) / 58.4)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 14.5) / 15.7)}; }
-}
-@media (max-height: 560px) {
-  h1 { font-size: ${px((type.headingSize * 32) / 58.4)}; line-height: ${px((type.headingSize * 36) / 58.4)}; }
-  .bigtag { font-size: ${px((type.headingSize * 26) / 58.4)}; line-height: ${px((type.headingSize * 30) / 58.4)}; }
-  .lede, .facts { font-size: ${px((type.bodySize * 13.5) / 15.7)}; }
-}
-`,
-};
-
-/* ── Veyra ─────────────────────────────────────────────────────────────────────
-   Veyra embeds DM Sans. Its violet CTA ramp is the brand colour, and the
-   scene follows the same shift without changing at the authored default. */
-export const VEYRA_TYPOGRAPHY: PageTypographyRecipe = {
-  headingFonts: [DM_SANS, INSTRUMENT_SERIF, NEWSREADER, GEIST],
-  bodyFonts: [DM_SANS, GEIST, NEWSREADER, INSTRUMENT_SERIF],
-  headingWeights: ["300", "400", "500", "600", "700"],
-  headingWeight: "400",
-  bodyWeights: ["300", "400", "500", "600"],
-  bodyWeight: "400",
-  primaryColor: "#2a00ad",
-  headingSize: [40, 64, 92],
-  bodySize: [12, 16.5, 24],
-  headingLetterSpacing: [-0.08, -0.0205, 0.1],
-  css: (type) => `
-body { font-family: ${type.body}; font-weight: ${type.bodyWeight}; }
-h1, h1 em { font-family: ${type.heading}; font-weight: ${type.headingWeight}; }
-h1 {
-  font-size: clamp(40px, 4.34vw, ${px(type.headingSize)});
-  letter-spacing: ${type.headingLetterSpacing}em;
-}
-.lede { font-size: ${px(type.bodySize)}; font-weight: ${type.bodyWeight}; }
-.cta {
-  background: linear-gradient(97deg, ${type.retone("#07071c")} 0%, ${type.retone("#0f0341")} 42%, ${type.retone("#1e0090")} 78%, ${type.primary} 100%);
-}
-#gl { filter: ${type.filter()}; }
-@media (max-width: 860px) {
-  h1 { font-size: clamp(32px, 7.6vw, ${px((type.headingSize * 48) / 64)}); }
-  .lede { font-size: ${px((type.bodySize * 15.4) / 16.5)}; }
-}
-`,
-};
-```
-
 ### `src/shaders/landing-pages/LandingPageFrame.tsx`
 
 Role: frame-component · 177 lines · 6756 bytes · SHA-256 `61de2cc50888aac4ac5557420b07fa47ed3543bb57c1e0055fafdefa53dbaa78`
@@ -3232,1047 +1142,1880 @@ export function LandingPageFrame({
 }
 ```
 
-### `public/landing-pages/meng-to-sketchbook.html`
+### `public/landing-pages/bestsellers-book-showcase.html`
 
-Role: canonical-source · 1037 lines · 45528 bytes · SHA-256 `e0330548b1ac905cf1b81698163ffa29f8a3a8c39b8d39f9b71ba5b9255b6dd1`
+Role: canonical-source · 1871 lines · 3546441 bytes · SHA-256 `7c1ed1ca4a4c58f1c33956c84edd8f7ba450ea0312df718701e634a207568138`
 
 ```html
 <!doctype html>
 <html lang="en">
-<head><script>function __threeuiStorageImage(...args){const image=new Image(...args);const property=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(image,"src",{configurable:true,get(){return property.get.call(this)},set(value){try{const url=new URL(value,document.baseURI);if(this.crossOrigin===null&&(url.href.startsWith("https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/")||url.origin===new URL(document.baseURI).origin))this.crossOrigin="anonymous"}catch{}property.set.call(this,value)}});return image;}
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meng To</title>
-<meta name="description" content="designer, creator, AI educator — Singapore">
-<style>
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;
-  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;
-  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 600;font-display:swap;
-  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/dcec2e68141a33903e3b6cc1/newsreader.woff2) format('woff2')}
-
-:root{
-  --paper:#ece7dc;
-  --ink:#2b2721;
-  --ink-soft:rgba(43,39,33,.58);
-  --ink-faint:rgba(43,39,33,.36);
-  --hairline:rgba(43,39,33,.14);
-  --earth:#9a6a3e;
-  --display:'Instrument Serif',"New York",Georgia,'Times New Roman',serif;
-  --font:'Newsreader',"New York",Georgia,'Times New Roman',serif;
-  --track-caps:.24em;
-  --track-nav:.06em;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:var(--font);font-weight:400;background:var(--paper);color:var(--ink);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-::selection{background:rgba(43,39,33,.85);color:var(--paper)}
-
-/* the painted ground the whole page sits on */
-.wash{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bg-wash.jpg) center top / cover no-repeat;
-  opacity:.85;
-}
-.wash:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(236,231,220,.25) 0%,rgba(236,231,220,.72) 58%,var(--paper) 88%);
-}
-
-/* ---------------- top bar ---------------- */
-.top{
-  position:fixed;top:0;left:0;right:0;z-index:500;
-  display:flex;flex-direction:column;align-items:center;gap:11px;
-  padding-inline:clamp(16px,4vw,48px);padding-block:18px 64px;pointer-events:none;text-align:center;
-}
-.top>*{pointer-events:auto}
-.top:before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(240,236,226,.94),rgba(240,236,226,.7) 48%,rgba(240,236,226,0));
-  -webkit-backdrop-filter:blur(14px) saturate(.95);backdrop-filter:blur(14px) saturate(.95);
-  -webkit-mask-image:linear-gradient(180deg,#000 46%,transparent);
-  mask-image:linear-gradient(180deg,#000 46%,transparent);
-}
-.top .name{
-  font-family:var(--display);font-size:clamp(24px,2.4vw,30px);letter-spacing:.01em;
-  white-space:nowrap;line-height:1;
-}
-.top nav{
-  display:flex;gap:clamp(14px,2vw,26px);font-size:15px;align-items:center;
-  letter-spacing:var(--track-nav);font-weight:300;
-}
-.top nav a{color:var(--ink-soft);transition:color .2s}
-.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
-.top nav .top-socials{
-  display:flex;align-items:center;gap:13px;margin-left:2px;padding-left:clamp(12px,1.6vw,20px);
-  border-left:1px solid var(--hairline);
-}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px;color:var(--ink-soft);transition:color .2s}
-.icon-btn:hover{color:var(--ink)}
-.top .icon-btn svg{width:16px;height:16px;display:block}
-@media (max-width:640px){
-  .top{padding-inline:12px;padding-block:13px 50px;gap:8px}
-  .top .name{font-size:20px}
-  .top nav{gap:11px;font-size:13px}
-  .top nav .top-socials{gap:9px;padding-left:10px}
-  .top .icon-btn{padding:2px}
-  .top .icon-btn svg{width:14px;height:14px}
-}
-
-/* ---------------- hero ---------------- */
-.hero{
-  position:relative;display:grid;justify-items:center;align-content:center;
-  min-height:100svh;overflow-anchor:none;
-  padding:clamp(112px,13svh,152px) 0 clamp(72px,10svh,120px);
-}
-.botany{
-  position:absolute;bottom:0;width:clamp(120px,15vw,250px);opacity:.5;
-  pointer-events:none;user-select:none;z-index:0;
-}
-.botany.l{left:clamp(-40px,-1vw,0px);bottom:2%}
-.botany.r{right:clamp(-30px,0vw,10px);bottom:-2%;width:clamp(100px,12vw,200px)}
-@media (max-width:900px){.botany{display:none}}
-
-.hero-kicker{
-  font-size:12px;font-weight:400;letter-spacing:var(--track-caps);text-align:center;
-  color:var(--ink-soft);margin:0 0 clamp(22px,3.4vh,40px);text-transform:uppercase;
-}
-.hero-down{
-  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);border:0;background:transparent;
-  padding:10px 14px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
-  animation:cue-breathe 2.6s ease-in-out infinite;z-index:3;
-}
-.hero-down:hover{animation:none;opacity:1}
-@keyframes cue-breathe{0%,100%{opacity:.15}50%{opacity:.7}}
-@media (prefers-reduced-motion:reduce){.hero-down{animation:none;opacity:.5}}
-
-/* ---------------- sketchbook ---------------- */
-.hero,.hero *{-webkit-user-select:none;-moz-user-select:none;user-select:none}
-.hero img{-webkit-user-drag:none;user-drag:none}
-.sb-wrap{display:grid;justify-items:center;gap:20px;width:100%;position:relative;z-index:2}
-.sb-stage{
-  display:flex;align-items:center;justify-content:center;width:100%;
-  position:relative;
-  touch-action:pan-y;
-}
-.sb-arrow{
-  flex:none;display:inline-flex;align-items:center;justify-content:center;padding:6px 2px;
-  border:0;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .2s;
-  -webkit-tap-highlight-color:transparent;z-index:8;
-}
-.sb-arrow:hover{color:var(--ink)}
-
-/* The box is the book's own untransformed frame: the loupe lives here, on
-   the desk, while only .sb-tilt leans and scales underneath it. */
-.sb-3d{
-  position:relative;flex:1 1;min-width:0;max-width:900px;
-  perspective:1750px;perspective-origin:50% 46%;
-}
-.sb-tilt{
-  position:relative;
-  transform-style:preserve-3d;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1));
-  will-change:transform;
-}
-.sb-book{position:relative;width:100%;aspect-ratio:1760/1240;transform-style:preserve-3d;z-index:1}
-
-/* The book sits on a surface, so its shadow is a soft pool underneath —
-   no box, no filter on the artwork, nothing with an edge of its own.
-   Both blobs fade to zero well inside their own bounds, and both ease
-   off while a leaf is in the air. */
-.sb-cast{position:absolute;pointer-events:none;z-index:0}
-.sb-cast.ambient{
-  left:5%;right:5%;top:27%;bottom:2%;
-  background:radial-gradient(50% 50% at 50% 58%,
-    rgba(58,44,26,.34) 0%,rgba(58,44,26,.19) 40%,rgba(58,44,26,0) 74%);
-  filter:blur(26px);
-  opacity:calc(1 - var(--shade,0) * .42);
-}
-.sb-cast.contact{
-  left:9%;right:9%;top:62%;bottom:10%;
-  background:radial-gradient(50% 44% at 50% 42%,
-    rgba(44,32,14,.40) 0%,rgba(44,32,14,.17) 48%,rgba(44,32,14,0) 78%);
-  filter:blur(11px);
-  opacity:calc(1 - var(--shade,0) * .5);
-}
-.sb-cast.hair{
-  left:12%;right:12%;top:70%;bottom:17%;
-  background:radial-gradient(50% 52% at 50% 40%,
-    rgba(40,28,10,.34) 0%,rgba(40,28,10,0) 76%);
-  filter:blur(4px);
-  opacity:calc(1 - var(--shade,0) * .62);
-}
-.sb-full{position:absolute;inset:0}
-.sb-full img{width:100%;height:auto;display:block}
-.sb-half{position:absolute;top:0;bottom:0;width:50%;overflow-x:clip;overflow-y:visible}
-.sb-half.left{left:0}
-.sb-half.right{left:50%}
-.sb-half-img{width:200%;max-width:none;height:auto;display:block}
-.sb-half-img.right{margin-left:-100%}
-/* the shadow the lifting leaf throws onto the page beneath it */
-.gutter-shade{
-  position:absolute;top:var(--pg,21.8%);bottom:var(--pg,21.8%);width:46%;
-  pointer-events:none;opacity:calc(var(--shade,0) * .62);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-}
-.gutter-shade.left{right:0;background:linear-gradient(270deg,rgba(52,38,20,.30),rgba(52,38,20,0) 82%)}
-.gutter-shade.right{left:0;background:linear-gradient(90deg,rgba(52,38,20,.24),rgba(52,38,20,0) 82%)}
-
-/* ---- the turning leaf: nested strips forming a curved surface ---- */
-.curl{
-  position:absolute;top:0;height:100%;
-  width:calc(var(--bw,0px) * var(--span));
-  transform-style:preserve-3d;z-index:6;
-}
-.curl.next{left:50%;transform-origin:left center;transform:rotateY(calc(-1 * var(--tt,0deg)))}
-.curl.prev{right:50%;transform-origin:right center;transform:rotateY(var(--tt,0deg))}
-.strip{
-  position:absolute;top:0;height:100%;
-  width:calc(var(--bw,0px) * var(--span) / var(--n));
-  transform-style:preserve-3d;
-}
-.curl.next .strip{transform-origin:left center}
-.curl.prev .strip{transform-origin:right center}
-.curl.next>.strip{left:0}
-.curl.prev>.strip{right:0;left:auto}
-.curl.next .strip .strip{left:100%;transform:rotateY(var(--td,0deg))}
-.curl.prev .strip .strip{right:100%;transform:rotateY(calc(-1 * var(--td,0deg)))}
-.face{
-  position:absolute;top:0;bottom:0;left:0;right:-1.1px;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  background-repeat:no-repeat;background-size:var(--bw,0px) auto;
-}
-.face.back{transform:rotateY(180deg)}
-.face .sh,.face .gl{
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-}
-.strip.edge .face .sh,.strip.edge .face .gl{
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
-  mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-.curl.next .strip.edge .face.front,.curl.prev .strip.edge .face.back{
-  --hf:linear-gradient(90deg,#000 0 22%,transparent 96%);
-}
-.curl.next .strip.edge .face.back,.curl.prev .strip.edge .face.front{
-  --hf:linear-gradient(270deg,#000 0 22%,transparent 96%);
-}
-.face .sh{position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);pointer-events:none}
-.curl.next .face.front .sh,.curl.prev .face.back .sh{
-  background:linear-gradient(90deg,rgba(58,43,20,var(--a1,0)),rgba(58,43,20,var(--a2,0)));
-}
-.curl.next .face.back .sh,.curl.prev .face.front .sh{
-  background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)));
-}
-.face .gl{
-  position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);
-  pointer-events:none;background:#fffaf0;
-  opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20);
-}
-
-/* ---- the loupe: a real magnifier lying on the page.  Pick it up and
-       drag it across the book; it stays where you put it. ---- */
-.loupe{
-  position:absolute;left:0;top:0;
-  width:var(--lr,270px);height:var(--lr,270px);
-  pointer-events:none;z-index:80;opacity:0;
-  transition:opacity .25s ease;
-  will-change:transform;
-}
-.loupe.on{opacity:1}
-.loupe.held .ring{cursor:grabbing}
-.loupe .ring{
-  position:absolute;inset:0;border-radius:50%;
-  pointer-events:auto;cursor:grab;
-  padding:calc(var(--lr,270px) * .058);
-  box-shadow:
-    0 1px 2px rgba(58,44,26,.30),
-    0 10px 18px rgba(58,44,26,.24),
-    0 26px 40px rgba(58,44,26,.20),
-    0 48px 66px rgba(58,44,26,.13);
-}
-/* the bezel is an annulus, so the glass really is see-through */
-.loupe .ring:before{
-  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:linear-gradient(146deg,
-    #fdf7e9 0%,#e6d7b4 14%,#b69d70 32%,#7d6740 50%,
-    #cdbb92 66%,#f4ead3 80%,#9b8459 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.8),
-    inset 0 -2px 3px rgba(70,52,26,.5);
-  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
-  mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
-}
-/* the handle, drawn before the bezel so the ring covers its inner end */
-.loupe .grip{
-  position:absolute;left:50%;top:50%;
-  width:calc(var(--lr,270px) * .74);height:calc(var(--lr,270px) * .125);
-  transform-origin:0 50%;
-  transform:rotate(40deg) translate(calc(var(--lr,270px) * .33),-50%);
-  border-radius:calc(var(--lr,270px) * .06);
-  pointer-events:auto;cursor:grab;
-  background:
-    linear-gradient(180deg,rgba(255,255,255,.46) 0 13%,rgba(255,255,255,0) 44%,
-                    rgba(0,0,0,.26) 100%),
-    linear-gradient(90deg,#d9bd82 0 14%,#a9884e 14% 20%,#6d4c2b 20% 62%,
-                    #5a3d22 62% 92%,#7a563180 92% 100%);
-  box-shadow:0 8px 15px rgba(58,44,26,.26),0 18px 26px rgba(58,44,26,.14);
-}
-.lens{
-  position:relative;display:block;width:100%;height:100%;border-radius:50%;
-  background-repeat:no-repeat;overflow:hidden;
-  box-shadow:
-    inset 0 0 0 1px rgba(52,40,22,.55),
-    inset 0 4px 12px rgba(40,30,14,.28),
-    inset 0 -7px 16px rgba(255,250,240,.14);
-}
-.lens .mag{display:none}
-/* A second copy of the book, sitting beside the glass outside the tilt, and
-   scaled about whichever page point the glass is currently over. */
-.zoomwrap{
-  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;
-  opacity:0;
-}
-.zoominner{position:absolute;inset:0;transform-origin:0 0}
-.lens:before,.lens:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.lens:before{z-index:1}
-.lens:after{z-index:2}
-/* the glass bends and darkens toward its rim, with a faint colour fringe */
-.lens:before{
-  background:radial-gradient(circle at 50% 50%,
-    rgba(0,0,0,0) 54%,rgba(58,44,26,.10) 76%,rgba(46,34,16,.34) 100%);
-  box-shadow:
-    inset 0 0 0 2px rgba(130,162,196,.26),
-    inset 0 0 0 4px rgba(206,158,112,.15);
-}
-/* the dome: one broad specular and a tight crescent opposite it */
-.lens:after{
-  background:
-    radial-gradient(36% 26% at 29% 19%,rgba(255,255,255,.30),rgba(255,255,255,0) 76%),
-    radial-gradient(24% 16% at 74% 86%,rgba(255,255,255,.12),rgba(255,255,255,0) 80%),
-    linear-gradient(150deg,rgba(255,255,255,.06) 0 18%,rgba(255,255,255,0) 42%);
-}
-
-/* ---- controls ---- */
-.sb-tools{
-  display:flex;align-items:center;gap:6px;
-  border:1px solid var(--hairline);border-radius:999px;
-  padding:5px 7px;background:rgba(250,246,238,.62);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-}
-.tool{
-  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
-  border:0;border-radius:50%;background:transparent;color:var(--ink-soft);
-  cursor:pointer;transition:background-color .18s ease,color .18s ease;
-}
-.tool:hover{background:rgba(255,252,244,.9);color:var(--ink)}
-.tool[aria-pressed="true"]{background:rgba(154,106,62,.16);color:var(--earth)}
-.tool:disabled{opacity:.32;cursor:default;background:transparent}
-.tool svg{width:15px;height:15px;display:block}
-.tool-sep{width:1px;height:17px;background:var(--hairline);margin:0 2px}
-.zoom-read{
-  font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
-  min-width:40px;text-align:center;font-variant-numeric:tabular-nums;
-}
-@media (pointer:coarse){.loupe{display:none}}
-
-.sb-zone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:grab;z-index:60;-webkit-tap-highlight-color:transparent}
-.sb-zone:active{cursor:grabbing}
-.sb-prev{left:0;width:50%}
-.sb-next{right:0;width:50%}
-
-.sb-captions{display:grid;justify-items:center}
-.sb-captions>*{grid-area:1/1;margin:0}
-.sb-caption{font-size:13px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-soft);
-  animation:sb-cap-in .5s ease both}
-.sb-caption.live{animation:none}
-@keyframes sb-cap-in{0%{opacity:0}}
-@keyframes sb-cap-out{to{opacity:0}}
-.sb-hint{
-  margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
-  transition:opacity .4s ease;
-}
-.sb-hint.gone{opacity:0}
-.sb-wrap.intro .sb-full img,.sb-wrap.intro .sb-half-img{filter:url(#sb-mblur-1)}
-.sb-wrap.intro.b2 .sb-full img,.sb-wrap.intro.b2 .sb-half-img{filter:url(#sb-mblur-2)}
-.sb-wrap.intro .sb-caption{animation:none}
-.sb-wrap.intro .sb-caption.cap-out{display:none}
-@media (max-width:640px){
-  .hero-kicker{font-size:10.5px;letter-spacing:.16em}
-  .sb-wrap{width:100vw;margin-inline:calc(50% - 50vw)}
-  .sb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:70;padding:12px 6px}
-  .sb-arrow.left{left:2px}
-  .sb-arrow.right{right:2px}
-  .sb-3d{max-width:none}
-  .sb-hint{font-size:9.5px;letter-spacing:.1em;padding:0 16px;text-align:center}
-}
-
-/* ---------------- painted rules + sections ---------------- */
-.rule{
-  display:block;width:min(1080px,86vw);margin:clamp(30px,6vh,64px) auto;
-  height:clamp(26px,4vw,46px);
-  background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/divider.png) center / 100% auto no-repeat;
-  opacity:.5;
-}
-.rule.short{width:min(420px,52vw);opacity:.4}
-.section-label{
-  font-size:11px;letter-spacing:var(--track-caps);text-transform:uppercase;
-  color:var(--ink-faint);margin:0 0 18px;
-}
-.about{
-  position:relative;max-width:1080px;margin:0 auto;
-  padding:0 clamp(20px,5vw,48px);
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,60px);align-items:start;
-}
-.bio{font-size:clamp(17px,1.7vw,20px);line-height:1.74;letter-spacing:.005em;margin:0;font-weight:300;max-width:56ch}
-.bio-link{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(43,39,33,.28);
-  text-underline-offset:4px;transition:text-decoration-color .2s}
-.bio-link:hover{text-decoration-color:var(--ink)}
-.bloom{width:clamp(150px,17vw,260px);opacity:.9;user-select:none;align-self:center}
-@media (max-width:760px){
-  .about{grid-template-columns:1fr}
-  .bloom{width:170px;justify-self:center}
-}
-
-.plates{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-.plate-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hairline)}
-.plate{
-  display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:18px;align-items:baseline;
-  width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--hairline);
-  background:transparent;text-align:left;cursor:pointer;color:inherit;
-  transition:background-color .22s ease,padding-left .22s ease;
-}
-.plate:hover,.plate[aria-current="true"]{background:rgba(255,252,244,.5);padding-left:12px}
-.plate .n{font-size:12px;color:var(--ink-faint);letter-spacing:var(--track-nav)}
-.plate .t{font-family:var(--display);font-size:clamp(19px,2.1vw,26px)}
-.plate .p{font-size:12.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;text-align:right}
-.plate[aria-current="true"] .p{color:var(--earth)}
-
-.foot{font-size:11.5px;letter-spacing:var(--track-caps);text-transform:uppercase;
-  color:var(--ink-faint);text-align:center;padding-bottom:44px}
-</style>
-</head>
-<body>
-<div class="wash" aria-hidden="true"></div>
-<main class="page home">
-
-  <header class="top">
-    <a class="name" href="#">Meng To</a>
-    <nav>
-      <a href="#plates">Journal</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <div class="top-socials">
-        <a href="#" class="icon-btn" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 2.6h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.9-6 6.9H1.1l7.7-8.8L.7 2.6h6.9l4.7 6.3 5.4-6.3Zm-1.2 17.5h1.8L7.6 4.4H5.7l10.8 15.7Z"/></svg></a>
-        <a href="#" class="icon-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.9 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.1 9.3h3.6v11.6H3.1V9.3Zm6 0h3.4v1.6h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.45h-3.6v-5.72c0-1.36-.02-3.12-1.92-3.12-1.92 0-2.22 1.48-2.22 3.02v5.82H9.1V9.3Z"/></svg></a>
-        <a href="#" class="icon-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg></a>
-        <a href="#contact" class="icon-btn" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg></a>
-      </div>
-    </nav>
-  </header>
-
-  <section id="sketchbook" class="hero">
-    <img crossorigin="anonymous" class="botany l" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-left.png" alt="" aria-hidden="true">
-    <img crossorigin="anonymous" class="botany r" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-right.png" alt="" aria-hidden="true">
-
-    <p class="hero-kicker">Designer / Creator / AI Educator / Founder @ Singapore</p>
-
-    <div class="sb-wrap" id="sbWrap">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <filter id="sb-mblur-1"><feGaussianBlur stdDeviation="5 0"/></filter>
-        <filter id="sb-mblur-2"><feGaussianBlur stdDeviation="14 0"/></filter>
-      </svg>
-      <div class="sb-stage" id="sbStage">
-        <button class="sb-arrow left" id="sbLeft" aria-label="previous page">
-          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="11,3 3,22 11,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="sb-3d" id="sb3d">
-          <div class="sb-tilt" id="sbTilt">
-            <div class="sb-cast ambient" aria-hidden="true"></div>
-            <div class="sb-cast contact" aria-hidden="true"></div>
-            <div class="sb-cast hair" aria-hidden="true"></div>
-            <div class="sb-book" id="sbBook"></div>
-          </div>
-          <div class="zoomwrap" id="zoomWrap" aria-hidden="true"><div class="zoominner" id="zoomInner"></div></div>
-          <div class="loupe" id="loupe"><span class="grip"></span><span class="ring"><span class="lens" id="loupeLens"><span class="mag" id="loupeMag"></span></span></span></div>
-        </div>
-        <button class="sb-arrow right" id="sbRight" aria-label="next page">
-          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <div class="sb-captions" id="sbCaptions"></div>
-      <div class="sb-tools" role="group" aria-label="view controls">
-        <button class="tool" id="zOut" aria-label="zoom out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8"/></svg></button>
-        <span class="zoom-read" id="zRead">100%</span>
-        <button class="tool" id="zIn" aria-label="zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/></svg></button>
-        <span class="tool-sep" aria-hidden="true"></span>
-        <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity=".55"/></svg></button>
-      </div>
-      <p class="sb-hint" id="sbHint">Drag the page to turn · Drag the glass across it</p>
-    </div>
-
-    <button class="hero-down" id="heroDown" aria-label="scroll to about">
-      <svg viewBox="0 0 44 22" width="34" height="17" fill="none" aria-hidden="true">
-        <polyline points="3,3 22,11 41,3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="3,11 22,19 41,11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-  </section>
-
-  <div class="rule" aria-hidden="true"></div>
-
-  <section id="about" class="about">
-    <div>
-      <p class="section-label">About</p>
-      <p class="bio">Meng To is a designer, creator, and AI educator based in Singapore. He is the founder of <a class="bio-link" href="#">Design+Code</a>, where for over a decade he has taught designers and developers to build real apps — from Sketch and Xcode through SwiftUI, and now the AI tools that let one person ship what used to take a team. His work lives on the seam between craft and code: teaching designers to build, and builders to see. This sketchbook is the other half of that — the city looked at slowly, in <a class="bio-link" href="#">ink and a little colour</a>: shophouse shutters, hawker tents, the bay at dusk.</p>
-    </div>
-    <img crossorigin="anonymous" class="bloom" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bloom.png" alt="" aria-hidden="true">
-  </section>
-
-  <div class="rule short" aria-hidden="true"></div>
-
-  <section id="plates" class="plates">
-    <p class="section-label">Plates</p>
-    <ol class="plate-list" id="plateList"></ol>
-  </section>
-
-  <div class="rule short" aria-hidden="true"></div>
-  <p class="foot" id="contact">Singapore · Sketchbook · <a href="#" class="bio-link">hello@mengto.com</a></p>
-</main>
-
-<script>
-/* =====================================================================
-   Meng To — sketchbook hero.
-   Spreads are transparent PNGs of an open sketchbook generated with
-   Higgsfield.  The leaf that turns is a real curved surface: a chain of
-   nested strips whose tangent sweeps through an arc, so the page bends
-   the way paper bends instead of pivoting like a flat door.
-   ===================================================================== */
-const Q=new URLSearchParams(location.search);
-const DIR='meng-to-sketchbook/';
-const PAGES=[
-  {file:'marina-bay-sands.png',   title:'Marina Bay Sands',          place:'Bayfront'},
-  {file:'gardens-by-the-bay.png', title:'Gardens by the Bay',        place:'Supertree Grove'},
-  {file:'merlion.png',            title:'The Merlion',               place:'Merlion Park'},
-  {file:'buddha-tooth.png',       title:'Buddha Tooth Relic Temple', place:'Chinatown'},
-  {file:'joo-chiat.png',          title:'Joo Chiat Shophouses',      place:'Katong'},
-  {file:'lau-pa-sat.png',         title:'Lau Pa Sat',                place:'Raffles Quay'},
-  {file:'marina-bay-skyline.png', title:'Marina Bay Skyline',        place:'The Bay'},
-  {file:'singapore-river.png',    title:'Singapore River',           place:'Boat Quay'},
-  {file:'botanic-gardens.png',    title:'Botanic Gardens',           place:'Tanglin'}
-];
-PAGES.forEach(p=>p.url=DIR+p.file);
-const M=PAGES.length, LAND=6;
-
-const wrap=document.getElementById('sbWrap');
-const stage=document.getElementById('sbStage');
-const sb3d=document.getElementById('sb3d');
-const book=document.getElementById('sbBook');
-const capBox=document.getElementById('sbCaptions');
-const hint=document.getElementById('sbHint');
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ------------------------------------------------ the turning leaf */
-const N=18;            /* strips — enough for a smooth curve          */
-const SPAN=0.449;      /* gutter → outer page edge, as a fraction     */
-const BETA=0.60;       /* peak curl of the arc, radians              */
-let idx=0, turn=null;  /* turn = {dir, from, to, t}                   */
-let strips=[];         /* the chain, kept for per-frame lighting       */
-
-function el(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
-function imgEl(i,side){
-  const im=new __threeuiStorageImage();im.className='sb-half-img '+side;
-  im.draggable=false;im.alt='';im.src=PAGES[i].url;return im;
-}
-
-function halfEl(pos,i){
-  const d=el('div','sb-half '+pos);
-  d.appendChild(imgEl(i,pos));
-  d.appendChild(el('div','gutter-shade '+pos));
-  return d;
-}
-/* build the strip chain once per turn; background offsets are pure
-   geometry, so they never need touching again while it animates */
-function buildCurl(dir,from,to){
-  strips=[];
-  const c=el('div','curl '+dir);
-  c.style.setProperty('--n',N);
-  c.style.setProperty('--span',SPAN);
-  let host=c;
-  for(let i=0;i<N;i++){
-    const s=el('div','strip');
-    s.style.setProperty('--i',i);
-    const gut='calc(var(--bw) * 0.5)';
-    const sw='calc(var(--bw) * '+SPAN+' / '+N+')';
-    const A='calc(-1 * ('+gut+' + '+i+' * '+sw+'))';         /* faces the from-page  */
-    const B='calc('+(i+1)+' * '+sw+' - '+gut+')';            /* faces the to-page    */
-    const f=el('div','face front'), b=el('div','face back');
-    const dress=(e,url,px)=>{
-      e.style.backgroundImage='url('+url+')';
-      e.style.backgroundPositionX=px;
-    };
-    dress(f,PAGES[from].url, dir==='next'?A:B);
-    dress(b,PAGES[to].url,   dir==='next'?B:A);
-    f.appendChild(el('div','sh'));f.appendChild(el('div','gl'));
-    b.appendChild(el('div','sh'));b.appendChild(el('div','gl'));
-    s.appendChild(f);s.appendChild(b);
-    if(i===N-1)s.classList.add('edge');
-    host.appendChild(s);host=s;
-    strips.push(s);
-  }
-  return c;
-}
-function applyTurn(t){
-  const th=Math.PI*t;                       /* how far the leaf has swung */
-  const beta=BETA*Math.sin(Math.PI*t);      /* it is flat at both ends    */
-  const D=180/Math.PI;
-  const tt=th+beta, td=2*beta/N;
-  sb3d.style.setProperty('--tt',(tt*D).toFixed(2)+'deg');
-  sb3d.style.setProperty('--td',(td*D).toFixed(3)+'deg');
-  sb3d.style.setProperty('--shade',Math.sin(Math.PI*t).toFixed(3));
-  fadeCaption(t);
-  for(let i=0;i<strips.length;i++){
-    const l1=Math.abs(Math.cos(tt-i*td));        /* facing at this strip's near edge */
-    const l2=Math.abs(Math.cos(tt-(i+1)*td));    /* ...and at its far edge           */
-    const st=strips[i].style;
-    st.setProperty('--lit',l1.toFixed(3));
-    st.setProperty('--a1',((1-l1)*.62).toFixed(3));
-    st.setProperty('--a2',((1-l2)*.62).toFixed(3));
-  }
-}
-function paint(){
-  book.textContent='';
-  if(!turn){
-    const f=el('div','sb-full');
-    const im=new __threeuiStorageImage();im.src=PAGES[idx].url;im.alt=PAGES[idx].title;
-    im.draggable=false;
-    f.appendChild(im);book.appendChild(f);
-    sb3d.style.setProperty('--shade','0');
-  }else{
-    const next=turn.dir==='next';
-    book.appendChild(halfEl('left', next?turn.from:turn.to));
-    book.appendChild(halfEl('right',next?turn.to:turn.from));
-    book.appendChild(buildCurl(turn.dir,turn.from,turn.to));
-    applyTurn(turn.t);
-  }
-  const a=el('button','sb-zone sb-prev'),b=el('button','sb-zone sb-next');
-  a.setAttribute('aria-label','previous page');b.setAttribute('aria-label','next page');
-  book.appendChild(a);book.appendChild(b);
-  layout();
-  caption();
-  marks();
-  if(typeof syncZoomLayer==='function')syncZoomLayer();
-  if(typeof placeLoupe==='function')placeLoupe();
-}
-function caption(){
-  capBox.textContent='';
-  capOut=capIn=null;
-  if(turn){
-    capOut=el('p','sb-caption live');capOut.textContent=PAGES[turn.from].title;capBox.appendChild(capOut);
-    capIn=el('p','sb-caption live');capIn.textContent=PAGES[turn.to].title;capBox.appendChild(capIn);
-    fadeCaption(turn.t);
-  }else{
-    const p=el('p','sb-caption');p.textContent=PAGES[idx].title;capBox.appendChild(p);
-  }
-}
-let capOut=null,capIn=null;
-function fadeCaption(t){
-  if(!capOut||!capIn)return;
-  /* the old title is gone before the new one arrives, so they never
-     sit on top of each other mid-drag */
-  const out=1-Math.max(0,Math.min(1,(t-0.10)/0.28));
-  const inn=Math.max(0,Math.min(1,(t-0.56)/0.30));
-  capOut.style.opacity=out.toFixed(3);
-  capIn.style.opacity=inn.toFixed(3);
-}
-function layout(){
-  sb3d.style.setProperty('--bw',book.clientWidth+'px');
-}
-addEventListener('resize',layout);
-
-/* ------------------------------------------------------ spring loop */
-let spring=null;
-function animateTo(target,onDone,stiff,damp){
-  spring={kind:'spring',v:0,target:target,done:onDone,k:stiff||150,c:damp||22};
-  kick();
-}
-/* the riffle wants a fixed tempo, not a spring settling time */
-function tweenTo(target,dur,onDone){
-  spring={kind:'tween',from:turn?turn.t:0,target:target,dur:dur,e:0,done:onDone};
-  kick();
-}
-let raf=null,last=0;
-function tick(now){
-  raf=null;
-  const dt=Math.min(0.032,(now-last)/1000||0.016);last=now;
-  if(spring&&turn){
-    const s=spring;
-    if(s.kind==='tween'){
-      s.e+=dt;
-      const k=Math.min(1,s.e/s.dur);
-      turn.t=s.from+(s.target-s.from)*k;
-      applyTurn(turn.t);
-      if(k>=1){spring=null;const d=s.done;d&&d();}
-    }else{
-      const x=turn.t-s.target;
-      s.v+= (-s.k*x - s.c*s.v)*dt;
-      turn.t+=s.v*dt;
-      if(Math.abs(turn.t-s.target)<0.002&&Math.abs(s.v)<0.02){
-        turn.t=s.target;spring=null;
-        applyTurn(turn.t);
-        const d=s.done;d&&d();
-      }else applyTurn(turn.t);
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29251d">
+  <meta
+    name="description"
+    content="An earth-toned interactive field library for Codex, Claude Code, and Cursor."
+  >
+  <title>Field Manuals — Tools for Thought</title>
+  <style>
+    :root {
+      --ink: #29251d;
+      --ink-deep: #1d1a15;
+      --ink-soft: #3a382b;
+      --pink: #c3a47b;
+      --pink-bright: #dbc39c;
+      --text: #eee2ca;
+      --muted: #c5b79e;
+      --periwinkle: #b7976c;
+      --sage: #89946f;
+      --clay: #a96346;
+      --moss: #5f684f;
+      --paper: #eadfc7;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+        Baskerville, Georgia, serif;
+      --ease: cubic-bezier(.2, .78, .2, 1);
+      --mx: 0px;
+      --my: 0px;
     }
-  }
-  viewSpring();
-  const lmoved=loupeEase();
-  /* kick() may already have queued the next frame from a done-callback */
-  if((spring||viewActive||lmoved)&&raf===null) raf=requestAnimationFrame(tick);
-}
-function kick(){ if(raf===null){last=performance.now();raf=requestAnimationFrame(tick);} }
 
-/* ------------------------------------------- tilt + zoom of the book */
-const TILT_X=4.5, TILT_Y=7;      /* degrees — deliberately restrained   */
-const ZOOM_MIN=0.9, ZOOM_MAX=1.5;
-const view={rx:0,ry:0,z:1, trx:0,try_:0,tz:1};
-let viewActive=false;
-let lastZ=1;
-function applyView(){
-  sb3d.style.setProperty('--rx',view.rx.toFixed(2)+'deg');
-  sb3d.style.setProperty('--ry',view.ry.toFixed(2)+'deg');
-  sb3d.style.setProperty('--zoom',view.z.toFixed(3));
-  /* the glass stays put, but the page under it has moved */
-  if(view.z!==lastZ){lastZ=view.z;if(typeof placeLoupe==='function')placeLoupe();}
-}
-function viewSpring(){
-  const e=0.14;
-  let moved=false;
-  for(const [k,t] of [['rx','trx'],['ry','try_'],['z','tz']]){
-    const d=view[t]-view[k];
-    if(Math.abs(d)>0.0006){view[k]+=d*e;moved=true;}
-    else view[k]=view[t];
-  }
-  if(moved)applyView();
-  viewActive=moved;
-  return moved;
-}
-function setView(rx,ry,z){
-  view.trx=Math.max(-TILT_X,Math.min(TILT_X,rx));
-  view.try_=Math.max(-TILT_Y,Math.min(TILT_Y,ry));
-  view.tz=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,z));
-  viewActive=true;kick();
-  if(typeof syncZoom==='function')syncZoom();
-}
-/* the book leans toward the cursor — no dragging, and never far */
-function tiltTo(cx,cy){
-  if(drag)return;                       /* hold still while a page is being turned */
-  const r=book.getBoundingClientRect();
-  if(!r.width)return;
-  const nx=Math.max(-1,Math.min(1,(cx-(r.left+r.width/2))/(r.width*0.62)));
-  const ny=Math.max(-1,Math.min(1,(cy-(r.top+r.height/2))/(r.height*0.9)));
-  setView(-ny*TILT_X, nx*TILT_Y, view.tz);
-}
-addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch')return;
-  tiltTo(e.clientX,e.clientY);
-},{passive:true});
-addEventListener('pointerout',e=>{if(!e.relatedTarget)setView(0,0,view.tz)});
-addEventListener('blur',()=>setView(0,0,view.tz));
-/* the wheel belongs to the page — zoom is on the toolbar, or a double click
-   to come back to 100% */
-stage.addEventListener('dblclick',()=>setView(view.trx,view.try_,1));
+    * {
+      box-sizing: border-box;
+    }
 
-/* ------------------------------------------------------- pointer work */
-let drag=null;
-function bookRect(){return book.getBoundingClientRect()}
-function hideHint(){hint.classList.add('gone')}
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--ink);
+    }
 
-stage.addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;
-  e.preventDefault();                     /* no text selection, no image drag */
-  const onBook=e.target.closest('.sb-zone');
-  stage.setPointerCapture(e.pointerId);
-  hideHint();
-  if(!onBook||introOn)return;
-  const r=bookRect();
-  const dir=(e.clientX-r.left)/r.width>0.5?'next':'prev';
-  startTurn(dir,0);
-  drag={dir:dir,x0:e.clientX,w:r.width,moved:0,vel:0,tPrev:performance.now()};
-});
-stage.addEventListener('pointermove',e=>{
-  if(!drag)return;
-  const dx=e.clientX-drag.x0;
-  drag.moved=Math.max(drag.moved,Math.abs(dx));
-  const raw=(drag.dir==='next'? -dx : dx)/(drag.w*0.62);
-  const t=Math.max(0,Math.min(1,raw));
-  const now=performance.now();
-  drag.vel=(t-(turn?turn.t:0))/Math.max(0.001,(now-drag.tPrev)/1000);
-  drag.tPrev=now;
-  if(turn){turn.t=t;applyTurn(t);}
-});
-function endDrag(e){
-  if(!drag)return;
-  const d=drag;drag=null;
-  if(!turn)return;
-  if(d.moved<6){                              /* a tap, not a drag */
-    commit();return;
-  }
-  const go = turn.t>0.42 || d.vel>1.1;
-  if(go)commit(); else cancel();
-}
-stage.addEventListener('dragstart',e=>e.preventDefault());
-stage.addEventListener('selectstart',e=>e.preventDefault());
-stage.addEventListener('pointerup',endDrag);
-stage.addEventListener('pointercancel',endDrag);
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      color: var(--text);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
+      cursor: default;
+    }
 
-/* ------------------------------------------------------ turn control */
-function startTurn(dir,t){
-  spring=null;
-  if(turn){idx=turn.to;turn=null;}      /* settle anything still in flight */
-  if(typeof shoveLoupe==='function')shoveLoupe(dir);
-  const from=idx;
-  turn={dir:dir,from:from,to:dir==='next'?(from+1)%M:(from-1+M)%M,t:t||0};
-  paint();
-}
-function commit(){
-  if(!turn)return;
-  if(REDUCED){idx=turn.to;turn=null;paint();return;}
-  animateTo(1,()=>{idx=turn.to;turn=null;paint();},170,26);
-  kick();
-}
-function cancel(){
-  if(!turn)return;
-  animateTo(0,()=>{turn=null;paint();},150,24);
-  kick();
-}
-function step(dir){
-  if(introOn)endIntro();
-  if(turn){ /* finish whatever is in flight first */ idx=turn.to;turn=null; }
-  startTurn(dir,0);commit();
-}
-function goTo(i){
-  if(introOn)endIntro();
-  if(i===idx)return;
-  if(turn){idx=turn.to;turn=null;}
-  const fwd=(i-idx+M)%M, back=(idx-i+M)%M;
-  if(Math.min(fwd,back)===1){step(fwd===1?'next':'prev');return;}
-  idx=i;paint();
-}
-document.getElementById('sbLeft').onclick=()=>step('prev');
-document.getElementById('sbRight').onclick=()=>step('next');
-addEventListener('keydown',e=>{
-  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  const t=e.target;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
-  e.preventDefault();hideHint();
-  step(e.key==='ArrowRight'?'next':'prev');
-});
-document.getElementById('heroDown').onclick=()=>{
-  document.getElementById('about').scrollIntoView({behavior:'smooth',block:'start'});
-};
+    button,
+    a {
+      font: inherit;
+    }
 
-/* --------------------------------------------------- loupe + controls */
-const loupe=document.getElementById('loupe');
-const lens=document.getElementById('loupeLens');
-const mag=document.getElementById('loupeMag');
-const zRead=document.getElementById('zRead');
-const loupeBtn=document.getElementById('loupeBtn');
-const zInBtn=document.getElementById('zIn'), zOutBtn=document.getElementById('zOut');
-const MAG=2.3;
-const DESK=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#ece7dc';
-let loupeOn=true, lx=null, ly=null, lgrab=null, lTarget=null;
+    button {
+      color: inherit;
+    }
 
-function loupeSize(){return Math.round(Math.max(165,Math.min(262,book.clientWidth*0.235)));}
-/* the loupe's own coordinate space: stage pixels in live mode (it sits
-   outside the book's transform), book pixels otherwise */
-function bookBox(){
-  return {x:0,y:0,w:book.clientWidth,h:book.clientHeight};
-}
-/* park it on the desk at the lower right, half off the book */
-function restLoupe(){
-  const b=bookBox();
-  lx=b.x+b.w*0.88; ly=b.y+b.h*0.855;
-  placeLoupe();
-}
-/* The glass sits above the tilt, in the book's untransformed pixels, so the
-   lean of the page never nudges it.  What the tilt does change is which part
-   of the paper is under the glass, and only the scale matters enough to
-   correct for: the book is drawn about its own centre. */
-const zoomWrap=document.getElementById('zoomWrap');
-const zoomInner=document.getElementById('zoomInner');
-/* mirror whatever the book is currently showing into the magnified copy */
-function syncZoomLayer(){
-  zoomInner.textContent='';
-  for(const c of book.children){
-    if(c.classList.contains('sb-zone'))continue;      /* hit targets need no copy */
-    zoomInner.appendChild(c.cloneNode(true));
-  }
-}
-function placeLoupe(){
-  if(lx===null)return;
-  const B=bookBox(), bw=B.w, bh=B.h;
-  if(!bw)return;
-  const R=loupeSize()/2, bez=R*2*0.058;
-  loupe.style.setProperty('--lr',R*2+'px');
-  loupe.style.transform='translate3d('+(lx-R).toFixed(1)+'px,'+(ly-R).toFixed(1)+'px,0)';
-  if(loupeOn)loupe.classList.add('on');
+    .stage {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 49% 84%, rgba(117, 102, 71, .2), transparent 34%),
+        radial-gradient(circle at 14% 4%, rgba(100, 112, 77, .12), transparent 28%),
+        linear-gradient(180deg, #343025 0%, var(--ink) 48%, #211e18 100%);
+    }
 
-  /* where the paper's edges actually land once the book is scaled */
-  const z=view.z, cx=bw/2, cy=bh/2;
-  const x0=cx+(bw*.051-cx)*z, x1=cx+(bw*.949-cx)*z;
-  const y0=cy+(bh*.218-cy)*z, y1=cy+(bh*.782-cy)*z;
-  /* How far the glass's own centre is inside the paper.  The copy fades out
-     as it wanders off the sheet, so you are left looking through plain
-     glass rather than at a sliver of page on flat desk. */
-  const nx=Math.max(x0,Math.min(lx,x1));
-  const ny=Math.max(y0,Math.min(ly,y1));
-  const inside=(lx>x0&&lx<x1&&ly>y0&&ly<y1)
-    ? Math.min(lx-x0, x1-lx, ly-y0, y1-ly)
-    : -Math.hypot(lx-nx,ly-ny);
-  const k=Math.max(0,Math.min(1,(inside+R*0.30)/(R*0.55)));
+    .stage::after {
+      content: "";
+      position: absolute;
+      z-index: 30;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
 
-  zoomWrap.style.opacity=(loupeOn?k:0).toFixed(3);
-  if(k<=0.002)return;
-  const r=(R-bez).toFixed(1);
-  const mask='radial-gradient(circle '+r+'px at '+lx.toFixed(1)+'px '+ly.toFixed(1)+'px,'
-    +'#000 calc(100% - 1px),transparent 100%)';
-  zoomWrap.style.webkitMaskImage=mask;
-  zoomWrap.style.maskImage=mask;
-  /* the page point beneath the glass, magnified about that same spot so the
-     lens keeps showing MAG times whatever is on screen */
-  const px=cx+(lx-cx)/z, py=cy+(ly-cy)/z, s=MAG*z;
-  zoomInner.style.transform='translate('+(lx-px*s).toFixed(1)+'px,'+(ly-py*s).toFixed(1)+'px) '
-    +'scale('+s.toFixed(4)+')';
-}
-/* the leaf shoves the glass aside as it sweeps past */
-function shoveLoupe(dir){
-  if(!loupeOn||lx===null||lgrab)return;
-  const b=bookBox();
-  /* which page point the glass covers, once the book's scale is undone */
-  const nx=(b.w/2+(lx-b.x-b.w/2)/view.z)/b.w, ny=(b.h/2+(ly-b.y-b.h/2)/view.z)/b.h;
-  if(nx<0.02||nx>0.98||ny<0.17||ny>0.83)return;      /* already clear of the page */
-  lTarget={x:b.x+b.w*(dir==='next'?0.12:0.88), y:b.y+b.h*0.855};
-  kick();
-}
-function loupeEase(){
-  if(!lTarget)return false;
-  if(lgrab){lTarget=null;return false;}
-  const dx=lTarget.x-lx, dy=lTarget.y-ly;
-  if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5){lx=lTarget.x;ly=lTarget.y;lTarget=null;placeLoupe();return false;}
-  lx+=dx*0.17;ly+=dy*0.17;placeLoupe();
-  return true;
-}
-loupe.addEventListener('pointerdown',e=>{
-  if(!loupeOn||e.button!==0)return;
-  e.preventDefault();e.stopPropagation();     /* never starts a page turn */
-  lTarget=null;
-  lgrab={cx:e.clientX,cy:e.clientY,lx0:lx,ly0:ly};
-  loupe.classList.add('held');
-  loupe.setPointerCapture(e.pointerId);
-  hideHint();
-});
-loupe.addEventListener('pointermove',e=>{
-  if(!lgrab)return;
-  const b=bookBox(), R=loupeSize()/2;
-  /* the glass carries none of the book's transform, so the cursor maps 1:1 */
-  lx=Math.max(b.x-R*0.7,Math.min(b.x+b.w+R*0.7, lgrab.lx0+(e.clientX-lgrab.cx)));
-  ly=Math.max(b.y-R*0.7,Math.min(b.y+b.h+R*1.0, lgrab.ly0+(e.clientY-lgrab.cy)));
-  placeLoupe();
-});
-function dropLoupe(){lgrab=null;loupe.classList.remove('held');}
-loupe.addEventListener('pointerup',dropLoupe);
-loupe.addEventListener('pointercancel',dropLoupe);
-loupeBtn.onclick=()=>{
-  loupeOn=!loupeOn;
-  loupeBtn.setAttribute('aria-pressed',String(loupeOn));
-  loupe.classList.toggle('on',loupeOn);
-  if(loupeOn&&lx===null)restLoupe();
-};
-addEventListener('resize',()=>{lx=null;restLoupe();});
+    .topbar {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 26px 3.2vw;
+      pointer-events: none;
+    }
 
-function syncZoom(){
-  zRead.textContent=Math.round(view.tz*100)+'%';
-  zOutBtn.disabled=view.tz<=ZOOM_MIN+0.001;
-  zInBtn.disabled=view.tz>=ZOOM_MAX-0.001;
-}
-zInBtn.onclick=()=>{setView(view.trx,view.try_,view.tz*1.16);hideHint();};
-zOutBtn.onclick=()=>{setView(view.trx,view.try_,view.tz/1.16);hideHint();};
+    .brand {
+      color: var(--pink);
+      font-size: clamp(23px, 2.1vw, 30px);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1;
+      text-decoration: none;
+      pointer-events: auto;
+    }
 
-/* --------------------------------------------------------- the index */
-const plateList=document.getElementById('plateList');
-PAGES.forEach((p,i)=>{
-  const li=el('li');
-  const b=el('button','plate');
-  b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span>'+
-              '<span class="t"></span><span class="p"></span>';
-  b.querySelector('.t').textContent=p.title;
-  b.querySelector('.p').textContent=p.place;
-  b.onclick=()=>{goTo(i);document.getElementById('sketchbook').scrollIntoView({behavior:'smooth',block:'center'});};
-  li.appendChild(b);plateList.appendChild(li);
-});
-function marks(){
-  const cur=turn?turn.to:idx;
-  plateList.querySelectorAll('.plate').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'true':'false'));
-}
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
 
-/* ---------------------------------------------------------- the riffle */
-let riffle=null,riffleAt=0,introOn=false;
-function endIntro(){
-  introOn=false;wrap.classList.remove('intro','b2');
-}
-function riffleStep(){
-  const s=riffle[riffleAt];
-  wrap.classList.toggle('b2',s.bell>0.55);
-  startTurn('next',0);
-  tweenTo(1,s.dur,()=>{
-    idx=turn.to;turn=null;
-    riffleAt++;
-    if(introOn&&riffleAt<riffle.length){paint();riffleStep();}
-    else{endIntro();paint();}
-  });
-}
-function startIntro(){
-  const coarse=matchMedia('(max-width: 640px), (pointer: coarse)').matches;
-  if(coarse||REDUCED||Q.has('nointro')){idx=LAND;paint();return;}
-  const steps=M+LAND;
-  riffle=[];
-  for(let r=0;r<steps;r++){
-    const bell=Math.sin(Math.PI*(r/(steps-1)));
-    riffle.push({bell:bell,dur:0.26-0.19*bell});
-  }
-  riffleAt=0;introOn=true;wrap.classList.add('intro');
-  riffleStep();
-}
+    .icon-button,
+    .ticket-button,
+    .close-button,
+    .pill,
+    .book-card {
+      border: 0;
+      outline: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* ------------------------------------------------------------- boot */
-(async function boot(){
-  idx=Q.has('shot')?(parseInt(Q.get('shot'),10)||0)%M:0;
-  paint();applyView();
-  await Promise.all(PAGES.map(p=>{
-    const im=new __threeuiStorageImage();im.src=p.url;
-    return im.decode?im.decode().catch(()=>{}):new Promise(r=>{im.onload=im.onerror=r});
-  }));
-  if(document.fonts&&document.fonts.ready)await document.fonts.ready.catch(()=>{});
-  syncZoom();restLoupe();
-  document.body.dataset.ready='1';
-  if(Q.has('shot')){
-    if(Q.has('t')){startTurn(Q.get('dir')||'next',parseFloat(Q.get('t')));}
-    return;
-  }
-  setTimeout(startIntro,220);
-})();
-</script>
+    .icon-button,
+    .ticket-button {
+      height: 50px;
+      border: 1px solid rgba(61, 49, 35, .18);
+      background: var(--paper);
+      color: #30291f;
+      box-shadow: 0 8px 26px rgba(28, 22, 14, .13);
+      transition: transform 240ms var(--ease), background-color 240ms ease;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 50px;
+      place-items: center;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .menu-glyph {
+      position: relative;
+      width: 14px;
+      height: 10px;
+    }
+
+    .menu-glyph::before,
+    .menu-glyph::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      width: 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 300ms var(--ease), top 300ms var(--ease);
+    }
+
+    .menu-glyph::before {
+      top: 2px;
+    }
+
+    .menu-glyph::after {
+      top: 7px;
+    }
+
+    [data-menu="open"] .menu-glyph::before {
+      top: 5px;
+      transform: rotate(45deg);
+    }
+
+    [data-menu="open"] .menu-glyph::after {
+      top: 5px;
+      transform: rotate(-45deg);
+    }
+
+    .ticket-button {
+      display: inline-grid;
+      min-width: 138px;
+      padding: 0 25px;
+      place-items: center;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .icon-button:hover,
+    .ticket-button:hover {
+      transform: translateY(-3px);
+      background: #f7edd9;
+    }
+
+    .icon-button:focus-visible,
+    .ticket-button:focus-visible,
+    .close-button:focus-visible,
+    .pill:focus-visible,
+    .menu-link:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+
+    .hero-word {
+      position: absolute;
+      z-index: 1;
+      top: 11.5vh;
+      left: 50%;
+      margin: 0;
+      color: var(--pink);
+      font-size: clamp(184px, 22vw, 325px);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -.085em;
+      line-height: .84;
+      white-space: nowrap;
+      transform: translate3d(calc(-50% + var(--mx) * -.12), calc(var(--my) * -.12), 0);
+      transition: opacity 700ms ease, filter 700ms ease, transform 900ms var(--ease);
+      user-select: none;
+    }
+
+    .gallery {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      perspective: 1400px;
+      transform-style: flat;
+    }
+
+    .book-card {
+      --hover-y: 0px;
+      --local-x: 0px;
+      --local-y: 0px;
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      aspect-ratio: .672 / 1;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transform:
+        translate3d(
+          calc(-50% + var(--local-x)),
+          calc(var(--hover-y) + var(--local-y)),
+          0
+        )
+        rotate(var(--r))
+        rotateY(var(--yaw));
+      transform-style: preserve-3d;
+      transition:
+        left 1100ms var(--ease),
+        top 1100ms var(--ease),
+        width 1100ms var(--ease),
+        opacity 500ms ease,
+        filter 500ms ease,
+        transform 520ms var(--ease);
+      will-change: transform, left, top, width;
+    }
+
+    .book-card[data-book="codex"] {
+      --x: 23.2%;
+      --y: 40.5%;
+      --w: min(30.5vw, 435px);
+      --r: -8deg;
+      --yaw: -7deg;
+      z-index: 1;
+    }
+
+    .book-card[data-book="claude"] {
+      --x: 50%;
+      --y: 32.2%;
+      --w: min(33vw, 470px);
+      --r: .8deg;
+      --yaw: -3deg;
+      z-index: 3;
+    }
+
+    .book-card[data-book="cursor"] {
+      --x: 77%;
+      --y: 42%;
+      --w: min(30.5vw, 435px);
+      --r: 8deg;
+      --yaw: 7deg;
+      z-index: 2;
+    }
+
+    .book-card:hover,
+    .book-card[data-hovered="true"] {
+      --hover-y: -28px;
+      z-index: 8;
+    }
+
+    .book {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 800ms var(--ease);
+    }
+
+    .book-card:hover .book {
+      transform: scale(1.035) rotateX(-1.5deg);
+    }
+
+    .book-back,
+    .page-block,
+    .page-fan,
+    .front-cover,
+    .book-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px 7px 7px 3px;
+    }
+
+    .book-shadow {
+      z-index: -2;
+      inset: 5% -4% -2% 4%;
+      border-radius: 12px;
+      background: rgba(24, 18, 10, .7);
+      filter: blur(22px);
+      opacity: .72;
+      transform: translate3d(18px, 28px, -60px);
+    }
+
+    .book-back {
+      z-index: 0;
+      background: var(--cover-color);
+      box-shadow: 0 18px 30px rgba(24, 18, 10, .4);
+      transform: translate3d(7px, 1px, -26px);
+    }
+
+    .page-block {
+      z-index: 1;
+      inset: 1.7% 1.4% 1.7% 3.8%;
+      overflow: visible;
+      border: 1px solid rgba(84, 68, 45, .25);
+      border-radius: 2px 5px 5px 2px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(105, 86, 58, .14) 0,
+          rgba(105, 86, 58, .14) 1px,
+          transparent 1px,
+          transparent 2.8px
+        ),
+        linear-gradient(90deg, #cfc1a4 0%, #f2e8d2 14%, #e7dac0 87%, #cbb894 100%);
+      box-shadow: 7px 5px 16px rgba(31, 23, 13, .26);
+      transform: translate3d(7px, 1px, -12px);
+      transition: transform 1100ms var(--ease), inset 1100ms var(--ease);
+    }
+
+    .page-block::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      right: 1px;
+      left: 1px;
+      height: 8px;
+      border-radius: 2px 4px 0 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #d9cbae 0,
+          #d9cbae 2px,
+          #f2e7cf 2px,
+          #f2e7cf 5px
+        );
+      transform: skewX(-8deg);
+      transform-origin: bottom left;
+    }
+
+    .page-block::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -7px;
+      width: 8px;
+      height: 100%;
+      border-radius: 0 4px 4px 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #cbb995 0,
+          #cbb995 1px,
+          #eee3cd 1px,
+          #eee3cd 3px
+        );
+      box-shadow: 3px 2px 7px rgba(35, 26, 14, .18);
+      transform: skewY(-2deg);
+      transform-origin: left center;
+    }
+
+    .page-fan {
+      z-index: 2;
+      inset: 2.4% 2% 2.4% 4.3%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .page-fan i {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border: 1px solid rgba(102, 83, 55, .22);
+      border-radius: 2px 5px 5px 2px;
+      background:
+        linear-gradient(90deg, rgba(116, 91, 56, .22), transparent 9%),
+        repeating-linear-gradient(
+          0deg,
+          #f0e6d0 0,
+          #f0e6d0 2px,
+          #e6d8ba 2px,
+          #e6d8ba 3px
+        );
+      box-shadow: 3px 5px 10px rgba(37, 28, 16, .08);
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotateY(0);
+      transform-origin: 1.5% center;
+      transition: opacity 500ms ease, transform 1200ms var(--ease);
+    }
+
+    .front-cover {
+      z-index: 3;
+      overflow: hidden;
+      border: 1px solid rgba(238, 224, 194, .2);
+      background-color: var(--cover-color);
+      background-image: var(--cover);
+      background-position: center;
+      background-size: cover;
+      box-shadow:
+        0 25px 38px rgba(24, 18, 10, .4),
+        inset -12px 0 18px rgba(0, 0, 0, .16),
+        inset 4px 0 9px rgba(255, 255, 255, .12);
+      transform: translate3d(0, 0, 12px);
+      transform-origin: 1.5% center;
+      transform-style: preserve-3d;
+      transition: transform 1200ms var(--ease), box-shadow 600ms ease;
+    }
+
+    .front-cover::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5.5%;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, .35),
+          rgba(255, 255, 255, .08) 35%,
+          rgba(0, 0, 0, .12) 75%,
+          transparent
+        );
+      mix-blend-mode: multiply;
+      opacity: .8;
+    }
+
+    .front-cover::after {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      border: 3px solid rgba(255, 255, 255, .04);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .cover-motion {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 420ms ease;
+      pointer-events: none;
+    }
+
+    .cover-motion[data-ready="true"] {
+      opacity: 1;
+    }
+
+    .cover-copy {
+      position: absolute;
+      z-index: 2;
+      inset: 5.8% 7.5% 5.5%;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      align-content: start;
+      color: var(--cover-ink);
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(241, 226, 196, .24);
+    }
+
+    .cover-kicker {
+      font-size: clamp(8px, .72vw, 11px);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      margin-top: 2.2%;
+      font-size: clamp(35px, 4.3vw, 64px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: .9;
+    }
+
+    .cover-subtitle {
+      margin-top: 3%;
+      font-size: clamp(10px, 1.05vw, 15px);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: .035em;
+    }
+
+    .cover-footer {
+      align-self: end;
+      padding-top: 3%;
+      border-top: 1px solid currentColor;
+      font-size: clamp(7px, .62vw, 9px);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .book-card[data-book="codex"] .cover-copy {
+      --cover-ink: #31291e;
+    }
+
+    .book-card[data-book="claude"] .cover-copy {
+      --cover-ink: #4b281a;
+    }
+
+    .book-card[data-book="cursor"] .cover-copy {
+      --cover-ink: #293024;
+    }
+
+    .open-badge {
+      position: absolute;
+      z-index: 6;
+      top: 47%;
+      left: 50%;
+      display: grid;
+      width: 94px;
+      height: 66px;
+      place-items: center;
+      color: #312a21;
+      background: #efe3ca;
+      clip-path: polygon(
+        3% 22%, 10% 8%, 25% 7%, 38% 1%, 51% 6%, 66% 2%,
+        77% 10%, 92% 11%, 96% 26%, 100% 39%, 95% 52%, 99% 67%,
+        88% 79%, 83% 93%, 68% 94%, 55% 100%, 42% 94%, 27% 98%,
+        17% 88%, 4% 84%, 5% 69%, 0 57%, 5% 43%, 1% 34%
+      );
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: .12em;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.76) rotate(-3deg);
+      transition: opacity 260ms ease, transform 420ms var(--ease), filter 260ms ease;
+      pointer-events: none;
+    }
+
+    .book-card:hover .open-badge,
+    .book-card[data-hovered="true"] .open-badge,
+    .book-card:focus-visible .open-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+    }
+
+    .book-card:focus-visible {
+      outline: 0;
+    }
+
+    .book-card:focus-visible .open-badge {
+      filter:
+        drop-shadow(0 7px 12px rgba(29, 22, 14, .34))
+        drop-shadow(0 0 8px rgba(224, 190, 137, .28));
+    }
+
+    .detail-panel {
+      position: absolute;
+      z-index: 12;
+      top: 14.5%;
+      right: 4.5%;
+      width: min(47.5%, 650px);
+      opacity: 0;
+      transition: opacity 520ms ease 280ms;
+      pointer-events: none;
+    }
+
+    .detail-title {
+      margin: 0 0 24px;
+      color: var(--pink);
+      font-size: clamp(52px, 5.7vw, 82px);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+
+    .detail-description {
+      max-width: 600px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.28vw, 17px);
+      line-height: 1.64;
+    }
+
+    .detail-scroll {
+      max-height: clamp(340px, calc(100svh - 450px), 600px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 22px 76px 0;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0,
+        #000 calc(100% - 76px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000 0,
+        #000 calc(100% - 76px),
+        transparent 100%
+      );
+      scrollbar-color: rgba(198, 139, 140, .76) rgba(73, 66, 49, .35);
+      scrollbar-width: thin;
+    }
+
+    .detail-scroll:focus-visible {
+      border-radius: 8px;
+      outline: 1px solid rgba(231, 184, 185, .7);
+      outline-offset: 8px;
+    }
+
+    .detail-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .detail-scroll::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: rgba(73, 66, 49, .35);
+    }
+
+    .detail-scroll::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: rgba(198, 139, 140, .76);
+    }
+
+    .doc-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(220, 200, 164, .2);
+    }
+
+    .doc-label {
+      margin: 0 0 16px;
+      color: var(--pink);
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .doc-steps {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: guide-step;
+    }
+
+    .doc-steps li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      counter-increment: guide-step;
+    }
+
+    .doc-steps li::before {
+      content: counter(guide-step, decimal-leading-zero);
+      padding-top: 2px;
+      color: rgba(231, 184, 185, .7);
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: .08em;
+    }
+
+    .doc-step-copy {
+      display: grid;
+      gap: 4px;
+    }
+
+    .doc-step-copy strong {
+      color: #e8dcc4;
+      font-size: 15px;
+      font-style: italic;
+      font-weight: 650;
+    }
+
+    .doc-step-copy span,
+    .doc-review {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .prompt-block {
+      padding: 17px 18px;
+      border: 1px solid rgba(220, 200, 164, .2);
+      border-radius: 12px;
+      background: rgba(52, 48, 37, .62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+    }
+
+    .prompt-block code {
+      color: #e8dcc4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+    }
+
+    .doc-review {
+      margin: 0;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: max-content 1px max-content 1fr;
+      align-items: center;
+      gap: clamp(16px, 2vw, 27px);
+      margin-top: 22px;
+      color: var(--pink);
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+      font-size: 24px;
+      letter-spacing: .02em;
+      line-height: 1;
+    }
+
+    .stars .dim {
+      color: #665f4d;
+    }
+
+    .meta-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(220, 200, 164, .28);
+    }
+
+    .review-source,
+    .year {
+      color: #bcae92;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 650;
+    }
+
+    .year {
+      justify-self: end;
+    }
+
+    .detail-rule {
+      height: 1px;
+      margin: 10px 0 22px;
+      border: 0;
+      background: rgba(220, 200, 164, .24);
+    }
+
+    .bottom-dock {
+      position: fixed;
+      z-index: 24;
+      right: 4.5%;
+      bottom: 28px;
+      width: min(47.5%, 650px);
+    }
+
+    .bottom-dock .meta-row {
+      margin: 0 10px;
+    }
+
+    .bottom-dock .detail-rule {
+      margin: 10px 8px 14px;
+    }
+
+    .action-rail {
+      --action-inset: 8px;
+      display: flex;
+      align-items: center;
+      gap: var(--action-inset);
+      width: 100%;
+      padding: var(--action-inset);
+      border: 1px solid rgba(238, 226, 202, .07);
+      border-radius: 32px;
+      background: rgba(64, 58, 43, .88);
+      box-shadow: 0 16px 32px rgba(26, 20, 12, .2);
+      backdrop-filter: blur(12px);
+    }
+
+    .pill {
+      display: inline-flex;
+      flex: 1 1 0;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 58px;
+      padding: 0 18px;
+      border-radius: 24px;
+      background: var(--periwinkle);
+      color: #2e261d;
+      cursor: pointer;
+      font-size: 15px;
+      font-style: italic;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 220ms var(--ease), filter 220ms ease, background 220ms ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .pill.language {
+      gap: 10px;
+      background: var(--paper);
+    }
+
+    .pill.language svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .pill.icon-only {
+      flex: 0 0 58px;
+      width: 58px;
+      min-width: 58px;
+      padding: 0;
+      background: #565d45;
+      color: #f1e6cf;
+    }
+
+    .pill.icon-only svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      transition: fill 220ms ease;
+    }
+
+    .pill.icon-only[aria-pressed="true"] svg {
+      fill: var(--pink);
+      stroke: var(--pink);
+    }
+
+    .close-button {
+      position: absolute;
+      z-index: 52;
+      top: 30px;
+      left: 50%;
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 50%;
+      background: rgba(42, 37, 28, .28);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: 27px;
+      font-weight: 200;
+      opacity: 0;
+      transform: translate3d(-50%, -18px, 0) rotate(-45deg);
+      transition: opacity 400ms ease, transform 620ms var(--ease), background 220ms ease;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .close-button:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .blossom-field {
+      position: absolute;
+      z-index: 9;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 700ms ease 250ms;
+      pointer-events: none;
+    }
+
+    .blossom {
+      --blossom-size: 26px;
+      position: absolute;
+      top: -12vh;
+      left: var(--blossom-x);
+      width: var(--blossom-size);
+      height: var(--blossom-size);
+      opacity: .92;
+      transform-style: preserve-3d;
+      animation: blossomFall var(--blossom-duration) linear var(--blossom-delay) infinite;
+    }
+
+    .blossom i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 42%;
+      height: 60%;
+      border-radius: 72% 72% 58% 58%;
+      background:
+        radial-gradient(circle at 50% 82%, rgba(187, 103, 108, .9) 0 10%, transparent 11%),
+        linear-gradient(180deg, #f5d8d3 0%, #e6aaa9 74%, #c78184 100%);
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .42);
+      transform-origin: 50% 100%;
+    }
+
+    .blossom i:nth-child(1) {
+      transform: translate(-50%, -100%) rotate(0deg);
+    }
+
+    .blossom i:nth-child(2) {
+      transform: translate(-50%, -100%) rotate(72deg);
+    }
+
+    .blossom i:nth-child(3) {
+      transform: translate(-50%, -100%) rotate(144deg);
+    }
+
+    .blossom i:nth-child(4) {
+      transform: translate(-50%, -100%) rotate(216deg);
+    }
+
+    .blossom i:nth-child(5) {
+      transform: translate(-50%, -100%) rotate(288deg);
+    }
+
+    .blossom::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18%;
+      height: 18%;
+      border-radius: 50%;
+      background: #d9b46f;
+      box-shadow: 0 0 0 2px rgba(107, 70, 51, .18);
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes blossomFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotateX(18deg) rotateZ(var(--blossom-r));
+      }
+      32% {
+        transform: translate3d(36px, 34vh, 0) rotateX(154deg) rotateZ(calc(var(--blossom-r) + 126deg));
+      }
+      68% {
+        transform: translate3d(-30px, 78vh, 0) rotateX(284deg) rotateZ(calc(var(--blossom-r) + 272deg));
+      }
+      100% {
+        transform: translate3d(20px, 122vh, 0) rotateX(430deg) rotateZ(calc(var(--blossom-r) + 430deg));
+      }
+    }
+
+    .menu-layer {
+      position: fixed;
+      z-index: 40;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 47%, rgba(111, 91, 61, .22), transparent 42%),
+        rgba(30, 27, 21, .95);
+      opacity: 0;
+      transition: opacity 460ms ease;
+      pointer-events: none;
+      backdrop-filter: blur(18px);
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-link {
+      display: inline-block;
+      color: var(--pink);
+      font-size: clamp(56px, 7.5vw, 108px);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.05;
+      text-decoration: none;
+      transform: translateY(24px);
+      transition: color 200ms ease, transform 500ms var(--ease);
+    }
+
+    .menu-link:hover {
+      color: #fff;
+    }
+
+    [data-menu="open"] .menu-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    [data-menu="open"] .menu-link {
+      transform: translateY(0);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 80;
+      bottom: 22px;
+      left: 50%;
+      max-width: calc(100vw - 32px);
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      background: rgba(36, 32, 25, .88);
+      color: var(--paper);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .22);
+      font-size: 13px;
+      font-weight: 650;
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      transition: opacity 250ms ease, transform 350ms var(--ease);
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+    }
+
+    .toast[data-show="true"] {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    [data-mode="detail"] .hero-word {
+      opacity: 0;
+      filter: blur(16px);
+      transform: translate3d(-50%, -34px, 0) scale(.9);
+    }
+
+    [data-mode="detail"] .book-card:not(.selected) {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translate3d(-50%, 60vh, -200px) rotate(var(--r)) scale(.8);
+      pointer-events: none;
+    }
+
+    [data-mode="detail"] .book-card.selected {
+      --hover-y: 0px;
+      --local-x: 0px;
+      --local-y: 0px;
+      --detail-yaw: -5deg;
+      --detail-pitch: 0deg;
+      left: 27%;
+      top: 50%;
+      width: min(30vw, 415px);
+      z-index: 14;
+      cursor: default;
+      transform: translate3d(-50%, -50%, 0) rotate(-3deg);
+      pointer-events: none;
+    }
+
+    [data-mode="detail"] .book-card.selected .book {
+      transform: scale(1.02) rotateX(var(--detail-pitch)) rotateY(var(--detail-yaw));
+      transition-duration: 170ms;
+      transition-timing-function: cubic-bezier(.2, .78, .2, 1);
+    }
+
+    [data-mode="detail"] .book-card.selected .front-cover {
+      box-shadow:
+        25px 26px 44px rgba(29, 21, 11, .34),
+        inset -12px 0 18px rgba(0, 0, 0, .13),
+        inset 4px 0 9px rgba(255, 255, 255, .1);
+      transform: translate3d(0, 0, 18px) rotateY(-29deg);
+    }
+
+    [data-mode="detail"] .book-card.selected .page-block {
+      inset: 1.9% 1.5% 1.9% 4.4%;
+      transform: translate3d(6px, 1px, -11px);
+    }
+
+    [data-mode="detail"] .book-card.selected .page-fan i {
+      opacity: 1;
+    }
+
+    [data-mode="detail"] .book-card.selected .page-fan i:nth-child(1) {
+      transform: translate3d(0, 0, 10px) rotateY(-4deg);
+    }
+
+    [data-mode="detail"] .book-card.selected .page-fan i:nth-child(2) {
+      transform: translate3d(0, 0, 11px) rotateY(-8deg);
+    }
+
+    [data-mode="detail"] .book-card.selected .page-fan i:nth-child(3) {
+      transform: translate3d(0, 0, 12px) rotateY(-12deg);
+    }
+
+    [data-mode="detail"] .book-card.selected .page-fan i:nth-child(4) {
+      transform: translate3d(0, 0, 13px) rotateY(-16deg);
+    }
+
+    [data-mode="detail"] .book-card.selected .open-badge {
+      opacity: 0;
+    }
+
+    [data-mode="detail"] .detail-panel {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    [data-mode="gallery"] .detail-panel {
+      transition-duration: 160ms;
+      transition-delay: 0ms;
+    }
+
+    [data-mode="detail"] .close-button {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) rotate(0);
+      pointer-events: auto;
+    }
+
+    [data-mode="detail"] .blossom-field {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .stage {
+        min-height: 100svh;
+        overflow: hidden;
+      }
+
+      .topbar {
+        padding: 20px;
+      }
+
+      .icon-button,
+      .ticket-button {
+        height: 44px;
+      }
+
+      .icon-button {
+        width: 44px;
+      }
+
+      .ticket-button {
+        min-width: auto;
+        padding: 0 18px;
+      }
+
+      .hero-word {
+        top: 17vh;
+        font-size: clamp(128px, 28vw, 230px);
+      }
+
+      .book-card[data-book="codex"] {
+        --x: 14%;
+        --y: 41%;
+        --w: min(49vw, 360px);
+      }
+
+      .book-card[data-book="claude"] {
+        --x: 50%;
+        --y: 35%;
+        --w: min(54vw, 395px);
+      }
+
+      .book-card[data-book="cursor"] {
+        --x: 87%;
+        --y: 42%;
+        --w: min(49vw, 360px);
+      }
+
+      [data-mode="detail"] .stage {
+        min-height: calc(100svh + 760px);
+        overflow-y: auto;
+      }
+
+      [data-mode="detail"] .book-card.selected {
+        left: 50%;
+        top: 50svh;
+        width: min(58vw, 340px);
+      }
+
+      .detail-panel {
+        top: calc(100svh + 48px);
+        right: 7%;
+        left: 7%;
+        width: auto;
+        padding-bottom: 130px;
+      }
+
+      .detail-scroll {
+        max-height: min(500px, calc(100svh - 310px));
+      }
+
+      .detail-title {
+        font-size: clamp(48px, 10vw, 70px);
+      }
+
+      .bottom-dock {
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+        width: auto;
+      }
+
+      .action-rail {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .action-rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pill {
+        min-width: 132px;
+      }
+
+      .pill.icon-only {
+        min-width: 58px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand {
+        font-size: 22px;
+      }
+
+      .ticket-button {
+        display: none;
+      }
+
+      .hero-word {
+        top: 22vh;
+        font-size: 38vw;
+      }
+
+      .book-card[data-book="codex"] {
+        --x: 4%;
+        --y: 45%;
+        --w: 66vw;
+      }
+
+      .book-card[data-book="claude"] {
+        --x: 50%;
+        --y: 40%;
+        --w: 72vw;
+      }
+
+      .book-card[data-book="cursor"] {
+        --x: 96%;
+        --y: 46%;
+        --w: 66vw;
+      }
+
+      [data-mode="detail"] .stage {
+        min-height: calc(100svh + 760px);
+      }
+
+      [data-mode="detail"] .book-card.selected {
+        width: min(67vw, 315px);
+      }
+
+      .detail-panel {
+        right: 20px;
+        left: 20px;
+      }
+
+      .detail-scroll {
+        padding-right: 14px;
+      }
+
+      .pill {
+        min-width: 0;
+        min-height: 54px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      .pill.language svg {
+        display: none;
+      }
+
+      .pill.icon-only {
+        flex-basis: 54px;
+        width: 54px;
+        min-width: 54px;
+      }
+
+      .meta-row {
+        grid-template-columns: max-content 1px 1fr;
+      }
+
+      .year {
+        display: none;
+      }
+
+      .close-button {
+        top: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-motion {
+        display: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-mode="gallery" data-menu="closed">
+  <main class="stage" aria-label="Interactive AI coding field library">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Field Manuals home">Field Manuals</a>
+      <div class="nav-actions">
+        <button class="icon-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="menu-glyph" aria-hidden="true"></span>
+        </button>
+        <button class="ticket-button" type="button" data-toast="The collection is complete.">The Collection</button>
+      </div>
+    </header>
+
+    <h1 class="hero-word" aria-hidden="true">Agents</h1>
+
+    <section class="gallery" aria-label="AI coding field manuals">
+      <button
+        class="book-card"
+        type="button"
+        data-book="codex"
+        aria-label="Open Codex details"
+        style="
+          --cover-color: #363126;
+          --cover: url('https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/eafc13621b9605d30356b7d4396072b2593a46e0c47c96d17ba60ca03d98f925.jpg');
+        "
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <video class="cover-motion" autoplay muted loop playsinline preload="metadata">
+              <source src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6b3318cc6a7da610e3a55369131b20a2419cda826d558da09da284f09582956d.mp4" type="video/mp4">
+            </video>
+            <span class="cover-copy">
+              <span class="cover-kicker">Field Manual · I</span>
+              <span class="cover-title">Codex</span>
+              <span class="cover-subtitle">The Agentic Engineer</span>
+              <span></span>
+              <span class="cover-footer">Systems · Tools · Taste</span>
+            </span>
+          </span>
+          <span class="open-badge">Read</span>
+        </span>
+      </button>
+
+      <button
+        class="book-card"
+        type="button"
+        data-book="claude"
+        aria-label="Open Claude Code details"
+        style="
+          --cover-color: #945a3e;
+          --cover: url('https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/99df6a45ad1f9dd7e47b65c064df0ae58c7c22069fadd9aa896754c3bad27123.jpg');
+        "
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <video class="cover-motion" autoplay muted loop playsinline preload="metadata">
+              <source src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/76a7b0b20e4992f91bb5febf2fa8edd2d33fd4b7bb0cda5f8ae0fffdff9d5a7e.mp4" type="video/mp4">
+            </video>
+            <span class="cover-copy">
+              <span class="cover-kicker">Field Manual · II</span>
+              <span class="cover-title">Claude<br>Code</span>
+              <span class="cover-subtitle">The Quiet Terminal</span>
+              <span></span>
+              <span class="cover-footer">Context · Craft · Care</span>
+            </span>
+          </span>
+          <span class="open-badge">Read</span>
+        </span>
+      </button>
+
+      <button
+        class="book-card"
+        type="button"
+        data-book="cursor"
+        aria-label="Open Cursor details"
+        style="
+          --cover-color: #566044;
+          --cover: url('https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/5f73c2c9094bbeef04fdc241909a4672235142882112ec15c6d130f89bf5fd16.jpg');
+        "
+      >
+        <span class="book" aria-hidden="true">
+          <span class="book-shadow"></span>
+          <span class="book-back"></span>
+          <span class="page-block"></span>
+          <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+          <span class="front-cover">
+            <video class="cover-motion" autoplay muted loop playsinline preload="metadata">
+              <source src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/aabcdc51e4d9f6c4cbf6656bbd3447d6b50814507395f9e5bd0efecd7c1b22b3.mp4" type="video/mp4">
+            </video>
+            <span class="cover-copy">
+              <span class="cover-kicker">Field Manual · III</span>
+              <span class="cover-title">Cursor</span>
+              <span class="cover-subtitle">The Augmented Editor</span>
+              <span></span>
+              <span class="cover-footer">Select · Predict · Refine</span>
+            </span>
+          </span>
+          <span class="open-badge">Read</span>
+        </span>
+      </button>
+    </section>
+
+    <section class="detail-panel" id="detailPanel" aria-live="polite" aria-hidden="true" inert>
+      <h2 class="detail-title" id="detailTitle">Claude Code</h2>
+      <div class="detail-scroll" id="detailScroll" tabindex="0" aria-label="Getting started guide">
+        <p class="detail-description" id="detailDescription"></p>
+        <section class="doc-section" aria-labelledby="gettingStartedLabel">
+          <p class="doc-label" id="gettingStartedLabel">Getting started</p>
+          <ol class="doc-steps" id="detailSteps"></ol>
+        </section>
+        <section class="doc-section" aria-labelledby="firstPromptLabel">
+          <p class="doc-label" id="firstPromptLabel">Your first prompt</p>
+          <div class="prompt-block"><code id="detailPrompt"></code></div>
+        </section>
+        <section class="doc-section" aria-labelledby="reviewLabel">
+          <p class="doc-label" id="reviewLabel">Before you ship</p>
+          <p class="doc-review" id="detailReview"></p>
+        </section>
+      </div>
+      <div class="bottom-dock">
+        <div class="meta-row" aria-label="Field edition and publication year">
+          <div class="stars" aria-label="Field edition">
+            <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span class="dim">◇</span>
+          </div>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="review-source">Field Notes</span>
+          <span class="year" id="detailYear">2026</span>
+        </div>
+        <hr class="detail-rule">
+        <div class="action-rail" aria-label="Field manual actions">
+          <button class="pill language" type="button" data-toast="Field edition · 2026">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M3 12h18M12 3c2.2 2.4 3.3 5.4 3.3 9S14.2 18.6 12 21c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            Field Edition
+          </button>
+          <button class="pill" type="button" data-toast="Notes opened.">Read Notes</button>
+          <button class="pill" type="button" data-toast="Guide opened.">View Guide</button>
+          <button class="pill icon-only" id="saveButton" type="button" aria-label="Save book" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.8 4.2h10.4v15.6L12 16.6l-5.2 3.2V4.2Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <button class="close-button" id="closeButton" type="button" aria-label="Close detail view" tabindex="-1">×</button>
+
+    <div class="blossom-field" aria-hidden="true">
+      <span class="blossom" style="--blossom-x: 4%; --blossom-size: 30px; --blossom-r: 18deg; --blossom-duration: 10s; --blossom-delay: -4s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 16%; --blossom-size: 19px; --blossom-r: 74deg; --blossom-duration: 8.5s; --blossom-delay: -1s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 31%; --blossom-size: 25px; --blossom-r: -20deg; --blossom-duration: 11s; --blossom-delay: -7s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 44%; --blossom-size: 17px; --blossom-r: 48deg; --blossom-duration: 9.5s; --blossom-delay: -5s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 58%; --blossom-size: 28px; --blossom-r: 12deg; --blossom-duration: 12s; --blossom-delay: -8s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 69%; --blossom-size: 20px; --blossom-r: 92deg; --blossom-duration: 9s; --blossom-delay: -3s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 79%; --blossom-size: 32px; --blossom-r: 32deg; --blossom-duration: 11.5s; --blossom-delay: -6s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 89%; --blossom-size: 22px; --blossom-r: -14deg; --blossom-duration: 10.5s; --blossom-delay: -9s;"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="blossom" style="--blossom-x: 96%; --blossom-size: 16px; --blossom-r: 56deg; --blossom-duration: 8s; --blossom-delay: -2s;"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+
+    <nav class="menu-layer" id="menuLayer" aria-label="Site menu" inert>
+      <ul class="menu-list">
+        <li><a class="menu-link" href="#" data-menu-close>Volumes</a></li>
+        <li><a class="menu-link" href="#notes" data-menu-close data-toast="Field notes are coming soon.">Notes</a></li>
+        <li><a class="menu-link" href="#index" data-menu-close data-toast="An index of tools for thought.">Index</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const books = {
+        codex: {
+          title: "Codex",
+          year: "2026",
+          description:
+            "Codex is an agentic coding workspace built to move from a clear intent to a verified change. It reads the repository, edits across files, runs the tools, and stays with the work until the result is ready to review.",
+          steps: [
+            {
+              title: "Open a real repository",
+              body: "Begin in the project you want to change, with its local instructions and existing work intact."
+            },
+            {
+              title: "Describe the outcome",
+              body: "State the behavior you want, the constraints that matter, and what a convincing verification looks like."
+            },
+            {
+              title: "Let it inspect first",
+              body: "Give Codex room to trace the relevant files, commands, and tests before it edits."
+            },
+            {
+              title: "Review the proof",
+              body: "Read the diff and compare the reported checks with the change that was actually made."
+            }
+          ],
+          prompt:
+            "Review this repository, identify the smallest safe change that solves [goal], implement it, run the relevant checks, and summarize the evidence.",
+          review:
+            "Confirm that unrelated files were preserved, the diff matches your intent, and every reported check is relevant to the change."
+        },
+        claude: {
+          title: "Claude Code",
+          year: "2026",
+          description:
+            "Claude Code brings deliberate reasoning into the terminal. It follows context across a codebase, works carefully with files and tools, and turns complex implementation work into a calm, inspectable conversation.",
+          steps: [
+            {
+              title: "Start at the project root",
+              body: "Launch the session where the repository instructions, scripts, and source tree can all be discovered."
+            },
+            {
+              title: "Point to the code path",
+              body: "Name the feature, file, error, or user journey that should anchor the investigation."
+            },
+            {
+              title: "Plan broad work",
+              body: "For a larger change, ask for an inspectable plan before authorizing implementation."
+            },
+            {
+              title: "Keep the loop visible",
+              body: "Watch the files, tool output, and assumptions as the conversation moves from diagnosis to verification."
+            }
+          ],
+          prompt:
+            "Map the code path behind [feature], explain the current behavior, then implement the smallest safe change and verify it.",
+          review:
+            "Check the assumptions, tool output, edited files, and whether the final explanation accurately describes the code."
+        },
+        cursor: {
+          title: "Cursor",
+          year: "2026",
+          description:
+            "Cursor places AI inside the editor itself, close to the code and the act of selection. It predicts the next change, reshapes whole files, and keeps the creative loop moving from prompt to production.",
+          steps: [
+            {
+              title: "Open the working file",
+              body: "Keep the implementation and its neighboring types, tests, or styles visible in the editor."
+            },
+            {
+              title: "Select useful context",
+              body: "Highlight the smallest region that expresses the problem without hiding important dependencies."
+            },
+            {
+              title: "State the invariant",
+              body: "Tell Cursor what must not change: behavior, public APIs, performance, accessibility, or visual rhythm."
+            },
+            {
+              title: "Apply in small passes",
+              body: "Review each suggestion before accepting it, then run the checks closest to the edited code."
+            }
+          ],
+          prompt:
+            "Refactor this component for clarity without changing behavior. Preserve its public API and update the relevant tests.",
+          review:
+            "Inspect every suggested edit, run the affected tests, and reject any change that weakens the invariant."
+        }
+      };
+
+      const body = document.body;
+      const stage = document.querySelector(".stage");
+      const cards = [...document.querySelectorAll(".book-card")];
+      const detailPanel = document.querySelector("#detailPanel");
+      const detailTitle = document.querySelector("#detailTitle");
+      const detailScroll = document.querySelector("#detailScroll");
+      const detailDescription = document.querySelector("#detailDescription");
+      const detailSteps = document.querySelector("#detailSteps");
+      const detailPrompt = document.querySelector("#detailPrompt");
+      const detailReview = document.querySelector("#detailReview");
+      const detailYear = document.querySelector("#detailYear");
+      const closeButton = document.querySelector("#closeButton");
+      const menuButton = document.querySelector("#menuButton");
+      const menuLayer = document.querySelector("#menuLayer");
+      const saveButton = document.querySelector("#saveButton");
+      const toast = document.querySelector("#toast");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const coverVideos = [...document.querySelectorAll(".cover-motion")];
+      let selectedCard = null;
+      let toastTimer = 0;
+      let frame = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      let pointerClientX = -10000;
+      let pointerClientY = -10000;
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.dataset.show = "true";
+        toastTimer = window.setTimeout(() => {
+          toast.dataset.show = "false";
+        }, 1800);
+      }
+
+      function syncCoverMotion() {
+        coverVideos.forEach((video) => {
+          const card = video.closest(".book-card");
+          const isVisibleBook =
+            body.dataset.mode === "gallery" ||
+            (body.dataset.mode === "detail" && card === selectedCard);
+          const shouldPlay =
+            !reducedMotion.matches &&
+            !document.hidden &&
+            isVisibleBook;
+
+          if (!shouldPlay) {
+            video.pause();
+            return;
+          }
+
+          const playRequest = video.play();
+          if (playRequest) playRequest.catch(() => {});
+        });
+      }
+
+      function updateParallax() {
+        frame = 0;
+        if (reducedMotion.matches) return;
+
+        if (body.dataset.mode === "detail" && selectedCard) {
+          const bounds = selectedCard.getBoundingClientRect();
+          const bookCenterX = bounds.left + bounds.width / 2;
+          const bookCenterY = bounds.top + bounds.height / 2;
+          const isPointerInViewport =
+            pointerClientX >= 0 &&
+            pointerClientX <= window.innerWidth &&
+            pointerClientY >= 0 &&
+            pointerClientY <= window.innerHeight;
+          const horizontalReach = pointerClientX < bookCenterX
+            ? Math.max(bookCenterX, 1)
+            : Math.max(window.innerWidth - bookCenterX, 1);
+          const verticalReach = pointerClientY < bookCenterY
+            ? Math.max(bookCenterY, 1)
+            : Math.max(window.innerHeight - bookCenterY, 1);
+          const viewportX = isPointerInViewport
+            ? Math.max(-1, Math.min(1, (pointerClientX - bookCenterX) / horizontalReach))
+            : -5 / 16;
+          const viewportY = isPointerInViewport
+            ? Math.max(-1, Math.min(1, (pointerClientY - bookCenterY) / verticalReach))
+            : 0;
+          selectedCard.style.setProperty("--detail-yaw", `${viewportX * 16}deg`);
+          selectedCard.style.setProperty("--detail-pitch", `${viewportY * -10}deg`);
+          selectedCard.dataset.orbiting = String(isPointerInViewport);
+          return;
+        }
+
+        if (body.dataset.mode !== "gallery") return;
+
+        document.documentElement.style.setProperty("--mx", `${pointerX * 11}px`);
+        document.documentElement.style.setProperty("--my", `${pointerY * 8}px`);
+
+        cards.forEach((card, index) => {
+          const depth = index === 1 ? 1 : .58;
+          card.style.setProperty("--local-x", `${pointerX * 15 * depth}px`);
+          card.style.setProperty("--local-y", `${pointerY * 9 * depth}px`);
+        });
+      }
+
+      function selectBook(card) {
+        if (body.dataset.mode === "detail") return;
+        const data = books[card.dataset.book];
+        if (!data) return;
+
+        selectedCard = card;
+        selectedCard.style.setProperty("--detail-yaw", "-5deg");
+        selectedCard.style.setProperty("--detail-pitch", "0deg");
+        selectedCard.dataset.orbiting = "false";
+        detailTitle.textContent = data.title;
+        detailDescription.textContent = data.description;
+        detailSteps.replaceChildren(...data.steps.map((step) => {
+          const item = document.createElement("li");
+          const copy = document.createElement("span");
+          const title = document.createElement("strong");
+          const bodyCopy = document.createElement("span");
+          copy.className = "doc-step-copy";
+          title.textContent = step.title;
+          bodyCopy.textContent = step.body;
+          copy.append(title, bodyCopy);
+          item.append(copy);
+          return item;
+        }));
+        detailPrompt.textContent = data.prompt;
+        detailReview.textContent = data.review;
+        detailScroll.scrollTop = 0;
+        detailYear.textContent = data.year;
+        cards.forEach((item) => item.classList.toggle("selected", item === card));
+        cards.forEach((item) => { item.tabIndex = -1; });
+        body.dataset.mode = "detail";
+        syncCoverMotion();
+        detailPanel.setAttribute("aria-hidden", "false");
+        detailPanel.inert = false;
+        closeButton.tabIndex = 0;
+        saveButton.setAttribute("aria-pressed", "false");
+        window.setTimeout(() => {
+          closeButton.focus({ preventScroll: true });
+          if (window.innerWidth > 900) stage.scrollTop = 0;
+        }, reducedMotion.matches ? 0 : 700);
+      }
+
+      function closeDetail() {
+        if (body.dataset.mode !== "detail") return;
+        body.dataset.mode = "gallery";
+        syncCoverMotion();
+        detailPanel.setAttribute("aria-hidden", "true");
+        detailPanel.inert = true;
+        closeButton.tabIndex = -1;
+        const lastCard = selectedCard;
+        lastCard?.style.setProperty("--detail-yaw", "-5deg");
+        lastCard?.style.setProperty("--detail-pitch", "0deg");
+        if (lastCard) lastCard.dataset.orbiting = "false";
+        window.setTimeout(() => {
+          cards.forEach((card) => card.classList.remove("selected"));
+          cards.forEach((card) => { card.tabIndex = 0; });
+          selectedCard = null;
+          lastCard?.focus({ preventScroll: true });
+          if (window.innerWidth > 900) stage.scrollTop = 0;
+        }, reducedMotion.matches ? 0 : 700);
+      }
+
+      function toggleMenu(force) {
+        const willOpen = typeof force === "boolean"
+          ? force
+          : body.dataset.menu !== "open";
+        body.dataset.menu = willOpen ? "open" : "closed";
+        menuLayer.inert = !willOpen;
+        menuButton.setAttribute("aria-expanded", String(willOpen));
+        menuButton.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => selectBook(card));
+        card.addEventListener("pointerenter", () => card.dataset.hovered = "true");
+        card.addEventListener("pointerleave", () => card.dataset.hovered = "false");
+      });
+
+      coverVideos.forEach((video) => {
+        const revealVideo = () => { video.dataset.ready = "true"; };
+        if (video.readyState >= 2) {
+          revealVideo();
+        } else {
+          video.addEventListener("loadeddata", revealVideo, { once: true });
+        }
+      });
+
+      document.addEventListener("visibilitychange", syncCoverMotion);
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener("change", syncCoverMotion);
+      } else {
+        reducedMotion.addListener(syncCoverMotion);
+      }
+      syncCoverMotion();
+
+      window.addEventListener("pointermove", (event) => {
+        pointerX = event.clientX / window.innerWidth - .5;
+        pointerY = event.clientY / window.innerHeight - .5;
+        pointerClientX = event.clientX;
+        pointerClientY = event.clientY;
+        if (!frame) frame = window.requestAnimationFrame(updateParallax);
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => {
+        pointerX = 0;
+        pointerY = 0;
+        pointerClientX = -10000;
+        pointerClientY = -10000;
+        if (!frame) frame = window.requestAnimationFrame(updateParallax);
+      });
+
+      closeButton.addEventListener("click", closeDetail);
+      menuButton.addEventListener("click", () => toggleMenu());
+
+      saveButton.addEventListener("click", () => {
+        const saved = saveButton.getAttribute("aria-pressed") !== "true";
+        saveButton.setAttribute("aria-pressed", String(saved));
+        showToast(saved ? "Saved to your reading list." : "Removed from your reading list.");
+      });
+
+      document.addEventListener("click", (event) => {
+        const toastTarget = event.target.closest("[data-toast]");
+        if (toastTarget) {
+          event.preventDefault();
+          showToast(toastTarget.dataset.toast);
+        }
+
+        if (event.target.closest("[data-menu-close]")) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          if (body.dataset.menu === "open") {
+            toggleMenu(false);
+          } else {
+            closeDetail();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 ```
