@@ -859,3 +859,25 @@ input.focus();
 </script>
 </body>
 </html>
+async function askOllama(userMessage) {
+  try {
+    const res = await fetch("http://127.0.0.1:11434/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llama3.2:1b",
+        messages: [{ role: "user", content: userMessage }],
+        stream: false
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error("Ollama response error");
+    }
+
+    const data = await res.json();
+    return data.message?.content || "कोई जवाब नहीं मिला।";
+  } catch (err) {
+    return "Nova AI अभी ऑफलाइन है (लैपटॉप या Ollama बंद हो सकता है)।";
+  }
+}
