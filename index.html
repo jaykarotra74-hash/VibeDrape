@@ -804,3 +804,154 @@
   </script>
 </body>
 </html>
+<script>
+    const BRAND = "CINEPRIME";
+
+    let MOVIES = [];
+    let activeCategory = "All";
+    let showWatchlistOnly = false;
+    let watchlist = JSON.parse(localStorage.getItem("cineprime_watchlist") || "[]");
+    let currentModalId = null;
+
+    const navbar = document.getElementById("navbar");
+    const movieGrid = document.getElementById("movieGrid");
+    const categoryButtons = document.getElementById("categoryButtons");
+    const searchInput = document.getElementById("searchInput");
+    const watchlistCount = document.getElementById("watchlistCount");
+    const watchlistToggle = document.getElementById("watchlistToggle");
+    const gridHeading = document.getElementById("gridHeading");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalWatchlistBtn = document.getElementById("modalWatchlistBtn");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    function saveWatchlist() {
+      localStorage.setItem("cineprime_watchlist", JSON.stringify(watchlist));
+      watchlistCount.textContent = watchlist.length;
+    }
+
+    function renderCategories() {
+      const genres = ["All", ...new Set(MOVIES.map(m => m.genre))];
+      categoryButtons.innerHTML = genres.map(g => `
+        <button class="cat-btn ${g === activeCategory && !showWatchlistOnly ? "active" : ""}" onclick="selectCategory('${g}')">${g}</button>
+      `).join("");
+    }
+
+    function selectCategory(genre) {
+      showWatchlistOnly = false;
+      activeCategory = genre;
+      gridHeading.textContent = genre === "All" ? "Trending Now" : `${genre} Movies`;
+      renderCategories();
+      renderMovies();
+    }
+
+    function renderMovies() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = MOVIES.filter(m => {
+        const matchesSearch = m.title.toLowerCase().includes(query) || m.genre.toLowerCase().includes(query);
+        const matchesCategory = activeCategory === "All" || m.genre === activeCategory;
+        const matchesWatchlist = !showWatchlistOnly || watchlist.includes(m.id);
+        return matchesSearch && matchesCategory && matchesWatchlist;
+      });
+
+      if (filtered.length === 0) {
+        movieGrid.innerHTML = `<div class="empty-state">No movies found. Try a different search or category.</div>`;
+        return;
+      }
+
+      movieGrid.innerHTML = filtered.map(m => {
+        const isSaved = watchlist.includes(m.id);
+        return `
+          <article class="movie-card" onclick="openModalById('${m.id}')">
+            <div class="poster-wrap">
+              <img src="${m.img}" alt="${m.title}" loading="lazy" />
+              <span class="card-badge">★ ${m.rating}</span>
+              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="event.stopPropagation(); toggleWatchlistById('${m.id}')" title="Save to Watchlist">
+                ${isSaved ? "✓" : "+"}
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${m.title}</div>
+              <div class="card-meta">
+                <span>${m.genre}</span>
+                <span>${m.year} • ${m.duration}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleWatchlistById(id) {
+      if (watchlist.includes(id)) {
+        watchlist = watchlist.filter(item => item !== id);
+      } else {
+        watchlist.push(id);
+      }
+      saveWatchlist();
+      renderMovies();
+      if (currentModalId === id) {
+        updateModalWatchlistBtn(id);
+      }
+    }
+
+    function updateModalWatchlistBtn(id) {
+      const isSaved = watchlist.includes(id);
+      modalWatchlistBtn.textContent = isSaved ? "✓ In Watchlist" : "+ Watchlist";
+    }
+
+    function openModalById(id) {
+      const movie = MOVIES.find(m => m.id === id);
+      if (!movie) return;
+      currentModalId = id;
+      modalImg.src = movie.img;
+      modalTitle.textContent = movie.title;
+      modalMeta.innerHTML = `<span style="color:#f5c518;font-weight:600">★ ${movie.rating}</span><span>•</span><span>${movie.year}</span><span>•</span><span>${movie.genre}</span><span>•</span><span>${movie.duration}</span>`;
+      modalDesc.textContent = movie.desc;
+      updateModalWatchlistBtn(id);
+      modalBackdrop.classList.add("open");
+    }
+
+    modalWatchlistBtn.addEventListener("click", () => {
+      if (currentModalId) toggleWatchlistById(currentModalId);
+    });
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    searchInput.addEventListener("input", renderMovies);
+
+    watchlistToggle.addEventListener("click", () => {
+      showWatchlistOnly = !showWatchlistOnly;
+      gridHeading.textContent = showWatchlistOnly ? "Your Watchlist" : (activeCategory === "All" ? "Trending Now" : `${activeCategory} Movies`);
+      renderCategories();
+      renderMovies();
+    });
+
+    async function initMovies() {
+      try {
+        const res = await fetch("./movies.json?v=" + Date.now());
+        if (!res.ok) throw new Error("movies.json load nahi hua");
+        MOVIES = await res.json();
+      } catch (err) {
+        console.error(err);
+        movieGrid.innerHTML = `<div class="empty-state">movies.json load nahi ho paaya. JSON syntax check karo.</div>`;
+        return;
+      }
+      saveWatchlist();
+      renderCategories();
+      renderMovies();
+    }
+
+    initMovies();
+  </script>
