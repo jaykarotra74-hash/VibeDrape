@@ -1,1 +1,42 @@
-
+[
+  {
+    "id": "dune-horizon",
+    "title": "Dune: Horizon",
+    "genre": "Sci-Fi",
+    "year": 2026,
+    "rating": "8.9",
+    "duration": "2h 46m",
+    "img": "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=80",
+    "desc": "A breathtaking journey across uncharted desert worlds where destiny, survival, and ancient power collide on the edge of the known universe."
+  },
+  {
+    "id": "apex-velocity",
+    "title": "Apex Velocity",
+    "genre": "Action",
+    "year": 2026,
+    "rating": "8.4",
+    "duration": "2h 18m",
+    "img": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=600&q=80",
+    "desc": "An underdog driver enters the world's most dangerous endurance circuit, risking everything for one final shot at championship glory."
+  },
+  {
+    "id": "midnight-protocol",
+    "title": "Midnight Protocol",
+    "genre": "Thriller",
+    "year": 2025,
+    "rating": "8.1",
+    "duration": "2h 04m",
+    "img": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80",
+    "desc": "When a top-secret satellite goes dark over the Arctic, a lone intelligence analyst uncovers a conspiracy that reaches the highest levels."
+  },
+  {
+    "id": "echoes-of-tokyo",
+    "title": "Echoes of Tokyo",
+    "genre": "Drama",
+    "year": 2026,
+    "rating": "8.6",
+    "duration": "1h 58m",
+    "img": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80",
+    "desc": "Two strangers cross paths during a rainy autumn week in Tokyo, discovering how fleeting moments can reshape an entire lifetime."
+  }
+]
