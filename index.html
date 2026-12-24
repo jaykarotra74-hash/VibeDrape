@@ -787,3 +787,316 @@
   </script>
 </body>
 </html>
+<!-- Daivik Dental 3D Interactive Photo Gallery Add-on -->
+<style>
+  .dental-3d-gallery-section {
+    position: relative;
+    z-index: 3;
+    padding: 76px 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .dental-3d-header {
+    text-align: center;
+    margin-bottom: 34px;
+  }
+
+  .dental-3d-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    perspective: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .dental-3d-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dental-3d-card {
+    position: absolute;
+    width: 310px;
+    height: 360px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(200, 157, 84, 0.38);
+    box-shadow: 0 26px 55px rgba(14, 23, 38, 0.22);
+    transition:
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 550ms ease,
+      filter 550ms ease,
+      box-shadow 550ms ease;
+    cursor: pointer;
+    will-change: transform, opacity;
+  }
+
+  .dental-3d-card img {
+    width: 100%;
+    height: 76%;
+    object-fit: cover;
+    display: block;
+    transition: transform 600ms ease;
+  }
+
+  .dental-3d-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .dental-3d-caption {
+    height: 24%;
+    padding: 12px 18px;
+    background: rgba(255, 253, 249, 0.96);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dental-3d-caption strong {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    color: #0e1726;
+    line-height: 1.1;
+  }
+
+  .dental-3d-caption span {
+    font-size: 12px;
+    color: #1b6b72;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .dental-3d-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+  }
+
+  .dental-3d-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(14, 23, 38, 0.16);
+    background: rgba(255, 253, 249, 0.92);
+    color: #0e1726;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(14, 23, 38, 0.08);
+    transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+  }
+
+  .dental-3d-btn:hover {
+    background: #1b6b72;
+    color: #fff;
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .dental-3d-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .dental-3d-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(14, 23, 38, 0.2);
+    cursor: pointer;
+    transition: width 260ms ease, background 260ms ease;
+  }
+
+  .dental-3d-dot.active {
+    width: 26px;
+    background: #c89d54;
+  }
+
+  @media (max-width: 640px) {
+    .dental-3d-stage { height: 345px; }
+    .dental-3d-card { width: 255px; height: 310px; }
+  }
+</style>
+
+<script>
+  (function () {
+    // 8 High-Resolution Dental & Clinic Photos
+    const DENTAL_PHOTOS = [
+      {
+        title: "Modern Dental Care Suite",
+        sub: "Advanced Equipment & Hygiene",
+        img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Precision Smile Consultation",
+        sub: "Personalized Treatment Plans",
+        img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Painless Root Canal Care",
+        sub: "Comfort-First Dentistry",
+        img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Dental Implants & Crowns",
+        sub: "Natural-Looking Restoration",
+        img: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Teeth Whitening & Cleaning",
+        sub: "Brighter, Healthier Smiles",
+        img: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Clear Aligners & Orthodontics",
+        sub: "Custom Comfortable Fit",
+        img: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Sterile Treatment Rooms",
+        sub: "Strict Safety Standards",
+        img: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        title: "Family & Pediatric Care",
+        sub: "Gentle Care for Every Age",
+        img: "https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=900&q=85"
+      }
+    ];
+
+    // Create 3D Gallery Section and insert cleanly after #services (or before footer)
+    const section = document.createElement("section");
+    section.id = "clinic-gallery-3d";
+    section.className = "dental-3d-gallery-section";
+    section.innerHTML = `
+      <div class="dental-3d-header">
+        <div class="eyebrow">3D Clinic Showcase</div>
+        <h2 class="font-editorial">Inside Daivik Dental Clinic &amp; Care</h2>
+        <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0; font-size: 14px;">
+          Click any photo, use the arrows, or swipe horizontally to rotate our 3D clinical gallery.
+        </p>
+      </div>
+      <div class="dental-3d-stage" id="dental3dStage">
+        <div class="dental-3d-track" id="dental3dTrack"></div>
+      </div>
+      <div class="dental-3d-controls">
+        <button type="button" class="dental-3d-btn" id="dental3dPrev" aria-label="Previous photo">‹</button>
+        <div class="dental-3d-dots" id="dental3dDots"></div>
+        <button type="button" class="dental-3d-btn" id="dental3dNext" aria-label="Next photo">›</button>
+      </div>
+    `;
+
+    const servicesSection = document.getElementById("services");
+    const footerEl = document.querySelector("footer");
+    if (servicesSection && servicesSection.parentNode) {
+      servicesSection.parentNode.insertBefore(section, servicesSection.nextSibling);
+    } else if (footerEl && footerEl.parentNode) {
+      footerEl.parentNode.insertBefore(section, footerEl);
+    } else {
+      document.body.appendChild(section);
+    }
+
+    const track = document.getElementById("dental3dTrack");
+    const dotsWrap = document.getElementById("dental3dDots");
+    const stage = document.getElementById("dental3dStage");
+
+    const cards = [];
+    const dots = [];
+    let activeIdx = 0;
+
+    DENTAL_PHOTOS.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "dental-3d-card";
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.title}" loading="lazy" />
+        <div class="dental-3d-caption">
+          <strong>${item.title}</strong>
+          <span>${item.sub}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        activeIdx = i;
+        update3DPositions();
+      });
+      track.appendChild(card);
+      cards.push(card);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dental-3d-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => {
+        activeIdx = i;
+        update3DPositions();
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+
+    function update3DPositions() {
+      const total = cards.length;
+      const spacing = window.innerWidth < 640 ? 150 : 215;
+
+      cards.forEach((card, i) => {
+        let offset = i - activeIdx;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const abs = Math.abs(offset);
+        const tx = offset * spacing;
+        const tz = -abs * 140;
+        const ry = offset * -24; // 3D Perspective Tilt
+        const scale = Math.max(0.72, 1 - abs * 0.14);
+        const opacity = abs > 3 ? 0 : Math.max(0.28, 1 - abs * 0.25);
+
+        card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+        card.style.opacity = opacity;
+        card.style.zIndex = 20 - abs;
+        card.style.filter = abs === 0 ? "none" : `brightness(${Math.max(0.78, 1 - abs * 0.08)})`;
+        card.style.pointerEvents = abs <= 2 ? "auto" : "none";
+      });
+
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+    }
+
+    document.getElementById("dental3dPrev").addEventListener("click", () => {
+      activeIdx = (activeIdx - 1 + cards.length) % cards.length;
+      update3DPositions();
+    });
+
+    document.getElementById("dental3dNext").addEventListener("click", () => {
+      activeIdx = (activeIdx + 1) % cards.length;
+      update3DPositions();
+    });
+
+    // Touch / Swipe Support
+    let startX = 0;
+    stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 45) {
+        activeIdx = diff < 0
+          ? (activeIdx + 1) % cards.length
+          : (activeIdx - 1 + cards.length) % cards.length;
+        update3DPositions();
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", update3DPositions);
+    update3DPositions();
+  })();
+</script>
