@@ -1752,3 +1752,156 @@
     updateScrollRail();
   })();
 </script>
+<!-- Daivik Dental Pure Black + Stylish White Typography Entry Add-on -->
+<style id="daivikBlackWhiteEntryStyle">
+  /* पुराने प्रीलोडर को ओवरराइड करें */
+  #daivikEntryOverlay {
+    display: none !important;
+  }
+
+  #daivikBwEntry {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), visibility 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #daivikBwEntry.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .daivik-bw-stage {
+    position: relative;
+    text-align: center;
+    max-width: 960px;
+    width: 100%;
+  }
+
+  .daivik-bw-kicker {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: bwRevealUp 850ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+  }
+
+  .daivik-bw-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(40px, 7.6vw, 94px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    text-shadow: 0 0 36px rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    animation: bwTitleReveal 1150ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+  }
+
+  .daivik-bw-title span {
+    display: block;
+    font-style: normal;
+    font-size: clamp(22px, 3.6vw, 44px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .daivik-bw-line {
+    width: 0;
+    height: 1.5px;
+    margin: 24px auto 0;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    animation: bwLineExpand 1100ms cubic-bezier(0.22, 1, 0.36, 1) 680ms forwards;
+  }
+
+  .daivik-bw-skip {
+    margin-top: 26px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    animation: bwRevealUp 700ms ease 950ms forwards;
+    transition: background 220ms ease, color 220ms ease;
+  }
+
+  .daivik-bw-skip:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  @keyframes bwRevealUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bwTitleReveal {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes bwLineExpand {
+    to { width: min(360px, 72vw); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #daivikBwEntry { display: none !important; }
+  }
+</style>
+
+<div id="daivikBwEntry" role="dialog" aria-label="Daivik Dental Clinic Entry">
+  <div class="daivik-bw-stage">
+    <div class="daivik-bw-kicker">CTM, Ahmedabad</div>
+    <h1 class="daivik-bw-title">
+      Daivik Dental Clinic
+      <span>&amp; Implant Centre</span>
+    </h1>
+    <div class="daivik-bw-line" aria-hidden="true"></div>
+    <button type="button" id="daivikBwSkip" class="daivik-bw-skip">Enter</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const entry = document.getElementById("daivikBwEntry");
+    const skip = document.getElementById("daivikBwSkip");
+    if (!entry) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      entry.remove();
+      return;
+    }
+
+    document.documentElement.style.overflow = "hidden";
+    let closed = false;
+
+    function closeEntry() {
+      if (closed) return;
+      closed = true;
+      entry.classList.add("is-done");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => entry.remove(), 780);
+    }
+
+    skip?.addEventListener("click", closeEntry);
+    setTimeout(closeEntry, 2700);
+  })();
+</script>
