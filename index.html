@@ -1100,3 +1100,213 @@
     update3DPositions();
   })();
 </script>
+<!-- Doctor-Themed Continuous Dark 3D Background Replacement -->
+<style id="doctor3dBgStyle">
+  /* पुराने हल्के बैकग्राउंड को हाइड करें */
+  .stage-vignette {
+    display: none !important;
+  }
+
+  /* नया गहरा, रिच 3D बैकग्राउंड कंटेनर */
+  #doctor3dBgWrap {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 74% 32%, rgba(200, 157, 84, 0.22), transparent 36%),
+      radial-gradient(circle at 22% 78%, rgba(27, 107, 114, 0.34), transparent 46%),
+      linear-gradient(155deg, #070d16 0%, #0d1b2a 52%, #060a12 100%);
+  }
+
+  #doctor3dBgCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* कंटेंट के ऊपर हल्का डेप्थ फ़ेड ताकि कार्ड्स साफ़ दिखें */
+  #doctor3dBgShade {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 10, 18, 0.36) 0%,
+      rgba(6, 10, 18, 0.14) 50%,
+      rgba(6, 10, 18, 0.48) 100%
+    );
+  }
+</style>
+
+<div id="doctor3dBgWrap" aria-hidden="true">
+  <canvas id="doctor3dBgCanvas"></canvas>
+</div>
+<div id="doctor3dBgShade" aria-hidden="true"></div>
+
+<script>
+  (function () {
+    // पुराना canvas/stage हटाएं ताकि दो WebGL सीन न लड़ें
+    document.querySelectorAll(".stage-wrap, #dentalCanvas").forEach((el) => el.remove());
+
+    const canvas = document.getElementById("doctor3dBgCanvas");
+    if (!canvas || typeof THREE === "undefined") return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
+      camera.position.set(1.6, 0.4, 7.6);
+
+      // रिच क्लिनिकल + गोल्डन लाइटिंग
+      scene.add(new THREE.AmbientLight(0x94a3b8, 0.55));
+
+      const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.9);
+      keyLight.position.set(6, 8, 7);
+      scene.add(keyLight);
+
+      const tealRim = new THREE.PointLight(0x2dd4bf, 2.4, 24);
+      tealRim.position.set(-5, -2, 3);
+      scene.add(tealRim);
+
+      const goldRim = new THREE.PointLight(0xc89d54, 2.2, 22);
+      goldRim.position.set(4, 3, -3);
+      scene.add(goldRim);
+
+      const root = new THREE.Group();
+      root.position.set(1.9, 0, 0);
+      scene.add(root);
+
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1,
+        metalness: 0.88,
+        roughness: 0.22
+      });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xc89d54,
+        metalness: 0.82,
+        roughness: 0.28
+      });
+      const tealGlowMat = new THREE.MeshStandardMaterial({
+        color: 0x1b6b72,
+        emissive: 0x0f766e,
+        emissiveIntensity: 0.65,
+        metalness: 0.4,
+        roughness: 0.3
+      });
+
+      // 1. 3D Medical Cross Emblem (डॉक्टर/क्लिनिक पहचान)
+      const crossGroup = new THREE.Group();
+      const barV = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.65, 0.34), goldMat);
+      const barH = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.46, 0.34), goldMat);
+      crossGroup.add(barV, barH);
+      root.add(crossGroup);
+
+      // 2. Dental Mirror Instrument (हैंडल + एंगल्ड मिरर हेड)
+      const mirrorGroup = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.5, 18), metalMat);
+      stem.position.set(-0.35, -0.55, 0.35);
+      stem.rotation.z = 0.42;
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.75, 14), metalMat);
+      neck.position.set(0.18, 0.72, 0.35);
+      neck.rotation.z = -0.55;
+
+      const mirrorRim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.055, 16, 36), goldMat);
+      mirrorRim.position.set(0.46, 1.08, 0.35);
+      mirrorRim.rotation.x = 0.65;
+
+      const mirrorGlass = new THREE.Mesh(
+        new THREE.CircleGeometry(0.32, 32),
+        new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.96,
+          roughness: 0.08,
+          side: THREE.DoubleSide
+        })
+      );
+      mirrorGlass.position.copy(mirrorRim.position);
+      mirrorGlass.rotation.copy(mirrorRim.rotation);
+
+      mirrorGroup.add(stem, neck, mirrorRim, mirrorGlass);
+      root.add(mirrorGroup);
+
+      // 3. Orbiting Diagnostic Rings (लगातार घूमती रिंग्स)
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.025, 14, 100), tealGlowMat);
+      ring1.rotation.x = Math.PI / 3;
+      root.add(ring1);
+
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.018, 12, 100), goldMat);
+      ring2.rotation.y = Math.PI / 4;
+      root.add(ring2);
+
+      // 4. Floating Micro-Particles (सटल 3D कण)
+      const particleCount = 140;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 14;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0xe2c78d,
+        size: 0.075,
+        transparent: true,
+        opacity: 0.65
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      let scrollYRatio = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollYRatio = window.scrollY / maxScroll;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        const t = clock.getElapsedTime();
+
+        if (!prefersReduced) {
+          crossGroup.rotation.y = t * 0.45 + scrollYRatio * Math.PI * 1.5;
+          crossGroup.rotation.x = Math.sin(t * 0.6) * 0.25;
+
+          mirrorGroup.rotation.y = -t * 0.35;
+          mirrorGroup.position.y = Math.sin(t * 1.3) * 0.16;
+
+          ring1.rotation.z = t * 0.32;
+          ring2.rotation.x = -t * 0.24;
+          ring2.rotation.z = t * 0.18;
+
+          root.position.y = Math.sin(t * 0.9) * 0.22;
+          particles.rotation.y = t * 0.04;
+        }
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+    } catch (_) {
+      document.getElementById("doctor3dBgWrap").style.display = "none";
+    }
+  })();
+</script>
