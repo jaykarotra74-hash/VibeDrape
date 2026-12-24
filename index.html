@@ -3,955 +3,753 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CinePrime — Premium Movie Hub</title>
+  <title>Daivik Dental Clinic &amp; Implant Centre — CTM, Ahmedabad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-hover: #1c1c22;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #e50914;
-      --accent-gold: #f5c518;
-      --radius: 14px;
+      --bg: #f6f4ef;
+      --surface: rgba(255, 253, 249, 0.88);
+      --ink: #0e1726;
+      --muted: #475569;
+      --teal: #1b6b72;
+      --gold: #c89d54;
+      --line: rgba(14, 23, 38, 0.12);
+      --shadow: 0 20px 50px rgba(14, 23, 38, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* Header / Navbar */
-    header {
+    .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* Sticky 3D Stage */
+    .stage-wrap {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 18px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0) 100%);
-      backdrop-filter: blur(8px);
-      transition: background 0.3s ease, border-color 0.3s ease;
-    }
-
-    header.scrolled {
-      background: rgba(9, 9, 11, 0.95);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-box input {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 16px 9px 38px;
-      color: var(--text);
-      font-size: 0.9rem;
-      width: 220px;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-
-    .search-box input:focus {
-      width: 280px;
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      font-size: 0.9rem;
-      color: var(--muted);
+      inset: 0;
+      z-index: 0;
       pointer-events: none;
+      opacity: 0.96;
+    }
+    #dentalCanvas { width: 100%; height: 100%; display: block; }
+    .stage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(200, 157, 84, 0.14), transparent 42%),
+        linear-gradient(180deg, rgba(246, 244, 239, 0.72) 0%, rgba(246, 244, 239, 0.25) 45%, rgba(246, 244, 239, 0.85) 100%);
     }
 
-    .watchlist-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
+    .content-layer { position: relative; z-index: 2; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(246, 244, 239, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
-    }
-
-    .watchlist-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .badge-count {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      height: 82vh;
-      min-height: 540px;
-      display: flex;
-      align-items: flex-end;
-      padding: 0 5% 64px;
-      background-size: cover;
-      background-position: center top;
-      background-image: linear-gradient(to top, var(--bg) 4%, rgba(9, 9, 11, 0.55) 45%, rgba(9, 9, 11, 0.25) 100%),
-                        linear-gradient(to right, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.35) 55%, rgba(9, 9, 11, 0) 100%),
-                        url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1800&q=85');
-    }
-
-    .hero-content {
-      max-width: 620px;
-      z-index: 2;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5vw, 4.2rem);
-      line-height: 1.08;
-      margin-bottom: 14px;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
-    }
-
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.92rem;
-      color: #d4d4d8;
-      margin-bottom: 18px;
-    }
-
-    .hero-meta .rating {
-      color: var(--accent-gold);
-      font-weight: 600;
-    }
-
-    .hero p {
-      color: #d4d4d8;
-      font-size: 1rem;
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: #ffffff;
-      color: #09090b;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-    }
-
-    /* Main Content */
-    main {
-      padding: 20px 5% 80px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 30px;
     }
-
-    .categories {
+    .brand {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
     }
+    .brand strong { font-size: 15px; letter-spacing: 0.04em; }
+    .brand span { font-size: 11px; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+    nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
       font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .cat-btn:hover {
-      color: var(--text);
-      background: var(--surface-hover);
-    }
-
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .movie-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 24px;
-    }
-
-    .movie-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
       position: relative;
-      display: flex;
-      flex-direction: column;
     }
-
-    .movie-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-    }
-
-    .poster-wrap {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      overflow: hidden;
-      background: #18181b;
-    }
-
-    .poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s ease;
-    }
-
-    .movie-card:hover .poster-wrap img {
-      transform: scale(1.06);
-    }
-
-    .card-badge {
+    nav a::after {
+      content: "";
       position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(9, 9, 11, 0.78);
-      backdrop-filter: blur(6px);
-      color: var(--accent-gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      left: 0; bottom: -4px;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .save-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(9, 9, 11, 0.7);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      font-size: 1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .save-btn.saved {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .card-body {
-      padding: 14px 16px 16px;
-    }
-
-    .card-title {
-      font-size: 1rem;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
-
-    .card-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      max-width: 780px;
-      width: 100%;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      position: relative;
-      animation: modalIn 0.25s ease;
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal img {
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      object-fit: cover;
-    }
-
-    .modal-content {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.1);
+    .btn-primary {
+      background: var(--ink);
       color: #fff;
-      font-size: 1.2rem;
+      box-shadow: 0 10px 24px rgba(14, 23, 38, 0.16);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--teal); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 84px 24px; }
+    .container { max-width: 1240px; margin: 0 auto; }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .glass-card:hover { border-color: rgba(200, 157, 84, 0.55); }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 { margin: 0; font-weight: 600; color: var(--ink); }
+    h1 { font-size: clamp(40px, 6vw, 74px); line-height: 1.02; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.015em; }
+    h3 { font-size: 21px; line-height: 1.25; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 76vh;
+    }
+    .hero-panel { padding: 44px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-badge {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(14, 23, 38, 0.04);
+      border: 1px solid var(--line);
+    }
+    .hero-badge strong { font-size: 28px; color: var(--teal); }
+
+    .stage-inspector { padding: 28px; }
+    .node-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .node-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
       cursor: pointer;
     }
+    .node-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 
-    .modal-content h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      margin-bottom: 8px;
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+
+    .service-card, .review-card, .blog-card { padding: 24px; }
+    .service-tag { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+
+    .stat-box { padding: 28px; text-align: center; }
+    .stat-box strong { display: block; font-size: 38px; color: var(--teal); font-weight: 700; }
+
+    .faq-item { padding: 22px 26px; margin-bottom: 14px; }
+    .faq-item summary { cursor: pointer; font-weight: 600; list-style: none; }
+    .faq-item p { margin: 12px 0 0; color: var(--muted); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(27, 107, 114, 0.35);
+      border-color: var(--teal);
     }
 
-    .modal-content .meta-row {
+    footer {
+      background: var(--ink);
+      color: #f8fafc;
+      padding: 64px 24px 32px;
+      margin-top: 40px;
+    }
+    footer a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+    footer a:hover { color: var(--gold); }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 32px;
+    }
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 18px;
+      font-size: 13px;
+      color: #94a3b8;
     }
 
-    .modal-content p {
-      color: #d4d4d8;
-      font-size: 0.96rem;
-      line-height: 1.65;
-      margin-bottom: 24px;
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
     }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 5%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 720px) {
-      .search-box input {
-        width: 140px;
-      }
-      .search-box input:focus {
-        width: 170px;
-      }
-      .modal {
-        grid-template-columns: 1fr;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-      .modal img {
-        min-height: 220px;
-        max-height: 280px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="stage-wrap" aria-hidden="true">
+    <canvas id="dentalCanvas"></canvas>
+  </div>
+  <div class="stage-vignette" aria-hidden="true"></div>
 
-  <header id="navbar">
-    <a href="#" class="logo">CINE<span>PRIME</span></a>
-    <div class="nav-actions">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search movies..." />
+  <div class="content-layer">
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="#home">
+          <strong>Daivik Dental Clinic &amp; Implant Centre</strong>
+          <span>CTM, Ahmedabad</span>
+        </a>
+        <nav aria-label="Primary Navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#blogs">Blog</a>
+          <a href="#appointment">Contact Us</a>
+        </nav>
+        <a class="btn-primary" href="#appointment">Book Appointment</a>
       </div>
-      <button class="watchlist-btn" id="watchlistToggle">
-        ★ Watchlist <span class="badge-count" id="watchlistCount">0</span>
-      </button>
-    </div>
-  </header>
+    </header>
 
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-tag">● FEATURED PREMIERE</div>
-      <h1>Dune: Horizon</h1>
-      <div class="hero-meta">
-        <span class="rating">★ 8.9</span>
-        <span>•</span>
-        <span>2026</span>
-        <span>•</span>
-        <span>Sci-Fi / Epic</span>
-        <span>•</span>
-        <span>2h 46m</span>
-      </div>
-      <p>
-        A breathtaking journey across uncharted desert worlds where destiny, survival, and ancient power collide on the edge of the known universe.
-      </p>
-      <div class="hero-buttons">
-        <button class="btn btn-primary" onclick="openModalById('dune-horizon')">▶ Watch Trailer</button>
-        <button class="btn btn-secondary" onclick="toggleWatchlistById('dune-horizon')">+ Add to Watchlist</button>
-      </div>
-    </div>
-  </section>
+    <main id="home">
+      <!-- Hero -->
+      <section>
+        <div class="container hero-grid">
+          <div class="glass-card hero-panel">
+            <div class="eyebrow">Dental Care</div>
+            <h1 class="font-editorial">Your Trusted Dentist in CTM Ahmedabad for Healthy Smiles</h1>
+            <p style="color: var(--muted); margin-top: 16px;">
+              Because every smile is unique, we deliver personalized dental care using modern technology, pain-free techniques, and a compassionate approach you can trust.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#appointment">Book Appointment</a>
+              <a class="btn-ghost" href="#services">View All Services</a>
+            </div>
+            <div class="hero-badge">
+              <strong>12 +</strong>
+              <span>Years of Experience</span>
+            </div>
+          </div>
 
-  <main>
-    <div class="controls-bar">
-      <div class="categories" id="categoryButtons"></div>
-    </div>
+          <aside class="glass-card stage-inspector" aria-label="Interactive 3D Dental Specimen Inspector">
+            <div class="eyebrow">Interactive 3D Clinical Study</div>
+            <h3 id="activeNodeTitle" class="font-editorial" style="font-size: 28px;">Dental Implants</h3>
+            <p id="activeNodeDesc" style="color: var(--muted); font-size: 14px; margin-top: 6px;">
+              Replace missing teeth with durable, natural-looking dental implants.
+            </p>
+            <div class="node-pills" id="nodePills"></div>
+          </aside>
+        </div>
+      </section>
 
-    <div class="section-title">
-      <span id="gridHeading">Trending Now</span>
-    </div>
+      <!-- About -->
+      <section id="about">
+        <div class="container glass-card" style="padding: 44px;">
+          <div class="eyebrow">About Daivik Dental Clinic Ahmedabad</div>
+          <h2 class="font-editorial">Comfort-First Care Led by Dr. Bhaumik Joshi</h2>
+          <div class="grid-2" style="margin-top: 24px;">
+            <p style="color: var(--muted);">
+              Looking for the best dentist in CTM Ahmedabad? At Daivik Dental Clinic, we understand that visiting a dentist can feel overwhelming for many people. That's exactly why we've built a space where your comfort comes first, your questions are always welcome, and your treatment is never rushed. Whether you're coming in for a routine checkup or a complex dental procedure, you can expect honest advice, gentle care, and a team that truly listens.
+            </p>
+            <p style="color: var(--muted);">
+              When it comes to finding a trusted dental clinic in CTM Ahmedabad, experience and expertise matter. Daivik Dental Clinic is led by Dr. Bhaumik Joshi, a qualified MDS specialist with more than 12 Years of experience, who brings together advanced dental technology and evidence-based treatments to give you care that actually works — not just for today, but for years to come. Dr. Joshi believes that a good dentist doesn't just treat teeth — they take the time to understand the person behind the smile. Every treatment plan here is built around your specific needs, not a one-size-fits-all approach. Conveniently located in the CTM area of Ahmedabad, our clinic offers a full range of dental services for individuals and families. From preventive care and routine checkups to advanced dental treatments, we handle it all with the same level of attention and precision.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-ghost" href="#doctor">Read More</a>
+          </div>
+        </div>
+      </section>
 
-    <div class="movie-grid" id="movieGrid"></div>
-  </main>
+      <!-- Services -->
+      <section id="services">
+        <div class="container">
+          <div class="eyebrow">We offer</div>
+          <h2 class="font-editorial" style="margin-bottom: 10px;">Complete Dental Care in CTM Ahmedabad</h2>
+          <p style="color: var(--muted); max-width: 780px; margin-bottom: 28px;">
+            Quality dental services that would support both immediate and future oral health objectives. In Daivik Dental Clinic &amp; Implant centre, all services are executed keeping patient comfort, safety and long term outcomes in mind.
+          </p>
+          <div class="grid-3" id="servicesGrid"></div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#appointment">Ready to Book Your Appointment?</a>
+            <a class="btn-ghost" href="#appointment">Contact Us</a>
+          </div>
+        </div>
+      </section>
 
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <img id="modalImg" src="" alt="Movie Poster" />
-      <div class="modal-content">
-        <h2 id="modalTitle"></h2>
-        <div class="meta-row" id="modalMeta"></div>
-        <p id="modalDesc"></p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary" onclick="alert('Demo mode: Connect your trailer video URL or YouTube embed here.')">▶ Play Now</button>
-          <button class="btn btn-secondary" id="modalWatchlistBtn">+ Watchlist</button>
+      <!-- Stats & Why Choose Us -->
+      <section id="why-us">
+        <div class="container">
+          <div class="grid-4" style="margin-bottom: 28px;">
+            <div class="glass-card stat-box"><strong>12+</strong><span>Years of Experience</span></div>
+            <div class="glass-card stat-box"><strong>15000+</strong><span>Happy Patients</span></div>
+            <div class="glass-card stat-box"><strong>500+</strong><span>Successful Implants</span></div>
+            <div class="glass-card stat-box"><strong>10+</strong><span>Advanced Technology</span></div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 24px;">
+            <div class="glass-card service-card">
+              <h3>Experienced Dental Team</h3>
+              <p style="color: var(--muted); font-size: 14px;">Experts in providing care treatment based on consistent clinical skills.</p>
+            </div>
+            <div class="glass-card service-card">
+              <h3>Comfort-Focused Clinic Environment</h3>
+              <p style="color: var(--muted); font-size: 14px;">Hygienic environments that will make the experience of visiting a dentist less stressful.</p>
+            </div>
+            <div class="glass-card service-card">
+              <h3>Flexible Treatment Planning</h3>
+              <p style="color: var(--muted); font-size: 14px;">Clear pricing and payment options that suit individual treatment needs.</p>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding: 36px;">
+            <div class="eyebrow">Why Choose Us</div>
+            <h2 class="font-editorial" style="margin-bottom: 18px;">Why Patients Trust Our Dental Clinic in CTM Ahmedabad</h2>
+            <p style="color: var(--muted);">
+              As a trusted dentist in CTM Ahmedabad, we are providing values of experience, comfort, and long-term oral health. The patients are attentively taken care of and provided with efficient communication and clear recommendations. We focused on safe treatment and final results.
+            </p>
+            <div class="grid-3" style="margin-top: 20px;">
+              <div><strong>Personalised Dental Care</strong><p style="color: var(--muted); font-size: 14px;">Custom treatment plans based on oral condition and patient goals.</p></div>
+              <div><strong>Modern Dental Technology</strong><p style="color: var(--muted); font-size: 14px;">Advanced equipment supporting accurate diagnosis and efficient dental procedures.</p></div>
+              <div><strong>Reliable Treatment Outcomes</strong><p style="color: var(--muted); font-size: 14px;">Consistent results achieved through ethical practices and preventive-focused care.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctor & Amenities -->
+      <section id="doctor">
+        <div class="container grid-2">
+          <div class="glass-card" style="padding: 38px;">
+            <div class="eyebrow">Dr. Bhaumik Joshi</div>
+            <h2 class="font-editorial" style="margin-bottom: 16px;">Expert Dental Care in CTM Ahmedabad Led by Dr. Bhaumik Joshi</h2>
+            <p style="color: var(--muted);">
+              Dr. Bhaumik Joshi is a qualified, skilled, and caring dentist of more than 12 years of clinical practice experience and 15,000+ patients served. In first attempt, he passed the All-India entrance exam with BDS In 2014 and secured admission in Government Dental College, Chennai. He proceeded to graduate with his MDS in 2017, developing great knowledge in advanced dental practices. His clinical practice includes cosmetic dentistry, dental implants, root canal, as well as full-mouth rehabilitation. He knows that good dental care is not only the treatment but self-confidence, comfort and oral health in the long run.
+            </p>
+          </div>
+          <div class="glass-card" style="padding: 38px;">
+            <div class="eyebrow">Daivik Dental</div>
+            <h2 class="font-editorial" style="margin-bottom: 16px;">Patient Comfort &amp; Modern Clinic Amenities</h2>
+            <p style="color: var(--muted);">
+              Calm and welcoming clinic environment designed to reduce patient anxiety. Clean and well-maintained treatment rooms following strict hygiene standards. Comfortable seating and an organized waiting area for a relaxed experience. Modern dental equipment to support efficient and smooth treatments. Friendly staff available to assist and guide patients throughout visits.
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--line); margin: 22px 0;" />
+            <div class="eyebrow">Our Approach to Quality Dental Care</div>
+            <ul style="margin: 0; padding-left: 18px; color: var(--muted);">
+              <li><strong>Patient-Centred Approach:</strong> Every treatment is planned with the patient's comfort, understanding, and long-term oral health in mind.</li>
+              <li><strong>Skilled Clinical Practice:</strong> Dental care is delivered by experienced professionals using proven methods and up-to-date techniques.</li>
+              <li><strong>Focus on Ongoing Oral Health:</strong> The treatment does not stop the care. A patient is also guided and supported to continue smiling healthy over time.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="reviews">
+        <div class="container">
+          <div class="glass-card" style="padding: 32px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+            <div>
+              <div class="eyebrow">Trusted by Patients, Proven by Results</div>
+              <h2 class="font-editorial">EXCELLENT — Google 5-Star Rating</h2>
+              <p style="color: var(--muted); margin: 6px 0 0;">Discover why patients consistently rate Daivik Dental Clinic as one of the most trusted dental care providers. Based on 90 reviews (Trustindex verified).</p>
+            </div>
+            <div style="font-size: 22px; color: var(--gold);" aria-label="5 out of 5 stars">★★★★★</div>
+          </div>
+          <div class="grid-3" id="reviewsGrid"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container" style="max-width: 960px;">
+          <div class="eyebrow">Frequently Asked Questions</div>
+          <h2 class="font-editorial" style="margin-bottom: 22px;">Patient Questions Answered</h2>
+          <details class="glass-card faq-item" open>
+            <summary>How do I choose the right Dental Clinic in CTM Ahmedabad?</summary>
+            <p>A dental clinic must also be selected in relation to the following: experience of dentists, good communication, good hygiene, and a clinic that does not focus on short-term solutions to the treatment of the mouth but rather the long-term treatment.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>What treatments are available at your Dental Clinic in CTM Ahmedabad?</summary>
+            <p>It is a clinic offering regular checkups, preventive health, dental cleaning, fillings, root canal treatment, orthodontic treatment, and other complex operations in the dental sector under a single roof.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>Is dental treatment painful?</summary>
+            <p>Most of the modern dental practices are painless and non-invasive. The processes will be considered to reduce the extent of discomfort and comfort of the patient is always at heart.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>What is the frequency of visiting a dentist?</summary>
+            <p>One time after every six months suffices. However, though you may not have any issues with your teeth, visiting the dentist routinely helps in getting little issues before they become serious.</p>
+          </details>
+          <details class="glass-card faq-item">
+            <summary>Do you work with children and aged patients?</summary>
+            <p>Yes. all are kids, adults, and older patients. The care is modified according to the age, comfort and what that particular patient requires.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Blogs -->
+      <section id="blogs">
+        <div class="container">
+          <div class="eyebrow">Blogs</div>
+          <h2 class="font-editorial" style="margin-bottom: 22px;">Latest Dental Guides</h2>
+          <div class="grid-3">
+            <article class="glass-card blog-card">
+              <div class="service-tag">December 23, 2026</div>
+              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">Painless Root Canal in Ahmedabad</h3>
+              <p style="color: var(--muted); font-size: 14px;">What Is a Painless Root Canal and How Does Modern Dentistry Make It Possible? A toothache is easy to ignore at first. But when it starts disturbing your sleep…</p>
+            </article>
+            <article class="glass-card blog-card">
+              <div class="service-tag">December 7, 2026</div>
+              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">7 Common Dental Problems That Can Be Corrected with Orthodontic Treatment</h3>
+              <p style="color: var(--muted); font-size: 14px;">Not everyone is happy with the way their teeth are aligned. For some, the concern…</p>
+            </article>
+            <article class="glass-card blog-card">
+              <div class="service-tag">November 18, 2026</div>
+              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">Dental Implant Care in Ahmedabad</h3>
+              <p style="color: var(--muted); font-size: 14px;">Dental implant surgery is the best solution to use in order to replace missing teeth…</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointment -->
+      <section id="appointment">
+        <div class="container" style="max-width: 920px;">
+          <div class="glass-card" style="padding: 40px;">
+            <div class="eyebrow">Book Appointment</div>
+            <h2 class="font-editorial" style="margin-bottom: 8px;">Schedule your visit with our specialists at a time that works best for you.</h2>
+            <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">
+              We provide gentle, reliable, and modern dental treatments focused on long-term oral health and patient comfort.
+            </p>
+            <form id="appointmentForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="problemSelect">Problem *</label>
+                <select id="problemSelect" required>
+                  <option value="">Select Problem</option>
+                  <option>Dental Implants</option>
+                  <option>Root Canal Treatment</option>
+                  <option>Tooth Colored Fillings</option>
+                  <option>Dental Aligners</option>
+                  <option>Orthodontic Treatment</option>
+                  <option>Teeth Cleaning</option>
+                  <option>Teeth Whitening</option>
+                  <option>Wisdom Tooth Removal</option>
+                  <option>Crown and Bridge</option>
+                  <option>Dentures</option>
+                  <option>Full Mouth Rehabilitation</option>
+                  <option>Pediatric Dentistry</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nameInput">Name *</label>
+                <input id="nameInput" type="text" required placeholder="Your full name" />
+              </div>
+              <div class="field">
+                <label for="emailInput">Email *</label>
+                <input id="emailInput" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="phoneInput">Phone</label>
+                <input id="phoneInput" type="tel" placeholder="8849564889" />
+              </div>
+              <div class="field full">
+                <label for="yourProblemInput">Your Problem</label>
+                <input id="yourProblemInput" type="text" placeholder="Briefly describe your concern" />
+              </div>
+              <div class="field full">
+                <label for="messageInput">Message</label>
+                <textarea id="messageInput" rows="3" placeholder="Preferred day or additional notes"></textarea>
+              </div>
+              <div class="field full">
+                <button class="btn-primary" type="submit">Submit</button>
+                <div id="formFeedback" role="status" style="margin-top: 10px; font-size: 14px; color: var(--teal);"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size: 18px;">Daivik Dental Clinic &amp; Implant Centre</strong>
+          <p style="color: #94a3b8; font-size: 14px;">
+            First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad
+          </p>
+          <p style="font-size: 14px;">Call Us: <a href="tel:8849564889">8849564889</a></p>
+          <p style="font-size: 13px; color: #cbd5e1;">
+            Timing: 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)
+          </p>
+          <div style="display: flex; gap: 14px; margin-top: 10px;">
+            <a href="#appointment">Facebook</a>
+            <a href="#appointment">Instagram</a>
+            <a href="https://wa.me/918849564889" target="_blank" rel="noopener">Whatsapp</a>
+          </div>
+        </div>
+        <div>
+          <strong style="display: block; margin-bottom: 10px;">Quick Links</strong>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#appointment">Contact</a>
+          </div>
+        </div>
+        <div>
+          <strong style="display: block; margin-bottom: 10px;">Our Services</strong>
+          <div style="display: flex; flex-direction: column; gap: 5px;" id="footerServices"></div>
+        </div>
+        <div>
+          <strong style="display: block; margin-bottom: 10px;">Legal</strong>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <a href="#appointment">Terms &amp; Conditions</a>
+            <a href="#appointment">Privacy Policy</a>
+          </div>
         </div>
       </div>
-    </div>
+      <div class="footer-bottom">
+        <span>Copyright 2026 Daivik Dental Clinic. All Rights Reserved.</span>
+        <span>CTM, Ahmedabad • 8849564889</span>
+      </div>
+    </footer>
   </div>
 
-  <footer>
-    <p>&copy; 2026 <strong style="color:#fff">CINEPRIME</strong>. Crafted for cinematic experiences.</p>
-  </footer>
-
   <script>
-    const BRAND = "CINEPRIME";
-
-    const MOVIES = [
-      {
-        id: "dune-horizon",
-        title: "Dune: Horizon",
-        genre: "Sci-Fi",
-        year: 2026,
-        rating: "8.9",
-        duration: "2h 46m",
-        img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=80",
-        desc: "A breathtaking journey across uncharted desert worlds where destiny, survival, and ancient power collide on the edge of the known universe."
-      },
-      {
-        id: "apex-velocity",
-        title: "Apex Velocity",
-        genre: "Action",
-        year: 2026,
-        rating: "8.4",
-        duration: "2h 18m",
-        img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=600&q=80",
-        desc: "An underdog driver enters the world's most dangerous endurance circuit, risking everything for one final shot at championship glory."
-      },
-      {
-        id: "midnight-protocol",
-        title: "Midnight Protocol",
-        genre: "Thriller",
-        year: 2025,
-        rating: "8.1",
-        duration: "2h 04m",
-        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80",
-        desc: "When a top-secret satellite goes dark over the Arctic, a lone intelligence analyst uncovers a conspiracy that reaches the highest levels."
-      },
-      {
-        id: "echoes-of-tokyo",
-        title: "Echoes of Tokyo",
-        genre: "Drama",
-        year: 2026,
-        rating: "8.6",
-        duration: "1h 58m",
-        img: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80",
-        desc: "Two strangers cross paths during a rainy autumn week in Tokyo, discovering how fleeting moments can reshape an entire lifetime."
-      },
-      {
-        id: "solar-drift",
-        title: "Solar Drift",
-        genre: "Sci-Fi",
-        year: 2025,
-        rating: "7.9",
-        duration: "2h 12m",
-        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-        desc: "Stranded in orbit around a dying star, a crew of engineers must build an impossible escape vessel before their oxygen runs out."
-      },
-      {
-        id: "iron-shadow",
-        title: "Iron Shadow",
-        genre: "Action",
-        year: 2026,
-        rating: "8.2",
-        duration: "2h 25m",
-        img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80",
-        desc: "A retired tactical operative is pulled back into the field to protect a key witness through a relentless night across the city."
-      },
-      {
-        id: "silent-harbor",
-        title: "Silent Harbor",
-        genre: "Thriller",
-        year: 2025,
-        rating: "7.8",
-        duration: "1h 52m",
-        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
-        desc: "A detective arrives in a foggy coastal town to investigate a vanished cargo ship, only to find the entire town hiding a secret."
-      },
-      {
-        id: "golden-hour",
-        title: "Golden Hour",
-        genre: "Drama",
-        year: 2026,
-        rating: "8.5",
-        duration: "2h 06m",
-        img: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80",
-        desc: "An inspiring story of a young filmmaker chasing his dream from a small town to the biggest cinema stage in the world."
-      }
+    const SERVICES = [
+      ["Dental Implants", "Replace missing teeth with durable, natural-looking dental implants."],
+      ["Root Canal Treatment", "Treat infected teeth and relieve pain while preserving your natural tooth."],
+      ["Tooth Colored Fillings", "Restore decayed or damaged teeth with natural-looking tooth-colored fillings."],
+      ["Dental Aligners", "Straighten your teeth with clear aligners designed for a comfortable fit."],
+      ["Orthodontic Treatment", "Correct misaligned teeth and bite issues for a healthier smile."],
+      ["Teeth Cleaning", "Remove plaque and tartar to maintain healthy teeth and gums."],
+      ["Teeth Whitening", "Brighten stained or discolored teeth for a brighter, confident smile."],
+      ["Wisdom Tooth Removal", "Remove problematic wisdom teeth to relieve pain and prevent complications."],
+      ["Crown and Bridge", "Restore damaged or missing teeth with custom-fitted crowns and bridges."],
+      ["Dentures", "Replace multiple missing teeth for comfortable chewing and speech."],
+      ["Full Mouth Rehabilitation", "Comprehensive restorative care for worn, missing, or damaged teeth."],
+      ["Pediatric Dentistry", "Gentle, age-appropriate dental care for children."]
     ];
 
-    let activeCategory = "All";
-    let showWatchlistOnly = false;
-    let watchlist = JSON.parse(localStorage.getItem("cineprime_watchlist") || "[]");
-    let currentModalId = null;
+    const REVIEWS = [
+      ["dhaval parmar", "June 15, 2026", "Dr. Bhaumik is expert in dental care. Overall good experience."],
+      ["Pandit Hitesh", "May 29, 2026", "Had an excellent experience at Daivik Dental Clinic. Dr. Bhaumik Joshi is highly knowledgeable, professional, and took the time to thoroughly explain my treatment options during the consultation. The clinic is incredibly clean, modern, and the staff is very welcoming. I am completely satisfied with the treatment and the care I received. Highly recommend Dr. Joshi to anyone looking for a skilled and trustworthy dentist!"],
+      ["Priyanka Vaghela", "May 27, 2026", "I have always had a severe phobia of dentists, but Dr.Bhaumik Joshi and the entire team made my experience absolutely seamless! They are professional and took the time to explain every step. Highly recommend for anyone afraid of the dentist."],
+      ["Mansi Sengar", "May 27, 2026", "Excellent"],
+      ["Ayushi Patel", "May 27, 2026", "I visited a dental clinic for first time. I got my root canal treatment done and experience was good."],
+      ["kiritkumar vala", "April 14, 2026", "I had a very pleasant experience with the Dr. Bhaumik Joshi. The doctor was extremely professional/ practical, explained the entire procedure clearly, and ensured a painless treatment. The clinic was clean and well-maintained, and the staff was very supportive. Highly recommended!"]
+    ];
 
-    const navbar = document.getElementById("navbar");
-    const movieGrid = document.getElementById("movieGrid");
-    const categoryButtons = document.getElementById("categoryButtons");
-    const searchInput = document.getElementById("searchInput");
-    const watchlistCount = document.getElementById("watchlistCount");
-    const watchlistToggle = document.getElementById("watchlistToggle");
-    const gridHeading = document.getElementById("gridHeading");
+    const servicesGrid = document.getElementById("servicesGrid");
+    const footerServices = document.getElementById("footerServices");
+    const nodePills = document.getElementById("nodePills");
 
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalClose = document.getElementById("modalClose");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalMeta = document.getElementById("modalMeta");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalWatchlistBtn = document.getElementById("modalWatchlistBtn");
+    SERVICES.forEach(([title, desc], idx) => {
+      const card = document.createElement("div");
+      card.className = "glass-card service-card";
+      card.innerHTML = `<div class="service-tag">0${idx + 1 > 9 ? idx + 1 : "0" + (idx + 1)}</div><h3>${title}</h3><p style="color: var(--muted); font-size: 14px; margin-top: 8px;">${desc}</p><a href="#appointment" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--teal);font-weight:600;text-decoration:none;">Read more →</a>`;
+      servicesGrid.appendChild(card);
 
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 40);
+      const fLink = document.createElement("a");
+      fLink.href = "#services";
+      fLink.textContent = title;
+      footerServices.appendChild(fLink);
+
+      if (idx < 6) {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "node-pill" + (idx === 0 ? " active" : "");
+        pill.textContent = title;
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".node-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          document.getElementById("activeNodeTitle").textContent = title;
+          document.getElementById("activeNodeDesc").textContent = desc;
+          targetFocusAngle = (idx / 6) * Math.PI * 2;
+        });
+        nodePills.appendChild(pill);
+      }
     });
 
-    function saveWatchlist() {
-      localStorage.setItem("cineprime_watchlist", JSON.stringify(watchlist));
-      watchlistCount.textContent = watchlist.length;
-    }
+    const reviewsGrid = document.getElementById("reviewsGrid");
+    REVIEWS.forEach(([author, date, text]) => {
+      const card = document.createElement("div");
+      card.className = "glass-card review-card";
+      card.innerHTML = `<div style="color:var(--gold);font-size:14px;">★★★★★</div><p style="font-size:14px;margin:10px 0;">${text}</p><div style="font-size:13px;font-weight:700;">${author}</div><div style="font-size:12px;color:var(--muted);">${date} • Google (Trustindex verified)</div>`;
+      reviewsGrid.appendChild(card);
+    });
 
-    function renderCategories() {
-      const genres = ["All", ...new Set(MOVIES.map(m => m.genre))];
-      categoryButtons.innerHTML = genres.map(g => `
-        <button class="cat-btn ${g === activeCategory && !showWatchlistOnly ? "active" : ""}" onclick="selectCategory('${g}')">${g}</button>
-      `).join("");
-    }
-
-    function selectCategory(genre) {
-      showWatchlistOnly = false;
-      activeCategory = genre;
-      gridHeading.textContent = genre === "All" ? "Trending Now" : `${genre} Movies`;
-      renderCategories();
-      renderMovies();
-    }
-
-    function renderMovies() {
-      const query = searchInput.value.trim().toLowerCase();
-      const filtered = MOVIES.filter(m => {
-        const matchesSearch = m.title.toLowerCase().includes(query) || m.genre.toLowerCase().includes(query);
-        const matchesCategory = activeCategory === "All" || m.genre === activeCategory;
-        const matchesWatchlist = !showWatchlistOnly || watchlist.includes(m.id);
-        return matchesSearch && matchesCategory && matchesWatchlist;
+    // Subtle 3D tilt on cards
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      document.querySelectorAll(".glass-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
       });
+    }
 
-      if (filtered.length === 0) {
-        movieGrid.innerHTML = `<div class="empty-state">No movies found. Try a different search or category.</div>`;
+    // Form validation & summary (requires backend/email API for live delivery)
+    const form = document.getElementById("appointmentForm");
+    const feedback = document.getElementById("formFeedback");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const problem = document.getElementById("problemSelect").value.trim();
+      const name = document.getElementById("nameInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+      if (!problem || !name || !email) {
+        feedback.textContent = "Please fill in Problem, Name, and Email.";
         return;
       }
+      feedback.textContent = `Appointment request prepared for ${name} (${problem}). Connect a backend endpoint or call 8849564889 to confirm live booking.`;
+    });
 
-      movieGrid.innerHTML = filtered.map(m => {
-        const isSaved = watchlist.includes(m.id);
-        return `
-          <article class="movie-card" onclick="openModalById('${m.id}')">
-            <div class="poster-wrap">
-              <img src="${m.img}" alt="${m.title}" loading="lazy" />
-              <span class="card-badge">★ ${m.rating}</span>
-              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="event.stopPropagation(); toggleWatchlistById('${m.id}')" title="Save to Watchlist">
-                ${isSaved ? "✓" : "+"}
-              </button>
-            </div>
-            <div class="card-body">
-              <div class="card-title">${m.title}</div>
-              <div class="card-meta">
-                <span>${m.genre}</span>
-                <span>${m.year} • ${m.duration}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+    // Three.js procedural 3D dental implant & crown showcase
+    let targetFocusAngle = 0;
+    try {
+      const canvas = document.getElementById("dentalCanvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
 
-    function toggleWatchlistById(id) {
-      if (watchlist.includes(id)) {
-        watchlist = watchlist.filter(item => item !== id);
-      } else {
-        watchlist.push(id);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(2.2, 0.6, 6.2);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const key = new THREE.DirectionalLight(0xfff5e4, 1.35);
+      key.position.set(5, 8, 6);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x1b6b72, 0.7);
+      rim.position.set(-6, -3, -4);
+      scene.add(rim);
+
+      const group = new THREE.Group();
+      const crownMat = new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.22, metalness: 0.08 });
+      const screwMat = new THREE.MeshStandardMaterial({ color: 0xc89d54, roughness: 0.35, metalness: 0.82 });
+
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.88, 1.35, 32), crownMat);
+      crown.position.y = 0.85;
+      group.add(crown);
+
+      for (let i = 0; i < 6; i++) {
+        const thread = new THREE.Mesh(new THREE.TorusGeometry(0.56 - i * 0.04, 0.075, 14, 32), screwMat);
+        thread.rotation.x = Math.PI / 2;
+        thread.position.y = 0.05 - i * 0.26;
+        group.add(thread);
       }
-      saveWatchlist();
-      renderMovies();
-      if (currentModalId === id) {
-        updateModalWatchlistBtn(id);
+
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(1.75, 0.015, 12, 96),
+        new THREE.MeshBasicMaterial({ color: 0x1b6b72, transparent: true, opacity: 0.35 })
+      );
+      halo.rotation.x = Math.PI / 2.4;
+      group.add(halo);
+      group.position.set(1.65, -0.1, 0);
+      scene.add(group);
+
+      let scrollProgress = 0;
+      window.addEventListener("scroll", () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollProgress = window.scrollY / max;
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function tick() {
+        if (!prefersReduced) {
+          group.rotation.y += (targetFocusAngle + scrollProgress * Math.PI * 2 - group.rotation.y) * 0.05;
+          group.position.y = -0.1 + Math.sin(performance.now() * 0.0014) * 0.14;
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
       }
+      tick();
+    } catch (_) {
+      document.querySelector(".stage-wrap").style.display = "none";
     }
-
-    function updateModalWatchlistBtn(id) {
-      const isSaved = watchlist.includes(id);
-      modalWatchlistBtn.textContent = isSaved ? "✓ In Watchlist" : "+ Watchlist";
-    }
-
-    function openModalById(id) {
-      const movie = MOVIES.find(m => m.id === id);
-      if (!movie) return;
-      currentModalId = id;
-      modalImg.src = movie.img;
-      modalTitle.textContent = movie.title;
-      modalMeta.innerHTML = `<span style="color:#f5c518;font-weight:600">★ ${movie.rating}</span><span>•</span><span>${movie.year}</span><span>•</span><span>${movie.genre}</span><span>•</span><span>${movie.duration}</span>`;
-      modalDesc.textContent = movie.desc;
-      updateModalWatchlistBtn(id);
-      modalBackdrop.classList.add("open");
-    }
-
-    modalWatchlistBtn.addEventListener("click", () => {
-      if (currentModalId) toggleWatchlistById(currentModalId);
-    });
-
-    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
-    });
-
-    searchInput.addEventListener("input", renderMovies);
-
-    watchlistToggle.addEventListener("click", () => {
-      showWatchlistOnly = !showWatchlistOnly;
-      gridHeading.textContent = showWatchlistOnly ? "Your Watchlist" : (activeCategory === "All" ? "Trending Now" : `${activeCategory} Movies`);
-      renderCategories();
-      renderMovies();
-    });
-
-    saveWatchlist();
-    renderCategories();
-    renderMovies();
   </script>
 </body>
 </html>
-<script>
-    const BRAND = "CINEPRIME";
-
-    let MOVIES = [];
-    let activeCategory = "All";
-    let showWatchlistOnly = false;
-    let watchlist = JSON.parse(localStorage.getItem("cineprime_watchlist") || "[]");
-    let currentModalId = null;
-
-    const navbar = document.getElementById("navbar");
-    const movieGrid = document.getElementById("movieGrid");
-    const categoryButtons = document.getElementById("categoryButtons");
-    const searchInput = document.getElementById("searchInput");
-    const watchlistCount = document.getElementById("watchlistCount");
-    const watchlistToggle = document.getElementById("watchlistToggle");
-    const gridHeading = document.getElementById("gridHeading");
-
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalClose = document.getElementById("modalClose");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalMeta = document.getElementById("modalMeta");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalWatchlistBtn = document.getElementById("modalWatchlistBtn");
-
-    window.addEventListener("scroll", () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 40);
-    });
-
-    function saveWatchlist() {
-      localStorage.setItem("cineprime_watchlist", JSON.stringify(watchlist));
-      watchlistCount.textContent = watchlist.length;
-    }
-
-    function renderCategories() {
-      const genres = ["All", ...new Set(MOVIES.map(m => m.genre))];
-      categoryButtons.innerHTML = genres.map(g => `
-        <button class="cat-btn ${g === activeCategory && !showWatchlistOnly ? "active" : ""}" onclick="selectCategory('${g}')">${g}</button>
-      `).join("");
-    }
-
-    function selectCategory(genre) {
-      showWatchlistOnly = false;
-      activeCategory = genre;
-      gridHeading.textContent = genre === "All" ? "Trending Now" : `${genre} Movies`;
-      renderCategories();
-      renderMovies();
-    }
-
-    function renderMovies() {
-      const query = searchInput.value.trim().toLowerCase();
-      const filtered = MOVIES.filter(m => {
-        const matchesSearch = m.title.toLowerCase().includes(query) || m.genre.toLowerCase().includes(query);
-        const matchesCategory = activeCategory === "All" || m.genre === activeCategory;
-        const matchesWatchlist = !showWatchlistOnly || watchlist.includes(m.id);
-        return matchesSearch && matchesCategory && matchesWatchlist;
-      });
-
-      if (filtered.length === 0) {
-        movieGrid.innerHTML = `<div class="empty-state">No movies found. Try a different search or category.</div>`;
-        return;
-      }
-
-      movieGrid.innerHTML = filtered.map(m => {
-        const isSaved = watchlist.includes(m.id);
-        return `
-          <article class="movie-card" onclick="openModalById('${m.id}')">
-            <div class="poster-wrap">
-              <img src="${m.img}" alt="${m.title}" loading="lazy" />
-              <span class="card-badge">★ ${m.rating}</span>
-              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="event.stopPropagation(); toggleWatchlistById('${m.id}')" title="Save to Watchlist">
-                ${isSaved ? "✓" : "+"}
-              </button>
-            </div>
-            <div class="card-body">
-              <div class="card-title">${m.title}</div>
-              <div class="card-meta">
-                <span>${m.genre}</span>
-                <span>${m.year} • ${m.duration}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function toggleWatchlistById(id) {
-      if (watchlist.includes(id)) {
-        watchlist = watchlist.filter(item => item !== id);
-      } else {
-        watchlist.push(id);
-      }
-      saveWatchlist();
-      renderMovies();
-      if (currentModalId === id) {
-        updateModalWatchlistBtn(id);
-      }
-    }
-
-    function updateModalWatchlistBtn(id) {
-      const isSaved = watchlist.includes(id);
-      modalWatchlistBtn.textContent = isSaved ? "✓ In Watchlist" : "+ Watchlist";
-    }
-
-    function openModalById(id) {
-      const movie = MOVIES.find(m => m.id === id);
-      if (!movie) return;
-      currentModalId = id;
-      modalImg.src = movie.img;
-      modalTitle.textContent = movie.title;
-      modalMeta.innerHTML = `<span style="color:#f5c518;font-weight:600">★ ${movie.rating}</span><span>•</span><span>${movie.year}</span><span>•</span><span>${movie.genre}</span><span>•</span><span>${movie.duration}</span>`;
-      modalDesc.textContent = movie.desc;
-      updateModalWatchlistBtn(id);
-      modalBackdrop.classList.add("open");
-    }
-
-    modalWatchlistBtn.addEventListener("click", () => {
-      if (currentModalId) toggleWatchlistById(currentModalId);
-    });
-
-    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
-    });
-
-    searchInput.addEventListener("input", renderMovies);
-
-    watchlistToggle.addEventListener("click", () => {
-      showWatchlistOnly = !showWatchlistOnly;
-      gridHeading.textContent = showWatchlistOnly ? "Your Watchlist" : (activeCategory === "All" ? "Trending Now" : `${activeCategory} Movies`);
-      renderCategories();
-      renderMovies();
-    });
-
-    async function initMovies() {
-      try {
-        const res = await fetch("./movies.json?v=" + Date.now());
-        if (!res.ok) throw new Error("movies.json load nahi hua");
-        MOVIES = await res.json();
-      } catch (err) {
-        console.error(err);
-        movieGrid.innerHTML = `<div class="empty-state">movies.json load nahi ho paaya. JSON syntax check karo.</div>`;
-        return;
-      }
-      saveWatchlist();
-      renderCategories();
-      renderMovies();
-    }
-
-    initMovies();
-  </script>
