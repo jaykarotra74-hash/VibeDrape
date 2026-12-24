@@ -7,17 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg: #f6f4ef;
-      --surface: rgba(255, 253, 249, 0.88);
+      --surface: #fffdf9;
       --ink: #0e1726;
       --muted: #475569;
       --teal: #1b6b72;
       --gold: #c89d54;
       --line: rgba(14, 23, 38, 0.12);
-      --shadow: 0 20px 50px rgba(14, 23, 38, 0.08);
+      --shadow: 0 18px 44px rgba(14, 23, 38, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -33,33 +32,11 @@
 
     .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
 
-    .stage-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.96;
-    }
-    #dentalCanvas { width: 100%; height: 100%; display: block; }
-    .stage-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 72% 28%, rgba(200, 157, 84, 0.14), transparent 42%),
-        linear-gradient(180deg, rgba(246, 244, 239, 0.72) 0%, rgba(246, 244, 239, 0.25) 45%, rgba(246, 244, 239, 0.85) 100%);
-    }
-
-    .content-layer { position: relative; z-index: 2; }
-
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(246, 244, 239, 0.86);
+      background: rgba(246, 244, 239, 0.96);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
@@ -73,12 +50,22 @@
     }
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
       color: var(--ink);
     }
-    .brand strong { font-size: 15px; letter-spacing: 0.04em; }
-    .brand span { font-size: 11px; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      border: 1px solid var(--line);
+    }
+    .brand strong { display: block; font-size: 15px; letter-spacing: 0.03em; }
+    .brand span { display: block; font-size: 11px; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
 
     nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
     nav a {
@@ -86,17 +73,8 @@
       color: var(--ink);
       font-size: 13px;
       font-weight: 500;
-      position: relative;
     }
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0; bottom: -4px;
-      width: 0; height: 1.5px;
-      background: var(--gold);
-      transition: width 0.25s ease;
-    }
-    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--teal); }
 
     .btn-primary, .btn-ghost {
       display: inline-flex;
@@ -110,35 +88,21 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(14, 23, 38, 0.16);
-    }
-    .btn-primary:hover { transform: translateY(-2px); background: var(--teal); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--teal); }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--gold); }
 
-    section { padding: 84px 24px; }
+    section { padding: 76px 24px; }
     .container { max-width: 1240px; margin: 0 auto; }
 
-    .glass-card {
+    .card {
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--line);
-      border-radius: 28px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
-      transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
-    .glass-card:hover { border-color: rgba(200, 157, 84, 0.55); }
 
     .eyebrow {
       font-size: 11px;
@@ -149,43 +113,23 @@
       margin-bottom: 10px;
     }
     h1, h2, h3 { margin: 0; font-weight: 600; color: var(--ink); }
-    h1 { font-size: clamp(40px, 6vw, 74px); line-height: 1.02; letter-spacing: -0.02em; }
-    h2 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.015em; }
-    h3 { font-size: 21px; line-height: 1.25; }
+    h1 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(28px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.015em; }
+    h3 { font-size: 20px; line-height: 1.25; }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-      min-height: 76vh;
-    }
     .hero-panel { padding: 44px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .hero-badge {
-      margin-top: 28px;
+      margin-top: 26px;
       display: inline-flex;
       align-items: baseline;
       gap: 12px;
       padding: 14px 20px;
-      border-radius: 18px;
-      background: rgba(14, 23, 38, 0.04);
+      border-radius: 16px;
+      background: #f6f4ef;
       border: 1px solid var(--line);
     }
     .hero-badge strong { font-size: 28px; color: var(--teal); }
-
-    .stage-inspector { padding: 28px; }
-    .node-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .node-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .node-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -194,17 +138,46 @@
     .service-card, .review-card, .blog-card { padding: 24px; }
     .service-tag { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
 
-    .stat-box { padding: 28px; text-align: center; }
-    .stat-box strong { display: block; font-size: 38px; color: var(--teal); font-weight: 700; }
+    .stat-box { padding: 26px; text-align: center; }
+    .stat-box strong { display: block; font-size: 36px; color: var(--teal); font-weight: 700; }
 
     .faq-item { padding: 22px 26px; margin-bottom: 14px; }
     .faq-item summary { cursor: pointer; font-weight: 600; list-style: none; }
     .faq-item p { margin: 12px 0 0; color: var(--muted); }
 
+    /* 3D Gallery */
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gallery-card {
+      position: absolute;
+      width: 300px;
+      height: 350px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: transform 0.55s ease, opacity 0.45s ease;
+      cursor: pointer;
+    }
+    .gallery-card img { width: 100%; height: 76%; object-fit: cover; display: block; }
+    .gallery-caption { padding: 12px 16px; height: 24%; display: flex; flex-direction: column; justify-content: center; }
+    .gallery-caption strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; line-height: 1.1; }
+    .gallery-caption span { font-size: 12px; color: var(--teal); font-weight: 600; }
+    .gallery-controls { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    label { font-size: 12px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
       padding: 13px 15px;
@@ -214,31 +187,20 @@
       font: inherit;
       color: var(--ink);
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(27, 107, 114, 0.35);
-      border-color: var(--teal);
-    }
 
     .map-frame-wrap {
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--line);
-      min-height: 360px;
-      background: #e2e8f0;
+      min-height: 340px;
     }
-    .map-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      border: 0;
-      display: block;
-    }
+    .map-frame-wrap iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; }
 
     footer {
       background: var(--ink);
       color: #f8fafc;
-      padding: 64px 24px 32px;
-      margin-top: 40px;
+      padding: 60px 24px 30px;
+      margin-top: 32px;
     }
     footer a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
     footer a:hover { color: var(--gold); }
@@ -251,7 +213,7 @@
     }
     .footer-bottom {
       max-width: 1240px;
-      margin: 40px auto 0;
+      margin: 36px auto 0;
       padding-top: 20px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
@@ -263,1855 +225,424 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid, .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-4, .footer-grid, .form-grid { grid-template-columns: 1fr; }
       nav { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="stage-wrap" aria-hidden="true">
-    <canvas id="dentalCanvas"></canvas>
-  </div>
-  <div class="stage-vignette" aria-hidden="true"></div>
-
-  <div class="content-layer">
-    <header>
-      <div class="nav-inner">
-        <a class="brand" href="#home">
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <img src="1000120381.png" alt="Dental Logo" />
+        <div>
           <strong>Daivik Dental Clinic &amp; Implant Centre</strong>
           <span>CTM, Ahmedabad</span>
-        </a>
-        <nav aria-label="Primary Navigation">
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#blogs">Blog</a>
+        <a href="#location">Location</a>
+        <a href="#appointment">Contact Us</a>
+      </nav>
+      <a class="btn-primary" href="#appointment">Book Appointment</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section>
+      <div class="container card hero-panel">
+        <div class="eyebrow">Dental Care</div>
+        <h1 class="font-editorial">Your Trusted Dentist in CTM Ahmedabad for Healthy Smiles</h1>
+        <p style="color: var(--muted); margin-top: 16px; max-width: 780px;">
+          Because every smile is unique, we deliver personalized dental care using modern technology, pain-free techniques, and a compassionate approach you can trust.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#appointment">Book Appointment</a>
+          <a class="btn-ghost" href="#services">View All Services</a>
+        </div>
+        <div class="hero-badge">
+          <strong>12 +</strong>
+          <span>Years of Experience</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container card" style="padding: 40px;">
+        <div class="eyebrow">About Daivik Dental Clinic Ahmedabad</div>
+        <h2 class="font-editorial">Comfort-First Care Led by Dr. Bhaumik Joshi</h2>
+        <div class="grid-2" style="margin-top: 22px;">
+          <p style="color: var(--muted);">
+            Looking for the best dentist in CTM Ahmedabad? At Daivik Dental Clinic, we understand that visiting a dentist can feel overwhelming for many people. That's exactly why we've built a space where your comfort comes first, your questions are always welcome, and your treatment is never rushed. Whether you're coming in for a routine checkup or a complex dental procedure, you can expect honest advice, gentle care, and a team that truly listens.
+          </p>
+          <p style="color: var(--muted);">
+            When it comes to finding a trusted dental clinic in CTM Ahmedabad, experience and expertise matter. Daivik Dental Clinic is led by Dr. Bhaumik Joshi, a qualified MDS specialist with more than 12 Years of experience, who brings together advanced dental technology and evidence-based treatments to give you care that actually works — not just for today, but for years to come. Dr. Joshi believes that a good dentist doesn't just treat teeth — they take the time to understand the person behind the smile. Every treatment plan here is built around your specific needs, not a one-size-fits-all approach. Conveniently located in the CTM area of Ahmedabad, our clinic offers a full range of dental services for individuals and families. From preventive care and routine checkups to advanced dental treatments, we handle it all with the same level of attention and precision.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="eyebrow">We offer</div>
+        <h2 class="font-editorial" style="margin-bottom: 10px;">Complete Dental Care in CTM Ahmedabad</h2>
+        <p style="color: var(--muted); max-width: 780px; margin-bottom: 26px;">
+          Quality dental services that would support both immediate and future oral health objectives. In Daivik Dental Clinic &amp; Implant centre, all services are executed keeping patient comfort, safety and long term outcomes in mind.
+        </p>
+        <div class="grid-3" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container card" style="padding: 36px;">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div class="eyebrow">Clinic Gallery</div>
+          <h2 class="font-editorial">Inside Daivik Dental Clinic &amp; Care</h2>
+        </div>
+        <div class="gallery-stage" id="galleryStage"></div>
+        <div class="gallery-controls">
+          <button type="button" class="btn-ghost" id="galleryPrev">Prev</button>
+          <button type="button" class="btn-ghost" id="galleryNext">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div class="card stat-box"><strong>12+</strong><span>Years of Experience</span></div>
+          <div class="card stat-box"><strong>15000+</strong><span>Happy Patients</span></div>
+          <div class="card stat-box"><strong>500+</strong><span>Successful Implants</span></div>
+          <div class="card stat-box"><strong>10+</strong><span>Advanced Technology</span></div>
+        </div>
+        <div class="card" style="padding: 34px;">
+          <div class="eyebrow">Why Choose Us</div>
+          <h2 class="font-editorial" style="margin-bottom: 14px;">Why Patients Trust Our Dental Clinic in CTM Ahmedabad</h2>
+          <p style="color: var(--muted);">
+            As a trusted dentist in CTM Ahmedabad, we are providing values of experience, comfort, and long-term oral health. The patients are attentively taken care of and provided with efficient communication and clear recommendations. We focused on safe treatment and final results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctor">
+      <div class="container grid-2">
+        <div class="card" style="padding: 36px;">
+          <div class="eyebrow">Dr. Bhaumik Joshi</div>
+          <h2 class="font-editorial" style="margin-bottom: 14px;">Expert Dental Care in CTM Ahmedabad Led by Dr. Bhaumik Joshi</h2>
+          <p style="color: var(--muted);">
+            Dr. Bhaumik Joshi is a qualified, skilled, and caring dentist of more than 12 years of clinical practice experience and 15,000+ patients served. In first attempt, he passed the All-India entrance exam with BDS In 2014 and secured admission in Government Dental College, Chennai. He proceeded to graduate with his MDS in 2017, developing great knowledge in advanced dental practices. His clinical practice includes cosmetic dentistry, dental implants, root canal, as well as full-mouth rehabilitation. He knows that good dental care is not only the treatment but self-confidence, comfort and oral health in the long run.
+          </p>
+        </div>
+        <div class="card" style="padding: 36px;">
+          <div class="eyebrow">Daivik Dental</div>
+          <h2 class="font-editorial" style="margin-bottom: 14px;">Patient Comfort &amp; Modern Clinic Amenities</h2>
+          <p style="color: var(--muted);">
+            Calm and welcoming clinic environment designed to reduce patient anxiety. Clean and well-maintained treatment rooms following strict hygiene standards. Comfortable seating and an organized waiting area for a relaxed experience. Modern dental equipment to support efficient and smooth treatments. Friendly staff available to assist and guide patients throughout visits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="card" style="padding: 30px; margin-bottom: 22px;">
+          <div class="eyebrow">Trusted by Patients, Proven by Results</div>
+          <h2 class="font-editorial">EXCELLENT — Google 5-Star Rating</h2>
+          <p style="color: var(--muted); margin: 6px 0 0;">Discover why patients consistently rate Daivik Dental Clinic as one of the most trusted dental care providers. Based on 90 reviews (Trustindex verified).</p>
+        </div>
+        <div class="grid-3" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container" style="max-width: 960px;">
+        <div class="eyebrow">Frequently Asked Questions</div>
+        <h2 class="font-editorial" style="margin-bottom: 20px;">Patient Questions Answered</h2>
+        <details class="card faq-item" open>
+          <summary>How do I choose the right Dental Clinic in CTM Ahmedabad?</summary>
+          <p>A dental clinic must also be selected in relation to the following: experience of dentists, good communication, good hygiene, and a clinic that does not focus on short-term solutions to the treatment of the mouth but rather the long-term treatment.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What treatments are available at your Dental Clinic in CTM Ahmedabad?</summary>
+          <p>It is a clinic offering regular checkups, preventive health, dental cleaning, fillings, root canal treatment, orthodontic treatment, and other complex operations in the dental sector under a single roof.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Is dental treatment painful?</summary>
+          <p>Most of the modern dental practices are painless and non-invasive. The processes will be considered to reduce the extent of discomfort and comfort of the patient is always at heart.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What is the frequency of visiting a dentist?</summary>
+          <p>One time after every six months suffices. However, though you may not have any issues with your teeth, visiting the dentist routinely helps in getting little issues before they become serious.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Do you work with children and aged patients?</summary>
+          <p>Yes. all are kids, adults, and older patients. The care is modified according to the age, comfort and what that particular patient requires.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="blogs">
+      <div class="container">
+        <div class="eyebrow">Blogs</div>
+        <h2 class="font-editorial" style="margin-bottom: 20px;">Latest Dental Guides</h2>
+        <div class="grid-3">
+          <article class="card blog-card">
+            <div class="service-tag">December 23, 2026</div>
+            <h3 class="font-editorial" style="font-size: 25px; margin-top: 8px;">Painless Root Canal in Ahmedabad</h3>
+            <p style="color: var(--muted); font-size: 14px;">What Is a Painless Root Canal and How Does Modern Dentistry Make It Possible? A toothache is easy to ignore at first. But when it starts disturbing your sleep…</p>
+          </article>
+          <article class="card blog-card">
+            <div class="service-tag">December 7, 2026</div>
+            <h3 class="font-editorial" style="font-size: 25px; margin-top: 8px;">7 Common Dental Problems That Can Be Corrected with Orthodontic Treatment</h3>
+            <p style="color: var(--muted); font-size: 14px;">Not everyone is happy with the way their teeth are aligned. For some, the concern…</p>
+          </article>
+          <article class="card blog-card">
+            <div class="service-tag">November 18, 2026</div>
+            <h3 class="font-editorial" style="font-size: 25px; margin-top: 8px;">Dental Implant Care in Ahmedabad</h3>
+            <p style="color: var(--muted); font-size: 14px;">Dental implant surgery is the best solution to use in order to replace missing teeth…</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointment">
+      <div class="container" style="max-width: 920px;">
+        <div class="card" style="padding: 38px;">
+          <div class="eyebrow">Book Appointment</div>
+          <h2 class="font-editorial" style="margin-bottom: 8px;">Schedule your visit with our specialists at a time that works best for you.</h2>
+          <form id="appointmentForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="problemSelect">Problem *</label>
+              <select id="problemSelect" required>
+                <option value="">Select Problem</option>
+                <option>Dental Implants</option>
+                <option>Root Canal Treatment</option>
+                <option>Tooth Colored Fillings</option>
+                <option>Dental Aligners</option>
+                <option>Orthodontic Treatment</option>
+                <option>Teeth Cleaning</option>
+                <option>Teeth Whitening</option>
+                <option>Wisdom Tooth Removal</option>
+                <option>Crown and Bridge</option>
+                <option>Dentures</option>
+                <option>Full Mouth Rehabilitation</option>
+                <option>Pediatric Dentistry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nameInput">Name *</label>
+              <input id="nameInput" type="text" required placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="emailInput">Email *</label>
+              <input id="emailInput" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="phoneInput">Phone</label>
+              <input id="phoneInput" type="tel" placeholder="8849564889" />
+            </div>
+            <div class="field full">
+              <label for="yourProblemInput">Your Problem</label>
+              <input id="yourProblemInput" type="text" placeholder="Briefly describe your concern" />
+            </div>
+            <div class="field full">
+              <label for="messageInput">Message</label>
+              <textarea id="messageInput" rows="3" placeholder="Preferred day or additional notes"></textarea>
+            </div>
+            <div class="field full">
+              <button class="btn-primary" type="submit">Submit</button>
+              <div id="formFeedback" role="status" style="margin-top: 10px; font-size: 14px; color: var(--teal);"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container card" style="padding: 38px;">
+        <div class="grid-2" style="align-items: stretch;">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+            <div>
+              <div class="eyebrow">Clinic Location</div>
+              <h2 class="font-editorial">Visit Daivik Dental Clinic &amp; Implant Centre</h2>
+              <p style="color: var(--muted); margin-top: 12px;">
+                First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad
+              </p>
+              <p style="margin: 8px 0;"><strong>Call Us:</strong> <a href="tel:8849564889" style="color: var(--teal); font-weight: 600;">8849564889</a></p>
+              <p style="margin: 8px 0; color: var(--muted);">
+                <strong>Timing:</strong> 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)
+              </p>
+            </div>
+            <div class="hero-actions" style="margin-top: 0;">
+              <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Daivik+Dental+Clinic+CTM+Ahmedabad" target="_blank" rel="noopener">Get Directions</a>
+              <a class="btn-ghost" href="tel:8849564889">Call 8849564889</a>
+              <a class="btn-ghost" href="https://wa.me/918849564889" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              title="Daivik Dental Clinic CTM Ahmedabad Google Map"
+              src="https://www.google.com/maps?q=Daivik+Dental+Clinic+CTM+Ahmedabad&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong style="font-size: 18px;">Daivik Dental Clinic &amp; Implant Centre</strong>
+        <p style="color: #94a3b8; font-size: 14px;">First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad</p>
+        <p style="font-size: 14px;">Call Us: <a href="tel:8849564889">8849564889</a></p>
+        <p style="font-size: 13px; color: #cbd5e1;">Timing: 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)</p>
+      </div>
+      <div>
+        <strong style="display: block; margin-bottom: 10px;">Quick Links</strong>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
           <a href="#services">Services</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#faq">FAQ</a>
-          <a href="#blogs">Blog</a>
-          <a href="#location">Location</a>
-          <a href="#appointment">Contact Us</a>
-        </nav>
-        <a class="btn-primary" href="#appointment">Book Appointment</a>
-      </div>
-    </header>
-
-    <main id="home">
-      <section>
-        <div class="container hero-grid">
-          <div class="glass-card hero-panel">
-            <div class="eyebrow">Dental Care</div>
-            <h1 class="font-editorial">Your Trusted Dentist in CTM Ahmedabad for Healthy Smiles</h1>
-            <p style="color: var(--muted); margin-top: 16px;">
-              Because every smile is unique, we deliver personalized dental care using modern technology, pain-free techniques, and a compassionate approach you can trust.
-            </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#appointment">Book Appointment</a>
-              <a class="btn-ghost" href="#services">View All Services</a>
-            </div>
-            <div class="hero-badge">
-              <strong>12 +</strong>
-              <span>Years of Experience</span>
-            </div>
-          </div>
-
-          <aside class="glass-card stage-inspector" aria-label="Interactive 3D Dental Specimen Inspector">
-            <div class="eyebrow">Interactive 3D Clinical Study</div>
-            <h3 id="activeNodeTitle" class="font-editorial" style="font-size: 28px;">Dental Implants</h3>
-            <p id="activeNodeDesc" style="color: var(--muted); font-size: 14px; margin-top: 6px;">
-              Replace missing teeth with durable, natural-looking dental implants.
-            </p>
-            <div class="node-pills" id="nodePills"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="container glass-card" style="padding: 44px;">
-          <div class="eyebrow">About Daivik Dental Clinic Ahmedabad</div>
-          <h2 class="font-editorial">Comfort-First Care Led by Dr. Bhaumik Joshi</h2>
-          <div class="grid-2" style="margin-top: 24px;">
-            <p style="color: var(--muted);">
-              Looking for the best dentist in CTM Ahmedabad? At Daivik Dental Clinic, we understand that visiting a dentist can feel overwhelming for many people. That's exactly why we've built a space where your comfort comes first, your questions are always welcome, and your treatment is never rushed. Whether you're coming in for a routine checkup or a complex dental procedure, you can expect honest advice, gentle care, and a team that truly listens.
-            </p>
-            <p style="color: var(--muted);">
-              When it comes to finding a trusted dental clinic in CTM Ahmedabad, experience and expertise matter. Daivik Dental Clinic is led by Dr. Bhaumik Joshi, a qualified MDS specialist with more than 12 Years of experience, who brings together advanced dental technology and evidence-based treatments to give you care that actually works — not just for today, but for years to come. Dr. Joshi believes that a good dentist doesn't just treat teeth — they take the time to understand the person behind the smile. Every treatment plan here is built around your specific needs, not a one-size-fits-all approach. Conveniently located in the CTM area of Ahmedabad, our clinic offers a full range of dental services for individuals and families. From preventive care and routine checkups to advanced dental treatments, we handle it all with the same level of attention and precision.
-            </p>
-          </div>
-          <div class="hero-actions">
-            <a class="btn-ghost" href="#doctor">Read More</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="services">
-        <div class="container">
-          <div class="eyebrow">We offer</div>
-          <h2 class="font-editorial" style="margin-bottom: 10px;">Complete Dental Care in CTM Ahmedabad</h2>
-          <p style="color: var(--muted); max-width: 780px; margin-bottom: 28px;">
-            Quality dental services that would support both immediate and future oral health objectives. In Daivik Dental Clinic &amp; Implant centre, all services are executed keeping patient comfort, safety and long term outcomes in mind.
-          </p>
-          <div class="grid-3" id="servicesGrid"></div>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#appointment">Ready to Book Your Appointment?</a>
-            <a class="btn-ghost" href="#appointment">Contact Us</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="why-us">
-        <div class="container">
-          <div class="grid-4" style="margin-bottom: 28px;">
-            <div class="glass-card stat-box"><strong>12+</strong><span>Years of Experience</span></div>
-            <div class="glass-card stat-box"><strong>15000+</strong><span>Happy Patients</span></div>
-            <div class="glass-card stat-box"><strong>500+</strong><span>Successful Implants</span></div>
-            <div class="glass-card stat-box"><strong>10+</strong><span>Advanced Technology</span></div>
-          </div>
-
-          <div class="grid-3" style="margin-bottom: 24px;">
-            <div class="glass-card service-card">
-              <h3>Experienced Dental Team</h3>
-              <p style="color: var(--muted); font-size: 14px;">Experts in providing care treatment based on consistent clinical skills.</p>
-            </div>
-            <div class="glass-card service-card">
-              <h3>Comfort-Focused Clinic Environment</h3>
-              <p style="color: var(--muted); font-size: 14px;">Hygienic environments that will make the experience of visiting a dentist less stressful.</p>
-            </div>
-            <div class="glass-card service-card">
-              <h3>Flexible Treatment Planning</h3>
-              <p style="color: var(--muted); font-size: 14px;">Clear pricing and payment options that suit individual treatment needs.</p>
-            </div>
-          </div>
-
-          <div class="glass-card" style="padding: 36px;">
-            <div class="eyebrow">Why Choose Us</div>
-            <h2 class="font-editorial" style="margin-bottom: 18px;">Why Patients Trust Our Dental Clinic in CTM Ahmedabad</h2>
-            <p style="color: var(--muted);">
-              As a trusted dentist in CTM Ahmedabad, we are providing values of experience, comfort, and long-term oral health. The patients are attentively taken care of and provided with efficient communication and clear recommendations. We focused on safe treatment and final results.
-            </p>
-            <div class="grid-3" style="margin-top: 20px;">
-              <div><strong>Personalised Dental Care</strong><p style="color: var(--muted); font-size: 14px;">Custom treatment plans based on oral condition and patient goals.</p></div>
-              <div><strong>Modern Dental Technology</strong><p style="color: var(--muted); font-size: 14px;">Advanced equipment supporting accurate diagnosis and efficient dental procedures.</p></div>
-              <div><strong>Reliable Treatment Outcomes</strong><p style="color: var(--muted); font-size: 14px;">Consistent results achieved through ethical practices and preventive-focused care.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="doctor">
-        <div class="container grid-2">
-          <div class="glass-card" style="padding: 38px;">
-            <div class="eyebrow">Dr. Bhaumik Joshi</div>
-            <h2 class="font-editorial" style="margin-bottom: 16px;">Expert Dental Care in CTM Ahmedabad Led by Dr. Bhaumik Joshi</h2>
-            <p style="color: var(--muted);">
-              Dr. Bhaumik Joshi is a qualified, skilled, and caring dentist of more than 12 years of clinical practice experience and 15,000+ patients served. In first attempt, he passed the All-India entrance exam with BDS In 2014 and secured admission in Government Dental College, Chennai. He proceeded to graduate with his MDS in 2017, developing great knowledge in advanced dental practices. His clinical practice includes cosmetic dentistry, dental implants, root canal, as well as full-mouth rehabilitation. He knows that good dental care is not only the treatment but self-confidence, comfort and oral health in the long run.
-            </p>
-          </div>
-          <div class="glass-card" style="padding: 38px;">
-            <div class="eyebrow">Daivik Dental</div>
-            <h2 class="font-editorial" style="margin-bottom: 16px;">Patient Comfort &amp; Modern Clinic Amenities</h2>
-            <p style="color: var(--muted);">
-              Calm and welcoming clinic environment designed to reduce patient anxiety. Clean and well-maintained treatment rooms following strict hygiene standards. Comfortable seating and an organized waiting area for a relaxed experience. Modern dental equipment to support efficient and smooth treatments. Friendly staff available to assist and guide patients throughout visits.
-            </p>
-            <hr style="border: 0; border-top: 1px solid var(--line); margin: 22px 0;" />
-            <div class="eyebrow">Our Approach to Quality Dental Care</div>
-            <ul style="margin: 0; padding-left: 18px; color: var(--muted);">
-              <li><strong>Patient-Centred Approach:</strong> Every treatment is planned with the patient's comfort, understanding, and long-term oral health in mind.</li>
-              <li><strong>Skilled Clinical Practice:</strong> Dental care is delivered by experienced professionals using proven methods and up-to-date techniques.</li>
-              <li><strong>Focus on Ongoing Oral Health:</strong> The treatment does not stop the care. A patient is also guided and supported to continue smiling healthy over time.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="reviews">
-        <div class="container">
-          <div class="glass-card" style="padding: 32px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
-            <div>
-              <div class="eyebrow">Trusted by Patients, Proven by Results</div>
-              <h2 class="font-editorial">EXCELLENT — Google 5-Star Rating</h2>
-              <p style="color: var(--muted); margin: 6px 0 0;">Discover why patients consistently rate Daivik Dental Clinic as one of the most trusted dental care providers. Based on 90 reviews (Trustindex verified).</p>
-            </div>
-            <div style="font-size: 22px; color: var(--gold);" aria-label="5 out of 5 stars">★★★★★</div>
-          </div>
-          <div class="grid-3" id="reviewsGrid"></div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="container" style="max-width: 960px;">
-          <div class="eyebrow">Frequently Asked Questions</div>
-          <h2 class="font-editorial" style="margin-bottom: 22px;">Patient Questions Answered</h2>
-          <details class="glass-card faq-item" open>
-            <summary>How do I choose the right Dental Clinic in CTM Ahmedabad?</summary>
-            <p>A dental clinic must also be selected in relation to the following: experience of dentists, good communication, good hygiene, and a clinic that does not focus on short-term solutions to the treatment of the mouth but rather the long-term treatment.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary>What treatments are available at your Dental Clinic in CTM Ahmedabad?</summary>
-            <p>It is a clinic offering regular checkups, preventive health, dental cleaning, fillings, root canal treatment, orthodontic treatment, and other complex operations in the dental sector under a single roof.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary>Is dental treatment painful?</summary>
-            <p>Most of the modern dental practices are painless and non-invasive. The processes will be considered to reduce the extent of discomfort and comfort of the patient is always at heart.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary>What is the frequency of visiting a dentist?</summary>
-            <p>One time after every six months suffices. However, though you may not have any issues with your teeth, visiting the dentist routinely helps in getting little issues before they become serious.</p>
-          </details>
-          <details class="glass-card faq-item">
-            <summary>Do you work with children and aged patients?</summary>
-            <p>Yes. all are kids, adults, and older patients. The care is modified according to the age, comfort and what that particular patient requires.</p>
-          </details>
-        </div>
-      </section>
-
-      <section id="blogs">
-        <div class="container">
-          <div class="eyebrow">Blogs</div>
-          <h2 class="font-editorial" style="margin-bottom: 22px;">Latest Dental Guides</h2>
-          <div class="grid-3">
-            <article class="glass-card blog-card">
-              <div class="service-tag">December 23, 2026</div>
-              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">Painless Root Canal in Ahmedabad</h3>
-              <p style="color: var(--muted); font-size: 14px;">What Is a Painless Root Canal and How Does Modern Dentistry Make It Possible? A toothache is easy to ignore at first. But when it starts disturbing your sleep…</p>
-            </article>
-            <article class="glass-card blog-card">
-              <div class="service-tag">December 7, 2026</div>
-              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">7 Common Dental Problems That Can Be Corrected with Orthodontic Treatment</h3>
-              <p style="color: var(--muted); font-size: 14px;">Not everyone is happy with the way their teeth are aligned. For some, the concern…</p>
-            </article>
-            <article class="glass-card blog-card">
-              <div class="service-tag">November 18, 2026</div>
-              <h3 class="font-editorial" style="font-size: 26px; margin-top: 8px;">Dental Implant Care in Ahmedabad</h3>
-              <p style="color: var(--muted); font-size: 14px;">Dental implant surgery is the best solution to use in order to replace missing teeth…</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="appointment">
-        <div class="container" style="max-width: 920px;">
-          <div class="glass-card" style="padding: 40px;">
-            <div class="eyebrow">Book Appointment</div>
-            <h2 class="font-editorial" style="margin-bottom: 8px;">Schedule your visit with our specialists at a time that works best for you.</h2>
-            <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">
-              We provide gentle, reliable, and modern dental treatments focused on long-term oral health and patient comfort.
-            </p>
-            <form id="appointmentForm" class="form-grid" novalidate>
-              <div class="field">
-                <label for="problemSelect">Problem *</label>
-                <select id="problemSelect" required>
-                  <option value="">Select Problem</option>
-                  <option>Dental Implants</option>
-                  <option>Root Canal Treatment</option>
-                  <option>Tooth Colored Fillings</option>
-                  <option>Dental Aligners</option>
-                  <option>Orthodontic Treatment</option>
-                  <option>Teeth Cleaning</option>
-                  <option>Teeth Whitening</option>
-                  <option>Wisdom Tooth Removal</option>
-                  <option>Crown and Bridge</option>
-                  <option>Dentures</option>
-                  <option>Full Mouth Rehabilitation</option>
-                  <option>Pediatric Dentistry</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="nameInput">Name *</label>
-                <input id="nameInput" type="text" required placeholder="Your full name" />
-              </div>
-              <div class="field">
-                <label for="emailInput">Email *</label>
-                <input id="emailInput" type="email" required placeholder="you@example.com" />
-              </div>
-              <div class="field">
-                <label for="phoneInput">Phone</label>
-                <input id="phoneInput" type="tel" placeholder="8849564889" />
-              </div>
-              <div class="field full">
-                <label for="yourProblemInput">Your Problem</label>
-                <input id="yourProblemInput" type="text" placeholder="Briefly describe your concern" />
-              </div>
-              <div class="field full">
-                <label for="messageInput">Message</label>
-                <textarea id="messageInput" rows="3" placeholder="Preferred day or additional notes"></textarea>
-              </div>
-              <div class="field full">
-                <button class="btn-primary" type="submit">Submit</button>
-                <div id="formFeedback" role="status" style="margin-top: 10px; font-size: 14px; color: var(--teal);"></div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <section id="location">
-        <div class="container glass-card" style="padding: 40px;">
-          <div class="grid-2" style="align-items: stretch;">
-            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
-              <div>
-                <div class="eyebrow">Clinic Location</div>
-                <h2 class="font-editorial">Visit Daivik Dental Clinic &amp; Implant Centre</h2>
-                <p style="color: var(--muted); margin-top: 12px;">
-                  First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad
-                </p>
-                <p style="margin: 8px 0;"><strong>Call Us:</strong> <a href="tel:8849564889" style="color: var(--teal); font-weight: 600;">8849564889</a></p>
-                <p style="margin: 8px 0; color: var(--muted);">
-                  <strong>Timing:</strong> 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)
-                </p>
-              </div>
-              <div class="hero-actions" style="margin-top: 0;">
-                <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Daivik+Dental+Clinic+CTM+Ahmedabad" target="_blank" rel="noopener">Get Directions</a>
-                <a class="btn-ghost" href="tel:8849564889">Call 8849564889</a>
-                <a class="btn-ghost" href="https://wa.me/918849564889" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
-            </div>
-            <div class="map-frame-wrap">
-              <iframe
-                title="Daivik Dental Clinic CTM Ahmedabad Google Map"
-                src="https://www.google.com/maps?q=Daivik+Dental+Clinic+CTM+Ahmedabad&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-grid">
-        <div>
-          <strong style="font-size: 18px;">Daivik Dental Clinic &amp; Implant Centre</strong>
-          <p style="color: #94a3b8; font-size: 14px;">
-            First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad
-          </p>
-          <p style="font-size: 14px;">Call Us: <a href="tel:8849564889">8849564889</a></p>
-          <p style="font-size: 13px; color: #cbd5e1;">
-            Timing: 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)
-          </p>
-          <div style="display: flex; gap: 14px; margin-top: 10px;">
-            <a href="#appointment">Facebook</a>
-            <a href="#appointment">Instagram</a>
-            <a href="https://wa.me/918849564889" target="_blank" rel="noopener">Whatsapp</a>
-          </div>
-        </div>
-        <div>
-          <strong style="display: block; margin-bottom: 10px;">Quick Links</strong>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#services">Services</a>
-            <a href="#appointment">Contact</a>
-          </div>
-        </div>
-        <div>
-          <strong style="display: block; margin-bottom: 10px;">Our Services</strong>
-          <div style="display: flex; flex-direction: column; gap: 5px;" id="footerServices"></div>
-        </div>
-        <div>
-          <strong style="display: block; margin-bottom: 10px;">Legal</strong>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <a href="#appointment">Terms &amp; Conditions</a>
-            <a href="#appointment">Privacy Policy</a>
-          </div>
+          <a href="#appointment">Contact</a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>Copyright 2026 Daivik Dental Clinic. All Rights Reserved.</span>
-        <span>CTM, Ahmedabad • 8849564889</span>
+      <div>
+        <strong style="display: block; margin-bottom: 10px;">Our Services</strong>
+        <div style="display: flex; flex-direction: column; gap: 5px;" id="footerServices"></div>
       </div>
-    </footer>
-  </div>
+      <div>
+        <strong style="display: block; margin-bottom: 10px;">Legal</strong>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <a href="#appointment">Terms &amp; Conditions</a>
+          <a href="#appointment">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright 2026 Daivik Dental Clinic. All Rights Reserved.</span>
+      <span>CTM, Ahmedabad • 8849564889</span>
+    </div>
+  </footer>
 
   <script>
-    const SERVICES = [
-      ["Dental Implants", "Replace missing teeth with durable, natural-looking dental implants."],
-      ["Root Canal Treatment", "Treat infected teeth and relieve pain while preserving your natural tooth."],
-      ["Tooth Colored Fillings", "Restore decayed or damaged teeth with natural-looking tooth-colored fillings."],
-      ["Dental Aligners", "Straighten your teeth with clear aligners designed for a comfortable fit."],
-      ["Orthodontic Treatment", "Correct misaligned teeth and bite issues for a healthier smile."],
-      ["Teeth Cleaning", "Remove plaque and tartar to maintain healthy teeth and gums."],
-      ["Teeth Whitening", "Brighten stained or discolored teeth for a brighter, confident smile."],
-      ["Wisdom Tooth Removal", "Remove problematic wisdom teeth to relieve pain and prevent complications."],
-      ["Crown and Bridge", "Restore damaged or missing teeth with custom-fitted crowns and bridges."],
-      ["Dentures", "Replace multiple missing teeth for comfortable chewing and speech."],
-      ["Full Mouth Rehabilitation", "Comprehensive restorative care for worn, missing, or damaged teeth."],
-      ["Pediatric Dentistry", "Gentle, age-appropriate dental care for children."]
-    ];
+    (function () {
+      const SERVICES = [
+        ["Dental Implants", "Replace missing teeth with durable, natural-looking dental implants."],
+        ["Root Canal Treatment", "Treat infected teeth and relieve pain while preserving your natural tooth."],
+        ["Tooth Colored Fillings", "Restore decayed or damaged teeth with natural-looking tooth-colored fillings."],
+        ["Dental Aligners", "Straighten your teeth with clear aligners designed for a comfortable fit."],
+        ["Orthodontic Treatment", "Correct misaligned teeth and bite issues for a healthier smile."],
+        ["Teeth Cleaning", "Remove plaque and tartar to maintain healthy teeth and gums."],
+        ["Teeth Whitening", "Brighten stained or discolored teeth for a brighter, confident smile."],
+        ["Wisdom Tooth Removal", "Remove problematic wisdom teeth to relieve pain and prevent complications."],
+        ["Crown and Bridge", "Restore damaged or missing teeth with custom-fitted crowns and bridges."],
+        ["Dentures", "Replace multiple missing teeth for comfortable chewing and speech."],
+        ["Full Mouth Rehabilitation", "Comprehensive restorative care for worn, missing, or damaged teeth."],
+        ["Pediatric Dentistry", "Gentle, age-appropriate dental care for children."]
+      ];
 
-    const REVIEWS = [
-      ["dhaval parmar", "June 15, 2026", "Dr. Bhaumik is expert in dental care. Overall good experience."],
-      ["Pandit Hitesh", "May 29, 2026", "Had an excellent experience at Daivik Dental Clinic. Dr. Bhaumik Joshi is highly knowledgeable, professional, and took the time to thoroughly explain my treatment options during the consultation. The clinic is incredibly clean, modern, and the staff is very welcoming. I am completely satisfied with the treatment and the care I received. Highly recommend Dr. Joshi to anyone looking for a skilled and trustworthy dentist!"],
-      ["Priyanka Vaghela", "May 27, 2026", "I have always had a severe phobia of dentists, but Dr.Bhaumik Joshi and the entire team made my experience absolutely seamless! They are professional and took the time to explain every step. Highly recommend for anyone afraid of the dentist."],
-      ["Mansi Sengar", "May 27, 2026", "Excellent"],
-      ["Ayushi Patel", "May 27, 2026", "I visited a dental clinic for first time. I got my root canal treatment done and experience was good."],
-      ["kiritkumar vala", "April 14, 2026", "I had a very pleasant experience with the Dr. Bhaumik Joshi. The doctor was extremely professional/ practical, explained the entire procedure clearly, and ensured a painless treatment. The clinic was clean and well-maintained, and the staff was very supportive. Highly recommended!"]
-    ];
+      const REVIEWS = [
+        ["dhaval parmar", "June 15, 2026", "Dr. Bhaumik is expert in dental care. Overall good experience."],
+        ["Pandit Hitesh", "May 29, 2026", "Had an excellent experience at Daivik Dental Clinic. Dr. Bhaumik Joshi is highly knowledgeable, professional, and took the time to thoroughly explain my treatment options during the consultation. The clinic is incredibly clean, modern, and the staff is very welcoming. I am completely satisfied with the treatment and the care I received. Highly recommend Dr. Joshi to anyone looking for a skilled and trustworthy dentist!"],
+        ["Priyanka Vaghela", "May 27, 2026", "I have always had a severe phobia of dentists, but Dr.Bhaumik Joshi and the entire team made my experience absolutely seamless! They are professional and took the time to explain every step. Highly recommend for anyone afraid of the dentist."],
+        ["Mansi Sengar", "May 27, 2026", "Excellent"],
+        ["Ayushi Patel", "May 27, 2026", "I visited a dental clinic for first time. I got my root canal treatment done and experience was good."],
+        ["kiritkumar vala", "April 14, 2026", "I had a very pleasant experience with the Dr. Bhaumik Joshi. The doctor was extremely professional/ practical, explained the entire procedure clearly, and ensured a painless treatment. The clinic was clean and well-maintained, and the staff was very supportive. Highly recommended!"]
+      ];
 
-    const servicesGrid = document.getElementById("servicesGrid");
-    const footerServices = document.getElementById("footerServices");
-    const nodePills = document.getElementById("nodePills");
+      const PHOTOS = [
+        ["Modern Dental Care Suite", "Advanced Equipment & Hygiene", "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85"],
+        ["Precision Smile Consultation", "Personalized Treatment Plans", "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=85"],
+        ["Painless Root Canal Care", "Comfort-First Dentistry", "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85"],
+        ["Dental Implants & Crowns", "Natural-Looking Restoration", "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85"],
+        ["Teeth Whitening & Cleaning", "Brighter, Healthier Smiles", "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=85"],
+        ["Clear Aligners & Orthodontics", "Custom Comfortable Fit", "https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=900&q=85"],
+        ["Sterile Treatment Rooms", "Strict Safety Standards", "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=85"],
+        ["Family & Pediatric Care", "Gentle Care for Every Age", "https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=900&q=85"]
+      ];
 
-    SERVICES.forEach(([title, desc], idx) => {
-      const card = document.createElement("div");
-      card.className = "glass-card service-card";
-      card.innerHTML = `<div class="service-tag">${String(idx + 1).padStart(2, "0")}</div><h3>${title}</h3><p style="color: var(--muted); font-size: 14px; margin-top: 8px;">${desc}</p><a href="#appointment" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--teal);font-weight:600;text-decoration:none;">Read more →</a>`;
-      servicesGrid.appendChild(card);
+      const servicesGrid = document.getElementById("servicesGrid");
+      const footerServices = document.getElementById("footerServices");
+      SERVICES.forEach(([title, desc], i) => {
+        const card = document.createElement("div");
+        card.className = "card service-card";
+        card.innerHTML = `<div class="service-tag">${String(i + 1).padStart(2, "0")}</div><h3>${title}</h3><p style="color:var(--muted);font-size:14px;margin-top:8px;">${desc}</p>`;
+        servicesGrid.appendChild(card);
 
-      const fLink = document.createElement("a");
-      fLink.href = "#services";
-      fLink.textContent = title;
-      footerServices.appendChild(fLink);
-
-      if (idx < 6) {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "node-pill" + (idx === 0 ? " active" : "");
-        pill.textContent = title;
-        pill.addEventListener("click", () => {
-          document.querySelectorAll(".node-pill").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          document.getElementById("activeNodeTitle").textContent = title;
-          document.getElementById("activeNodeDesc").textContent = desc;
-          targetFocusAngle = (idx / 6) * Math.PI * 2;
-        });
-        nodePills.appendChild(pill);
-      }
-    });
-
-    const reviewsGrid = document.getElementById("reviewsGrid");
-    REVIEWS.forEach(([author, date, text]) => {
-      const card = document.createElement("div");
-      card.className = "glass-card review-card";
-      card.innerHTML = `<div style="color:var(--gold);font-size:14px;">★★★★★</div><p style="font-size:14px;margin:10px 0;">${text}</p><div style="font-size:13px;font-weight:700;">${author}</div><div style="font-size:12px;color:var(--muted);">${date} • Google (Trustindex verified)</div>`;
-      reviewsGrid.appendChild(card);
-    });
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced) {
-      document.querySelectorAll(".glass-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
-      });
-    }
-
-    const form = document.getElementById("appointmentForm");
-    const feedback = document.getElementById("formFeedback");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const problem = document.getElementById("problemSelect").value.trim();
-      const name = document.getElementById("nameInput").value.trim();
-      const email = document.getElementById("emailInput").value.trim();
-      if (!problem || !name || !email) {
-        feedback.textContent = "Please fill in Problem, Name, and Email.";
-        return;
-      }
-      feedback.textContent = `Appointment request prepared for ${name} (${problem}). Connect a backend endpoint or call 8849564889 to confirm live booking.`;
-    });
-
-    let targetFocusAngle = 0;
-    try {
-      const canvas = document.getElementById("dentalCanvas");
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(2.2, 0.6, 6.2);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const key = new THREE.DirectionalLight(0xfff5e4, 1.35);
-      key.position.set(5, 8, 6);
-      scene.add(key);
-      const rim = new THREE.DirectionalLight(0x1b6b72, 0.7);
-      rim.position.set(-6, -3, -4);
-      scene.add(rim);
-
-      const group = new THREE.Group();
-      const crownMat = new THREE.MeshStandardMaterial({ color: 0xfaf7f0, roughness: 0.22, metalness: 0.08 });
-      const screwMat = new THREE.MeshStandardMaterial({ color: 0xc89d54, roughness: 0.35, metalness: 0.82 });
-
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.88, 1.35, 32), crownMat);
-      crown.position.y = 0.85;
-      group.add(crown);
-
-      for (let i = 0; i < 6; i++) {
-        const thread = new THREE.Mesh(new THREE.TorusGeometry(0.56 - i * 0.04, 0.075, 14, 32), screwMat);
-        thread.rotation.x = Math.PI / 2;
-        thread.position.y = 0.05 - i * 0.26;
-        group.add(thread);
-      }
-
-      const halo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.75, 0.015, 12, 96),
-        new THREE.MeshBasicMaterial({ color: 0x1b6b72, transparent: true, opacity: 0.35 })
-      );
-      halo.rotation.x = Math.PI / 2.4;
-      group.add(halo);
-      group.position.set(1.65, -0.1, 0);
-      scene.add(group);
-
-      let scrollProgress = 0;
-      window.addEventListener("scroll", () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollProgress = window.scrollY / max;
-      }, { passive: true });
-
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        const link = document.createElement("a");
+        link.href = "#services";
+        link.textContent = title;
+        footerServices.appendChild(link);
       });
 
-      function tick() {
-        if (!prefersReduced) {
-          group.rotation.y += (targetFocusAngle + scrollProgress * Math.PI * 2 - group.rotation.y) * 0.05;
-          group.position.y = -0.1 + Math.sin(performance.now() * 0.0014) * 0.14;
+      const reviewsGrid = document.getElementById("reviewsGrid");
+      REVIEWS.forEach(([author, date, text]) => {
+        const card = document.createElement("div");
+        card.className = "card review-card";
+        card.innerHTML = `<div style="color:var(--gold);font-size:14px;">★★★★★</div><p style="font-size:14px;margin:10px 0;">${text}</p><div style="font-size:13px;font-weight:700;">${author}</div><div style="font-size:12px;color:var(--muted);">${date} • Google (Trustindex verified)</div>`;
+        reviewsGrid.appendChild(card);
+      });
+
+      const galleryStage = document.getElementById("galleryStage");
+      const galleryCards = PHOTOS.map(([title, sub, img], idx) => {
+        const el = document.createElement("div");
+        el.className = "gallery-card";
+        el.innerHTML = `<img src="${img}" alt="${title}" loading="lazy" /><div class="gallery-caption"><strong>${title}</strong><span>${sub}</span></div>`;
+        el.addEventListener("click", () => { activeSlide = idx; renderGallery(); });
+        galleryStage.appendChild(el);
+        return el;
+      });
+
+      let activeSlide = 0;
+      function renderGallery() {
+        const total = galleryCards.length;
+        const step = window.innerWidth < 640 ? 140 : 210;
+        galleryCards.forEach((card, i) => {
+          let offset = i - activeSlide;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const abs = Math.abs(offset);
+          card.style.transform = `translateX(${offset * step}px) translateZ(${-abs * 130}px) rotateY(${offset * -22}deg) scale(${Math.max(0.75, 1 - abs * 0.12)})`;
+          card.style.opacity = abs > 3 ? 0 : Math.max(0.3, 1 - abs * 0.25);
+          card.style.zIndex = 20 - abs;
+        });
+      }
+      document.getElementById("galleryPrev").addEventListener("click", () => {
+        activeSlide = (activeSlide - 1 + galleryCards.length) % galleryCards.length;
+        renderGallery();
+      });
+      document.getElementById("galleryNext").addEventListener("click", () => {
+        activeSlide = (activeSlide + 1) % galleryCards.length;
+        renderGallery();
+      });
+      window.addEventListener("resize", renderGallery);
+      renderGallery();
+
+      const form = document.getElementById("appointmentForm");
+      const feedback = document.getElementById("formFeedback");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const problem = document.getElementById("problemSelect").value.trim();
+        const name = document.getElementById("nameInput").value.trim();
+        const email = document.getElementById("emailInput").value.trim();
+        if (!problem || !name || !email) {
+          feedback.textContent = "Please fill in Problem, Name, and Email.";
+          return;
         }
-        renderer.render(scene, camera);
-        requestAnimationFrame(tick);
-      }
-      tick();
-    } catch (_) {
-      document.querySelector(".stage-wrap").style.display = "none";
-    }
+        feedback.textContent = `Appointment request prepared for ${name} (${problem}). Connect a backend endpoint or call 8849564889 to confirm live booking.`;
+      });
+    })();
   </script>
 </body>
 </html>
-<!-- Daivik Dental 3D Interactive Photo Gallery Add-on -->
-<style>
-  .dental-3d-gallery-section {
-    position: relative;
-    z-index: 3;
-    padding: 76px 24px;
-    max-width: 1240px;
-    margin: 0 auto;
-    overflow: hidden;
-  }
-
-  .dental-3d-header {
-    text-align: center;
-    margin-bottom: 34px;
-  }
-
-  .dental-3d-stage {
-    position: relative;
-    width: 100%;
-    height: 410px;
-    perspective: 1400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-  }
-
-  .dental-3d-track {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .dental-3d-card {
-    position: absolute;
-    width: 310px;
-    height: 360px;
-    border-radius: 26px;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid rgba(200, 157, 84, 0.38);
-    box-shadow: 0 26px 55px rgba(14, 23, 38, 0.22);
-    transition:
-      transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 550ms ease,
-      filter 550ms ease,
-      box-shadow 550ms ease;
-    cursor: pointer;
-    will-change: transform, opacity;
-  }
-
-  .dental-3d-card img {
-    width: 100%;
-    height: 76%;
-    object-fit: cover;
-    display: block;
-    transition: transform 600ms ease;
-  }
-
-  .dental-3d-card:hover img {
-    transform: scale(1.06);
-  }
-
-  .dental-3d-caption {
-    height: 24%;
-    padding: 12px 18px;
-    background: rgba(255, 253, 249, 0.96);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .dental-3d-caption strong {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 21px;
-    color: #0e1726;
-    line-height: 1.1;
-  }
-
-  .dental-3d-caption span {
-    font-size: 12px;
-    color: #1b6b72;
-    font-weight: 600;
-    margin-top: 3px;
-  }
-
-  .dental-3d-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 26px;
-  }
-
-  .dental-3d-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 999px;
-    border: 1px solid rgba(14, 23, 38, 0.16);
-    background: rgba(255, 253, 249, 0.92);
-    color: #0e1726;
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 10px 24px rgba(14, 23, 38, 0.08);
-    transition: transform 200ms ease, background 200ms ease, color 200ms ease;
-  }
-
-  .dental-3d-btn:hover {
-    background: #1b6b72;
-    color: #fff;
-    transform: translateY(-2px) scale(1.05);
-  }
-
-  .dental-3d-dots {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .dental-3d-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    border: 0;
-    background: rgba(14, 23, 38, 0.2);
-    cursor: pointer;
-    transition: width 260ms ease, background 260ms ease;
-  }
-
-  .dental-3d-dot.active {
-    width: 26px;
-    background: #c89d54;
-  }
-
-  @media (max-width: 640px) {
-    .dental-3d-stage { height: 345px; }
-    .dental-3d-card { width: 255px; height: 310px; }
-  }
-</style>
-
-<script>
-  (function () {
-    // 8 High-Resolution Dental & Clinic Photos
-    const DENTAL_PHOTOS = [
-      {
-        title: "Modern Dental Care Suite",
-        sub: "Advanced Equipment & Hygiene",
-        img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Precision Smile Consultation",
-        sub: "Personalized Treatment Plans",
-        img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Painless Root Canal Care",
-        sub: "Comfort-First Dentistry",
-        img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Dental Implants & Crowns",
-        sub: "Natural-Looking Restoration",
-        img: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Teeth Whitening & Cleaning",
-        sub: "Brighter, Healthier Smiles",
-        img: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Clear Aligners & Orthodontics",
-        sub: "Custom Comfortable Fit",
-        img: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Sterile Treatment Rooms",
-        sub: "Strict Safety Standards",
-        img: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=85"
-      },
-      {
-        title: "Family & Pediatric Care",
-        sub: "Gentle Care for Every Age",
-        img: "https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=900&q=85"
-      }
-    ];
-
-    // Create 3D Gallery Section and insert cleanly after #services (or before footer)
-    const section = document.createElement("section");
-    section.id = "clinic-gallery-3d";
-    section.className = "dental-3d-gallery-section";
-    section.innerHTML = `
-      <div class="dental-3d-header">
-        <div class="eyebrow">3D Clinic Showcase</div>
-        <h2 class="font-editorial">Inside Daivik Dental Clinic &amp; Care</h2>
-        <p style="color: var(--muted); max-width: 640px; margin: 10px auto 0; font-size: 14px;">
-          Click any photo, use the arrows, or swipe horizontally to rotate our 3D clinical gallery.
-        </p>
-      </div>
-      <div class="dental-3d-stage" id="dental3dStage">
-        <div class="dental-3d-track" id="dental3dTrack"></div>
-      </div>
-      <div class="dental-3d-controls">
-        <button type="button" class="dental-3d-btn" id="dental3dPrev" aria-label="Previous photo">‹</button>
-        <div class="dental-3d-dots" id="dental3dDots"></div>
-        <button type="button" class="dental-3d-btn" id="dental3dNext" aria-label="Next photo">›</button>
-      </div>
-    `;
-
-    const servicesSection = document.getElementById("services");
-    const footerEl = document.querySelector("footer");
-    if (servicesSection && servicesSection.parentNode) {
-      servicesSection.parentNode.insertBefore(section, servicesSection.nextSibling);
-    } else if (footerEl && footerEl.parentNode) {
-      footerEl.parentNode.insertBefore(section, footerEl);
-    } else {
-      document.body.appendChild(section);
-    }
-
-    const track = document.getElementById("dental3dTrack");
-    const dotsWrap = document.getElementById("dental3dDots");
-    const stage = document.getElementById("dental3dStage");
-
-    const cards = [];
-    const dots = [];
-    let activeIdx = 0;
-
-    DENTAL_PHOTOS.forEach((item, i) => {
-      const card = document.createElement("div");
-      card.className = "dental-3d-card";
-      card.innerHTML = `
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <div class="dental-3d-caption">
-          <strong>${item.title}</strong>
-          <span>${item.sub}</span>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        activeIdx = i;
-        update3DPositions();
-      });
-      track.appendChild(card);
-      cards.push(card);
-
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "dental-3d-dot" + (i === 0 ? " active" : "");
-      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
-      dot.addEventListener("click", () => {
-        activeIdx = i;
-        update3DPositions();
-      });
-      dotsWrap.appendChild(dot);
-      dots.push(dot);
-    });
-
-    function update3DPositions() {
-      const total = cards.length;
-      const spacing = window.innerWidth < 640 ? 150 : 215;
-
-      cards.forEach((card, i) => {
-        let offset = i - activeIdx;
-        if (offset > total / 2) offset -= total;
-        if (offset < -total / 2) offset += total;
-
-        const abs = Math.abs(offset);
-        const tx = offset * spacing;
-        const tz = -abs * 140;
-        const ry = offset * -24; // 3D Perspective Tilt
-        const scale = Math.max(0.72, 1 - abs * 0.14);
-        const opacity = abs > 3 ? 0 : Math.max(0.28, 1 - abs * 0.25);
-
-        card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
-        card.style.opacity = opacity;
-        card.style.zIndex = 20 - abs;
-        card.style.filter = abs === 0 ? "none" : `brightness(${Math.max(0.78, 1 - abs * 0.08)})`;
-        card.style.pointerEvents = abs <= 2 ? "auto" : "none";
-      });
-
-      dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
-    }
-
-    document.getElementById("dental3dPrev").addEventListener("click", () => {
-      activeIdx = (activeIdx - 1 + cards.length) % cards.length;
-      update3DPositions();
-    });
-
-    document.getElementById("dental3dNext").addEventListener("click", () => {
-      activeIdx = (activeIdx + 1) % cards.length;
-      update3DPositions();
-    });
-
-    // Touch / Swipe Support
-    let startX = 0;
-    stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].clientX - startX;
-      if (Math.abs(diff) > 45) {
-        activeIdx = diff < 0
-          ? (activeIdx + 1) % cards.length
-          : (activeIdx - 1 + cards.length) % cards.length;
-        update3DPositions();
-      }
-    }, { passive: true });
-
-    window.addEventListener("resize", update3DPositions);
-    update3DPositions();
-  })();
-</script>
-<!-- Doctor-Themed Continuous Dark 3D Background Replacement -->
-<style id="doctor3dBgStyle">
-  /* पुराने हल्के बैकग्राउंड को हाइड करें */
-  .stage-vignette {
-    display: none !important;
-  }
-
-  /* नया गहरा, रिच 3D बैकग्राउंड कंटेनर */
-  #doctor3dBgWrap {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 74% 32%, rgba(200, 157, 84, 0.22), transparent 36%),
-      radial-gradient(circle at 22% 78%, rgba(27, 107, 114, 0.34), transparent 46%),
-      linear-gradient(155deg, #070d16 0%, #0d1b2a 52%, #060a12 100%);
-  }
-
-  #doctor3dBgCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  /* कंटेंट के ऊपर हल्का डेप्थ फ़ेड ताकि कार्ड्स साफ़ दिखें */
-  #doctor3dBgShade {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(6, 10, 18, 0.36) 0%,
-      rgba(6, 10, 18, 0.14) 50%,
-      rgba(6, 10, 18, 0.48) 100%
-    );
-  }
-</style>
-
-<div id="doctor3dBgWrap" aria-hidden="true">
-  <canvas id="doctor3dBgCanvas"></canvas>
-</div>
-<div id="doctor3dBgShade" aria-hidden="true"></div>
-
-<script>
-  (function () {
-    // पुराना canvas/stage हटाएं ताकि दो WebGL सीन न लड़ें
-    document.querySelectorAll(".stage-wrap, #dentalCanvas").forEach((el) => el.remove());
-
-    const canvas = document.getElementById("doctor3dBgCanvas");
-    if (!canvas || typeof THREE === "undefined") return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    try {
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
-      camera.position.set(1.6, 0.4, 7.6);
-
-      // रिच क्लिनिकल + गोल्डन लाइटिंग
-      scene.add(new THREE.AmbientLight(0x94a3b8, 0.55));
-
-      const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.9);
-      keyLight.position.set(6, 8, 7);
-      scene.add(keyLight);
-
-      const tealRim = new THREE.PointLight(0x2dd4bf, 2.4, 24);
-      tealRim.position.set(-5, -2, 3);
-      scene.add(tealRim);
-
-      const goldRim = new THREE.PointLight(0xc89d54, 2.2, 22);
-      goldRim.position.set(4, 3, -3);
-      scene.add(goldRim);
-
-      const root = new THREE.Group();
-      root.position.set(1.9, 0, 0);
-      scene.add(root);
-
-      const metalMat = new THREE.MeshStandardMaterial({
-        color: 0xcbd5e1,
-        metalness: 0.88,
-        roughness: 0.22
-      });
-      const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xc89d54,
-        metalness: 0.82,
-        roughness: 0.28
-      });
-      const tealGlowMat = new THREE.MeshStandardMaterial({
-        color: 0x1b6b72,
-        emissive: 0x0f766e,
-        emissiveIntensity: 0.65,
-        metalness: 0.4,
-        roughness: 0.3
-      });
-
-      // 1. 3D Medical Cross Emblem (डॉक्टर/क्लिनिक पहचान)
-      const crossGroup = new THREE.Group();
-      const barV = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.65, 0.34), goldMat);
-      const barH = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.46, 0.34), goldMat);
-      crossGroup.add(barV, barH);
-      root.add(crossGroup);
-
-      // 2. Dental Mirror Instrument (हैंडल + एंगल्ड मिरर हेड)
-      const mirrorGroup = new THREE.Group();
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.5, 18), metalMat);
-      stem.position.set(-0.35, -0.55, 0.35);
-      stem.rotation.z = 0.42;
-
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.75, 14), metalMat);
-      neck.position.set(0.18, 0.72, 0.35);
-      neck.rotation.z = -0.55;
-
-      const mirrorRim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.055, 16, 36), goldMat);
-      mirrorRim.position.set(0.46, 1.08, 0.35);
-      mirrorRim.rotation.x = 0.65;
-
-      const mirrorGlass = new THREE.Mesh(
-        new THREE.CircleGeometry(0.32, 32),
-        new THREE.MeshStandardMaterial({
-          color: 0xe2e8f0,
-          metalness: 0.96,
-          roughness: 0.08,
-          side: THREE.DoubleSide
-        })
-      );
-      mirrorGlass.position.copy(mirrorRim.position);
-      mirrorGlass.rotation.copy(mirrorRim.rotation);
-
-      mirrorGroup.add(stem, neck, mirrorRim, mirrorGlass);
-      root.add(mirrorGroup);
-
-      // 3. Orbiting Diagnostic Rings (लगातार घूमती रिंग्स)
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.025, 14, 100), tealGlowMat);
-      ring1.rotation.x = Math.PI / 3;
-      root.add(ring1);
-
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.018, 12, 100), goldMat);
-      ring2.rotation.y = Math.PI / 4;
-      root.add(ring2);
-
-      // 4. Floating Micro-Particles (सटल 3D कण)
-      const particleCount = 140;
-      const positions = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 14;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0xe2c78d,
-        size: 0.075,
-        transparent: true,
-        opacity: 0.65
-      });
-      const particles = new THREE.Points(pGeo, pMat);
-      scene.add(particles);
-
-      let scrollYRatio = 0;
-      window.addEventListener(
-        "scroll",
-        () => {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          scrollYRatio = window.scrollY / maxScroll;
-        },
-        { passive: true }
-      );
-
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      const clock = new THREE.Clock();
-      function animate() {
-        const t = clock.getElapsedTime();
-
-        if (!prefersReduced) {
-          crossGroup.rotation.y = t * 0.45 + scrollYRatio * Math.PI * 1.5;
-          crossGroup.rotation.x = Math.sin(t * 0.6) * 0.25;
-
-          mirrorGroup.rotation.y = -t * 0.35;
-          mirrorGroup.position.y = Math.sin(t * 1.3) * 0.16;
-
-          ring1.rotation.z = t * 0.32;
-          ring2.rotation.x = -t * 0.24;
-          ring2.rotation.z = t * 0.18;
-
-          root.position.y = Math.sin(t * 0.9) * 0.22;
-          particles.rotation.y = t * 0.04;
-        }
-
-        renderer.render(scene, camera);
-        requestAnimationFrame(animate);
-      }
-      animate();
-    } catch (_) {
-      document.getElementById("doctor3dBgWrap").style.display = "none";
-    }
-  })();
-</script>
-<!-- Daivik Dental Entry Animation + Right-Side Scroll Progress Add-on -->
-<style id="daivikEntryScrollStyle">
-  :root {
-    --entry-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 1. Cinematic Doctor Entry Overlay */
-  #daivikEntryOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(200, 157, 84, 0.16), transparent 44%),
-      linear-gradient(155deg, #050912 0%, #0b1826 55%, #050912 100%);
-    transition: opacity 650ms var(--entry-ease), visibility 650ms var(--entry-ease);
-  }
-
-  /* Twin Clinical Shutter Curtains */
-  #daivikEntryOverlay::before,
-  #daivikEntryOverlay::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, #07101b 0%, #0c1c2c 100%);
-    z-index: 1;
-    transition: transform 900ms var(--entry-ease);
-  }
-  #daivikEntryOverlay::before { top: 0; border-bottom: 1px solid rgba(200, 157, 84, 0.32); }
-  #daivikEntryOverlay::after { bottom: 0; border-top: 1px solid rgba(200, 157, 84, 0.32); }
-
-  #daivikEntryOverlay.is-leaving {
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-  }
-  #daivikEntryOverlay.is-leaving::before { transform: translateY(-100%); }
-  #daivikEntryOverlay.is-leaving::after { transform: translateY(100%); }
-
-  .daivik-entry-core {
-    position: relative;
-    z-index: 3;
-    width: min(520px, 90vw);
-    padding: 36px 30px;
-    border-radius: 28px;
-    background: rgba(10, 20, 32, 0.78);
-    border: 1px solid rgba(200, 157, 84, 0.34);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    text-align: center;
-    color: #f8fafc;
-    transition: transform 700ms var(--entry-ease), opacity 450ms ease;
-  }
-
-  #daivikEntryOverlay.is-leaving .daivik-entry-core {
-    transform: scale(1.06) translateY(-14px);
-    opacity: 0;
-  }
-
-  .daivik-emblem-ring {
-    position: relative;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 20px;
-    border-radius: 999px;
-    display: grid;
-    place-items: center;
-    background: radial-gradient(circle, rgba(27, 107, 114, 0.28), rgba(10, 20, 32, 0.9));
-    border: 1px solid rgba(200, 157, 84, 0.5);
-  }
-
-  .daivik-emblem-ring::before {
-    content: "";
-    position: absolute;
-    inset: -7px;
-    border-radius: 999px;
-    border: 1.5px dashed rgba(200, 157, 84, 0.65);
-    animation: daivikSpinSlow 7s linear infinite;
-  }
-
-  .daivik-cross-svg {
-    width: 44px;
-    height: 44px;
-    filter: drop-shadow(0 0 12px rgba(200, 157, 84, 0.45));
-  }
-
-  .daivik-ecg-wrap {
-    width: 100%;
-    height: 44px;
-    margin: 18px auto 14px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .daivik-ecg-path {
-    stroke-dasharray: 520;
-    stroke-dashoffset: 520;
-    animation: daivikEcgDraw 1.65s var(--entry-ease) forwards;
-  }
-
-  .daivik-entry-title {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(28px, 4.5vw, 38px);
-    line-height: 1.08;
-    font-weight: 600;
-    margin: 0;
-    color: #fffdf9;
-  }
-
-  .daivik-entry-sub {
-    margin: 8px 0 0;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #c89d54;
-    font-weight: 600;
-  }
-
-  .daivik-entry-meta {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-
-  .daivik-entry-bar {
-    width: 100%;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-    margin-top: 8px;
-  }
-
-  .daivik-entry-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #1b6b72, #c89d54);
-    transition: width 160ms linear;
-  }
-
-  .daivik-skip-btn {
-    margin-top: 18px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.06);
-    color: #f8fafc;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 200ms ease, border-color 200ms ease;
-  }
-  .daivik-skip-btn:hover {
-    background: rgba(200, 157, 84, 0.22);
-    border-color: #c89d54;
-  }
-
-  @keyframes daivikSpinSlow {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes daivikEcgDraw {
-    to { stroke-dashoffset: 0; }
-  }
-
-  /* 2. Right-Side Vertical Scroll Progress Rail */
-  #daivikSideRail {
-    position: fixed;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 9px;
-    border-radius: 999px;
-    background: rgba(9, 17, 29, 0.84);
-    border: 1px solid rgba(200, 157, 84, 0.34);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  }
-
-  .daivik-rail-pct {
-    font-size: 10px;
-    font-weight: 700;
-    color: #c89d54;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .daivik-rail-track {
-    position: relative;
-    width: 4px;
-    height: 170px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    overflow: hidden;
-  }
-
-  #daivikRailFill {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 0%;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #2dd4bf, #c89d54);
-    transition: height 90ms linear;
-  }
-
-  .daivik-rail-dots {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .daivik-rail-dot {
-    position: relative;
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: transparent;
-    cursor: pointer;
-    transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
-  }
-
-  .daivik-rail-dot.is-active {
-    background: #c89d54;
-    border-color: #c89d54;
-    transform: scale(1.3);
-  }
-
-  .daivik-rail-dot::before {
-    content: attr(data-label);
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%) translateX(6px);
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 600;
-    color: #fffdf9;
-    background: rgba(9, 17, 29, 0.94);
-    border: 1px solid rgba(200, 157, 84, 0.35);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-
-  .daivik-rail-dot:hover::before,
-  .daivik-rail-dot.is-active::before {
-    opacity: 1;
-    transform: translateY(-50%) translateX(0);
-  }
-
-  @media (max-width: 768px) {
-    #daivikSideRail {
-      right: 8px;
-      padding: 9px 6px;
-    }
-    .daivik-rail-track {
-      height: 110px;
-    }
-    .daivik-rail-dot::before {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #daivikEntryOverlay { display: none !important; }
-    .daivik-emblem-ring::before,
-    .daivik-ecg-path { animation: none !important; }
-  }
-</style>
-
-<!-- Entry Preloader Markup -->
-<div id="daivikEntryOverlay" role="dialog" aria-label="Entering Daivik Dental Clinic">
-  <div class="daivik-entry-core">
-    <div class="daivik-emblem-ring" aria-hidden="true">
-      <svg class="daivik-cross-svg" viewBox="0 0 48 48" fill="none">
-        <rect x="19" y="6" width="10" height="36" rx="3" fill="#c89d54" />
-        <rect x="6" y="19" width="36" height="10" rx="3" fill="#2dd4bf" />
-      </svg>
-    </div>
-    <p class="daivik-entry-sub">CTM, Ahmedabad • MDS Implantology</p>
-    <h2 class="daivik-entry-title">Daivik Dental Clinic &amp; Implant Centre</h2>
-    <p style="margin: 8px 0 0; font-size: 13px; color: #cbd5e1;">
-      Dr. Bhaumik Joshi • Precision Clinical Calibration
-    </p>
-
-    <div class="daivik-ecg-wrap" aria-hidden="true">
-      <svg viewBox="0 0 520 44" width="100%" height="44" fill="none">
-        <path
-          class="daivik-ecg-path"
-          d="M0 24 H130 L155 24 L172 8 L190 38 L210 12 L228 24 H370 L392 18 L412 24 H520"
-          stroke="#c89d54"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    </div>
-
-    <div class="daivik-entry-meta">
-      <span id="daivikEntryStatus">Preparing 3D Clinical Suite…</span>
-      <span id="daivikEntryPct">0%</span>
-    </div>
-    <div class="daivik-entry-bar">
-      <div id="daivikEntryFill" class="daivik-entry-fill"></div>
-    </div>
-
-    <button id="daivikSkipEntry" type="button" class="daivik-skip-btn">Enter Clinic Now</button>
-  </div>
-</div>
-
-<!-- Right-Side Scroll Progress Rail Markup -->
-<aside id="daivikSideRail" aria-label="Scroll progress and section navigation">
-  <span id="daivikRailPct" class="daivik-rail-pct">0%</span>
-  <div class="daivik-rail-track" aria-hidden="true">
-    <div id="daivikRailFill"></div>
-  </div>
-  <div id="daivikRailDots" class="daivik-rail-dots"></div>
-</aside>
-
-<script>
-  (function () {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // 1. Entry Animation Controller
-    const overlay = document.getElementById("daivikEntryOverlay");
-    const fill = document.getElementById("daivikEntryFill");
-    const pctText = document.getElementById("daivikEntryPct");
-    const statusText = document.getElementById("daivikEntryStatus");
-    const skipBtn = document.getElementById("daivikSkipEntry");
-
-    const stages = [
-      [18, "Initializing Sterile Suite…"],
-      [48, "Calibrating Dr. Bhaumik Joshi Profile…"],
-      [78, "Loading 3D Dental Showcase…"],
-      [100, "Ready"]
-    ];
-
-    let dismissed = false;
-    function dismissEntry() {
-      if (dismissed || !overlay) return;
-      dismissed = true;
-      overlay.classList.add("is-leaving");
-      document.documentElement.style.overflow = "";
-      setTimeout(() => overlay.remove(), 950);
-    }
-
-    if (prefersReduced) {
-      dismissEntry();
-    } else if (overlay) {
-      document.documentElement.style.overflow = "hidden";
-      let step = 0;
-      const timer = setInterval(() => {
-        if (step >= stages.length) {
-          clearInterval(timer);
-          setTimeout(dismissEntry, 260);
-          return;
-        }
-        const [val, label] = stages[step];
-        if (fill) fill.style.width = val + "%";
-        if (pctText) pctText.textContent = val + "%";
-        if (statusText) statusText.textContent = label;
-        step++;
-      }, 420);
-
-      skipBtn?.addEventListener("click", dismissEntry);
-      setTimeout(dismissEntry, 3600);
-    }
-
-    // 2. Side Scroll Progress & Section Dots
-    const railFill = document.getElementById("daivikRailFill");
-    const railPct = document.getElementById("daivikRailPct");
-    const dotsWrap = document.getElementById("daivikRailDots");
-
-    const targets = [
-      ["home", "Home"],
-      ["about", "About"],
-      ["services", "Services"],
-      ["clinic-gallery-3d", "3D Gallery"],
-      ["doctor", "Dr. Joshi"],
-      ["reviews", "Reviews"],
-      ["faq", "FAQ"],
-      ["blogs", "Blogs"],
-      ["appointment", "Booking"],
-      ["location", "Map"]
-    ].filter(([id]) => document.getElementById(id));
-
-    const dotButtons = targets.map(([id, label], idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "daivik-rail-dot" + (idx === 0 ? " is-active" : "");
-      btn.dataset.label = label;
-      btn.setAttribute("aria-label", `Jump to ${label}`);
-      btn.addEventListener("click", () => {
-        document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-      });
-      dotsWrap?.appendChild(btn);
-      return { id, btn };
-    });
-
-    function updateScrollRail() {
-      const doc = document.documentElement;
-      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const pct = Math.round(ratio * 100);
-
-      if (railFill) railFill.style.height = pct + "%";
-      if (railPct) railPct.textContent = pct + "%";
-
-      const pivot = window.scrollY + window.innerHeight * 0.36;
-      let activeIdx = 0;
-      dotButtons.forEach(({ id }, idx) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= pivot) activeIdx = idx;
-      });
-      dotButtons.forEach(({ btn }, idx) => btn.classList.toggle("is-active", idx === activeIdx));
-    }
-
-    window.addEventListener("scroll", updateScrollRail, { passive: true });
-    window.addEventListener("resize", updateScrollRail);
-    updateScrollRail();
-  })();
-</script>
-<!-- Daivik Dental Pure Black + Stylish White Typography Entry Add-on -->
-<style id="daivikBlackWhiteEntryStyle">
-  /* पुराने प्रीलोडर को ओवरराइड करें */
-  #daivikEntryOverlay {
-    display: none !important;
-  }
-
-  #daivikBwEntry {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: #000000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow: hidden;
-    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), visibility 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #daivikBwEntry.is-done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .daivik-bw-stage {
-    position: relative;
-    text-align: center;
-    max-width: 960px;
-    width: 100%;
-  }
-
-  .daivik-bw-kicker {
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 12px;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    opacity: 0;
-    transform: translateY(14px);
-    animation: bwRevealUp 850ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
-  }
-
-  .daivik-bw-title {
-    margin: 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(40px, 7.6vw, 94px);
-    line-height: 0.98;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-    text-shadow: 0 0 36px rgba(255, 255, 255, 0.16);
-    opacity: 0;
-    transform: translateY(28px) scale(0.96);
-    animation: bwTitleReveal 1150ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
-  }
-
-  .daivik-bw-title span {
-    display: block;
-    font-style: normal;
-    font-size: clamp(22px, 3.6vw, 44px);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-top: 10px;
-    color: rgba(255, 255, 255, 0.94);
-  }
-
-  .daivik-bw-line {
-    width: 0;
-    height: 1.5px;
-    margin: 24px auto 0;
-    background: linear-gradient(90deg, transparent, #ffffff, transparent);
-    animation: bwLineExpand 1100ms cubic-bezier(0.22, 1, 0.36, 1) 680ms forwards;
-  }
-
-  .daivik-bw-skip {
-    margin-top: 26px;
-    padding: 9px 22px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.36);
-    background: transparent;
-    color: #ffffff;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    opacity: 0;
-    animation: bwRevealUp 700ms ease 950ms forwards;
-    transition: background 220ms ease, color 220ms ease;
-  }
-
-  .daivik-bw-skip:hover {
-    background: #ffffff;
-    color: #000000;
-  }
-
-  @keyframes bwRevealUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes bwTitleReveal {
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes bwLineExpand {
-    to { width: min(360px, 72vw); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #daivikBwEntry { display: none !important; }
-  }
-</style>
-
-<div id="daivikBwEntry" role="dialog" aria-label="Daivik Dental Clinic Entry">
-  <div class="daivik-bw-stage">
-    <div class="daivik-bw-kicker">CTM, Ahmedabad</div>
-    <h1 class="daivik-bw-title">
-      Daivik Dental Clinic
-      <span>&amp; Implant Centre</span>
-    </h1>
-    <div class="daivik-bw-line" aria-hidden="true"></div>
-    <button type="button" id="daivikBwSkip" class="daivik-bw-skip">Enter</button>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const entry = document.getElementById("daivikBwEntry");
-    const skip = document.getElementById("daivikBwSkip");
-    if (!entry) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      entry.remove();
-      return;
-    }
-
-    document.documentElement.style.overflow = "hidden";
-    let closed = false;
-
-    function closeEntry() {
-      if (closed) return;
-      closed = true;
-      entry.classList.add("is-done");
-      document.documentElement.style.overflow = "";
-      setTimeout(() => entry.remove(), 780);
-    }
-
-    skip?.addEventListener("click", closeEntry);
-    setTimeout(closeEntry, 2700);
-  })();
-</script><!-- Brand Identity Entry (04s-11s Sequence) + Clean Professional Background Add-on -->
-<style id="daivikFinalEntryAndBgStyle">
-  /* Disable previous entry overlays and 3D background layers */
-  #daivikEntryOverlay,
-  #daivikBwEntry,
-  #doctor3dBgWrap,
-  #doctor3dBgShade,
-  .stage-wrap,
-  .stage-vignette,
-  #dentalCanvas {
-    display: none !important;
-  }
-
-  /* Clean, calm, professional clinical background */
-  body {
-    background:
-      radial-gradient(circle at 82% 14%, rgba(27, 107, 114, 0.08), transparent 42%),
-      radial-gradient(circle at 14% 86%, rgba(200, 157, 84, 0.08), transparent 46%),
-      linear-gradient(180deg, #f7f5f0 0%, #efece4 100%) !important;
-  }
-
-  /* Entry overlay matching the 04s-11s brand mark & app-icon reveal */
-  #daivikSeqEntry {
-    position: fixed;
-    inset: 0;
-    z-index: 10050;
-    background: #07090d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow: hidden;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), visibility 750ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  #daivikSeqEntry.is-exit {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .seq-stage {
-    position: relative;
-    width: min(560px, 92vw);
-    height: min(360px, 62vh);
-    display: grid;
-    place-items: center;
-  }
-
-  .seq-guides {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .seq-guide-line {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.28);
-    stroke-width: 1.25;
-    stroke-dasharray: 1200;
-    stroke-dashoffset: 1200;
-    animation: seqDrawGuides 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-  }
-
-  .seq-spark {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: #ffffff;
-    box-shadow: 0 0 18px 6px rgba(255, 255, 255, 0.85);
-    top: 24%;
-    left: 12%;
-    opacity: 0;
-    animation: seqSparkTravel 3.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-  }
-
-  .seq-logo-frame {
-    position: relative;
-    z-index: 2;
-    width: 152px;
-    height: 152px;
-    border-radius: 34px;
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-    display: grid;
-    place-items: center;
-    padding: 16px;
-    opacity: 0;
-    transform: scale(0.84);
-    animation:
-      seqLogoIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards,
-      seqAppDock 1.6s cubic-bezier(0.22, 1, 0.36, 1) 5.1s forwards;
-  }
-
-  .seq-logo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .seq-skip {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    z-index: 10060;
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .seq-skip:hover {
-    background: #ffffff;
-    color: #07090d;
-  }
-
-  @keyframes seqDrawGuides {
-    0% { stroke-dashoffset: 1200; opacity: 0.2; }
-    35% { opacity: 0.85; }
-    100% { stroke-dashoffset: 0; opacity: 0.35; }
-  }
-
-  @keyframes seqSparkTravel {
-    0% { top: 52%; left: 6%; opacity: 0; }
-    12% { opacity: 1; }
-    55% { top: 24%; left: 52%; opacity: 1; }
-    85% { top: 50%; left: 50%; opacity: 0.9; }
-    100% { top: 50%; left: 50%; opacity: 0; }
-  }
-
-  @keyframes seqLogoIn {
-    0% { opacity: 0; transform: scale(0.84); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes seqAppDock {
-    0% { border-radius: 34px; width: 152px; height: 152px; }
-    55% { border-radius: 40px; width: 172px; height: 172px; box-shadow: 0 30px 90px rgba(37, 99, 235, 0.28); }
-    100% { border-radius: 36px; width: 158px; height: 158px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #daivikSeqEntry,
-    .seq-skip { display: none !important; }
-  }
-</style>
-
-<div id="daivikSeqEntry" role="dialog" aria-label="Brand Entry Sequence">
-  <div class="seq-stage">
-    <svg class="seq-guides" viewBox="0 0 560 360" aria-hidden="true">
-      <path class="seq-guide-line" d="M24 180 H185 L220 112 H340 L375 180 H536" />
-      <path class="seq-guide-line" d="M150 48 V126 L205 180 L150 234 V312" />
-      <path class="seq-guide-line" d="M410 48 V126 L355 180 L410 234 V312" />
-    </svg>
-    <div class="seq-spark" aria-hidden="true"></div>
-    <div class="seq-logo-frame">
-      <img src="1000120381.png" alt="Dental mark" />
-    </div>
-  </div>
-  <button type="button" id="daivikSeqSkip" class="seq-skip">Skip</button>
-</div>
-
-<script>
-  (function () {
-    // Remove any previously mounted Three.js background nodes at runtime
-    document.querySelectorAll("#doctor3dBgWrap, #doctor3dBgShade, .stage-wrap, .stage-vignette, #dentalCanvas").forEach(function (node) {
-      node.remove();
-    });
-
-    var overlay = document.getElementById("daivikSeqEntry");
-    var skipBtn = document.getElementById("daivikSeqSkip");
-    if (!overlay) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      overlay.remove();
-      return;
-    }
-
-    document.documentElement.style.overflow = "hidden";
-    var finished = false;
-
-    function finishEntry() {
-      if (finished) return;
-      finished = true;
-      overlay.classList.add("is-exit");
-      document.documentElement.style.overflow = "";
-      setTimeout(function () {
-        overlay.remove();
-      }, 800);
-    }
-
-    if (skipBtn) {
-      skipBtn.addEventListener("click", finishEntry);
-    }
-
-    // Total entry duration stays within the 4s-11s window (~7.6s before fade)
-    setTimeout(finishEntry, 7600);
-  })();
-</script>
