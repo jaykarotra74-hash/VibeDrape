@@ -33,7 +33,6 @@
 
     .font-editorial { font-family: "Cormorant Garamond", Georgia, serif; }
 
-    /* Sticky 3D Stage */
     .stage-wrap {
       position: fixed;
       inset: 0;
@@ -54,7 +53,6 @@
 
     .content-layer { position: relative; z-index: 2; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -127,7 +125,6 @@
     }
     .btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
 
-    /* Sections */
     section { padding: 84px 24px; }
     .container { max-width: 1240px; margin: 0 auto; }
 
@@ -222,6 +219,21 @@
       border-color: var(--teal);
     }
 
+    .map-frame-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 360px;
+      background: #e2e8f0;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      display: block;
+    }
+
     footer {
       background: var(--ink);
       color: #f8fafc;
@@ -279,6 +291,7 @@
           <a href="#reviews">Reviews</a>
           <a href="#faq">FAQ</a>
           <a href="#blogs">Blog</a>
+          <a href="#location">Location</a>
           <a href="#appointment">Contact Us</a>
         </nav>
         <a class="btn-primary" href="#appointment">Book Appointment</a>
@@ -286,7 +299,6 @@
     </header>
 
     <main id="home">
-      <!-- Hero -->
       <section>
         <div class="container hero-grid">
           <div class="glass-card hero-panel">
@@ -316,7 +328,6 @@
         </div>
       </section>
 
-      <!-- About -->
       <section id="about">
         <div class="container glass-card" style="padding: 44px;">
           <div class="eyebrow">About Daivik Dental Clinic Ahmedabad</div>
@@ -335,7 +346,6 @@
         </div>
       </section>
 
-      <!-- Services -->
       <section id="services">
         <div class="container">
           <div class="eyebrow">We offer</div>
@@ -351,7 +361,6 @@
         </div>
       </section>
 
-      <!-- Stats & Why Choose Us -->
       <section id="why-us">
         <div class="container">
           <div class="grid-4" style="margin-bottom: 28px;">
@@ -391,7 +400,6 @@
         </div>
       </section>
 
-      <!-- Doctor & Amenities -->
       <section id="doctor">
         <div class="container grid-2">
           <div class="glass-card" style="padding: 38px;">
@@ -418,7 +426,6 @@
         </div>
       </section>
 
-      <!-- Reviews -->
       <section id="reviews">
         <div class="container">
           <div class="glass-card" style="padding: 32px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
@@ -433,7 +440,6 @@
         </div>
       </section>
 
-      <!-- FAQ -->
       <section id="faq">
         <div class="container" style="max-width: 960px;">
           <div class="eyebrow">Frequently Asked Questions</div>
@@ -461,7 +467,6 @@
         </div>
       </section>
 
-      <!-- Blogs -->
       <section id="blogs">
         <div class="container">
           <div class="eyebrow">Blogs</div>
@@ -486,7 +491,6 @@
         </div>
       </section>
 
-      <!-- Appointment -->
       <section id="appointment">
         <div class="container" style="max-width: 920px;">
           <div class="glass-card" style="padding: 40px;">
@@ -539,6 +543,39 @@
                 <div id="formFeedback" role="status" style="margin-top: 10px; font-size: 14px; color: var(--teal);"></div>
               </div>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="location">
+        <div class="container glass-card" style="padding: 40px;">
+          <div class="grid-2" style="align-items: stretch;">
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+              <div>
+                <div class="eyebrow">Clinic Location</div>
+                <h2 class="font-editorial">Visit Daivik Dental Clinic &amp; Implant Centre</h2>
+                <p style="color: var(--muted); margin-top: 12px;">
+                  First floor, No.1, Rajshree Heights, B/H Bharvi Towers, CTM, Ahmedabad
+                </p>
+                <p style="margin: 8px 0;"><strong>Call Us:</strong> <a href="tel:8849564889" style="color: var(--teal); font-weight: 600;">8849564889</a></p>
+                <p style="margin: 8px 0; color: var(--muted);">
+                  <strong>Timing:</strong> 9:00 am to 9:00 pm (Sunday : 10:00 am to 1:00 pm)
+                </p>
+              </div>
+              <div class="hero-actions" style="margin-top: 0;">
+                <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=Daivik+Dental+Clinic+CTM+Ahmedabad" target="_blank" rel="noopener">Get Directions</a>
+                <a class="btn-ghost" href="tel:8849564889">Call 8849564889</a>
+                <a class="btn-ghost" href="https://wa.me/918849564889" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe
+                title="Daivik Dental Clinic CTM Ahmedabad Google Map"
+                src="https://www.google.com/maps?q=Daivik+Dental+Clinic+CTM+Ahmedabad&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
           </div>
         </div>
       </section>
@@ -621,7 +658,7 @@
     SERVICES.forEach(([title, desc], idx) => {
       const card = document.createElement("div");
       card.className = "glass-card service-card";
-      card.innerHTML = `<div class="service-tag">0${idx + 1 > 9 ? idx + 1 : "0" + (idx + 1)}</div><h3>${title}</h3><p style="color: var(--muted); font-size: 14px; margin-top: 8px;">${desc}</p><a href="#appointment" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--teal);font-weight:600;text-decoration:none;">Read more →</a>`;
+      card.innerHTML = `<div class="service-tag">${String(idx + 1).padStart(2, "0")}</div><h3>${title}</h3><p style="color: var(--muted); font-size: 14px; margin-top: 8px;">${desc}</p><a href="#appointment" style="display:inline-block;margin-top:12px;font-size:13px;color:var(--teal);font-weight:600;text-decoration:none;">Read more →</a>`;
       servicesGrid.appendChild(card);
 
       const fLink = document.createElement("a");
@@ -653,7 +690,6 @@
       reviewsGrid.appendChild(card);
     });
 
-    // Subtle 3D tilt on cards
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
       document.querySelectorAll(".glass-card").forEach((card) => {
@@ -667,7 +703,6 @@
       });
     }
 
-    // Form validation & summary (requires backend/email API for live delivery)
     const form = document.getElementById("appointmentForm");
     const feedback = document.getElementById("formFeedback");
     form.addEventListener("submit", (e) => {
@@ -682,7 +717,6 @@
       feedback.textContent = `Appointment request prepared for ${name} (${problem}). Connect a backend endpoint or call 8849564889 to confirm live booking.`;
     });
 
-    // Three.js procedural 3D dental implant & crown showcase
     let targetFocusAngle = 0;
     try {
       const canvas = document.getElementById("dentalCanvas");
