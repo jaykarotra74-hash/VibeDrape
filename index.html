@@ -1904,4 +1904,214 @@
     skip?.addEventListener("click", closeEntry);
     setTimeout(closeEntry, 2700);
   })();
+</script><!-- Brand Identity Entry (04s-11s Sequence) + Clean Professional Background Add-on -->
+<style id="daivikFinalEntryAndBgStyle">
+  /* Disable previous entry overlays and 3D background layers */
+  #daivikEntryOverlay,
+  #daivikBwEntry,
+  #doctor3dBgWrap,
+  #doctor3dBgShade,
+  .stage-wrap,
+  .stage-vignette,
+  #dentalCanvas {
+    display: none !important;
+  }
+
+  /* Clean, calm, professional clinical background */
+  body {
+    background:
+      radial-gradient(circle at 82% 14%, rgba(27, 107, 114, 0.08), transparent 42%),
+      radial-gradient(circle at 14% 86%, rgba(200, 157, 84, 0.08), transparent 46%),
+      linear-gradient(180deg, #f7f5f0 0%, #efece4 100%) !important;
+  }
+
+  /* Entry overlay matching the 04s-11s brand mark & app-icon reveal */
+  #daivikSeqEntry {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: #07090d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), visibility 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #daivikSeqEntry.is-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .seq-stage {
+    position: relative;
+    width: min(560px, 92vw);
+    height: min(360px, 62vh);
+    display: grid;
+    place-items: center;
+  }
+
+  .seq-guides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .seq-guide-line {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1.25;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: seqDrawGuides 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+
+  .seq-spark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 0 18px 6px rgba(255, 255, 255, 0.85);
+    top: 24%;
+    left: 12%;
+    opacity: 0;
+    animation: seqSparkTravel 3.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  }
+
+  .seq-logo-frame {
+    position: relative;
+    z-index: 2;
+    width: 152px;
+    height: 152px;
+    border-radius: 34px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    opacity: 0;
+    transform: scale(0.84);
+    animation:
+      seqLogoIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards,
+      seqAppDock 1.6s cubic-bezier(0.22, 1, 0.36, 1) 5.1s forwards;
+  }
+
+  .seq-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .seq-skip {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 10060;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .seq-skip:hover {
+    background: #ffffff;
+    color: #07090d;
+  }
+
+  @keyframes seqDrawGuides {
+    0% { stroke-dashoffset: 1200; opacity: 0.2; }
+    35% { opacity: 0.85; }
+    100% { stroke-dashoffset: 0; opacity: 0.35; }
+  }
+
+  @keyframes seqSparkTravel {
+    0% { top: 52%; left: 6%; opacity: 0; }
+    12% { opacity: 1; }
+    55% { top: 24%; left: 52%; opacity: 1; }
+    85% { top: 50%; left: 50%; opacity: 0.9; }
+    100% { top: 50%; left: 50%; opacity: 0; }
+  }
+
+  @keyframes seqLogoIn {
+    0% { opacity: 0; transform: scale(0.84); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes seqAppDock {
+    0% { border-radius: 34px; width: 152px; height: 152px; }
+    55% { border-radius: 40px; width: 172px; height: 172px; box-shadow: 0 30px 90px rgba(37, 99, 235, 0.28); }
+    100% { border-radius: 36px; width: 158px; height: 158px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #daivikSeqEntry,
+    .seq-skip { display: none !important; }
+  }
+</style>
+
+<div id="daivikSeqEntry" role="dialog" aria-label="Brand Entry Sequence">
+  <div class="seq-stage">
+    <svg class="seq-guides" viewBox="0 0 560 360" aria-hidden="true">
+      <path class="seq-guide-line" d="M24 180 H185 L220 112 H340 L375 180 H536" />
+      <path class="seq-guide-line" d="M150 48 V126 L205 180 L150 234 V312" />
+      <path class="seq-guide-line" d="M410 48 V126 L355 180 L410 234 V312" />
+    </svg>
+    <div class="seq-spark" aria-hidden="true"></div>
+    <div class="seq-logo-frame">
+      <img src="1000120381.png" alt="Dental mark" />
+    </div>
+  </div>
+  <button type="button" id="daivikSeqSkip" class="seq-skip">Skip</button>
+</div>
+
+<script>
+  (function () {
+    // Remove any previously mounted Three.js background nodes at runtime
+    document.querySelectorAll("#doctor3dBgWrap, #doctor3dBgShade, .stage-wrap, .stage-vignette, #dentalCanvas").forEach(function (node) {
+      node.remove();
+    });
+
+    var overlay = document.getElementById("daivikSeqEntry");
+    var skipBtn = document.getElementById("daivikSeqSkip");
+    if (!overlay) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      overlay.remove();
+      return;
+    }
+
+    document.documentElement.style.overflow = "hidden";
+    var finished = false;
+
+    function finishEntry() {
+      if (finished) return;
+      finished = true;
+      overlay.classList.add("is-exit");
+      document.documentElement.style.overflow = "";
+      setTimeout(function () {
+        overlay.remove();
+      }, 800);
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", finishEntry);
+    }
+
+    // Total entry duration stays within the 4s-11s window (~7.6s before fade)
+    setTimeout(finishEntry, 7600);
+  })();
 </script>
