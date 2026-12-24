@@ -646,3 +646,14 @@
   </script>
 </body>
 </html>
+<script>
+    (function () {
+      const fileName = "daivik_logo.png";
+      document.querySelectorAll("header .brand img, #gleLogoImg").forEach((img) => {
+        img.src = fileName;
+        img.classList.remove("is-missing");
+        img.parentElement?.classList.remove("is-missing");
+      });
+    })();
+  </script>
+</body></html>
