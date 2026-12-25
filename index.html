@@ -1100,3 +1100,254 @@
     initCleanMap();
   })();
 </script>
+<!-- Daivik Dental Sand-Particle Logo Intro + Logo Replacement Add-on (Paste at very bottom of index.html) -->
+<div id="ddSandAddon">
+  <style>
+    #ddSandIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at 50% 60%, #1c1914 0%, #0F0F0F 72%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #ddSandIntro.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #ddSandCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dd-sand-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 18px;
+      transform-origin: center center;
+      animation: ddSandStageExit 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .dd-logo-frame {
+      width: clamp(118px, 24vw, 175px);
+      height: clamp(86px, 17vw, 128px);
+      border-radius: 20px;
+      background: #FCFCF5;
+      border: 1.5px solid #d6b268;
+      padding: 8px 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 26px rgba(214, 178, 104, 0.32);
+      opacity: 0;
+      transform: translateY(28px) scale(0.86);
+      animation: ddLogoReveal 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .dd-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .dd-brand-side {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dd-brand-title {
+      display: flex;
+      flex-wrap: nowrap;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 5.4vw, 56px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FCFCF5;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .dd-brand-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(115%);
+      animation: ddLetterUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .dd-brand-title .sp { width: 0.32em; }
+
+    .dd-brand-title span:nth-child(1)  { animation-delay: 0.95s; }
+    .dd-brand-title span:nth-child(2)  { animation-delay: 1.02s; }
+    .dd-brand-title span:nth-child(3)  { animation-delay: 1.09s; }
+    .dd-brand-title span:nth-child(4)  { animation-delay: 1.16s; }
+    .dd-brand-title span:nth-child(5)  { animation-delay: 1.23s; }
+    .dd-brand-title span:nth-child(6)  { animation-delay: 1.30s; }
+    .dd-brand-title span:nth-child(7)  { animation-delay: 1.37s; }
+    .dd-brand-title span:nth-child(8)  { animation-delay: 1.44s; }
+    .dd-brand-title span:nth-child(9)  { animation-delay: 1.51s; }
+    .dd-brand-title span:nth-child(10) { animation-delay: 1.58s; }
+    .dd-brand-title span:nth-child(11) { animation-delay: 1.65s; }
+    .dd-brand-title span:nth-child(12) { animation-delay: 1.72s; }
+    .dd-brand-title span:nth-child(13) { animation-delay: 1.79s; }
+
+    .dd-brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F2F2F2;
+      opacity: 0;
+      animation: ddSubFade 1.5s ease 1.35s forwards;
+    }
+
+    @keyframes ddLogoReveal {
+      0% { opacity: 0; transform: translateY(34px) scale(0.84); }
+      28% { opacity: 1; transform: translateY(0) scale(1.03); }
+      42%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes ddLetterUp {
+      0% { opacity: 0; transform: translateY(115%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ddSubFade {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0.85; transform: translateY(0); }
+    }
+
+    @keyframes ddSandStageExit {
+      0%, 78% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.48); }
+    }
+
+    @media (max-width: 600px) {
+      .dd-sand-stage { gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ddSandIntro { display: none !important; }
+    }
+  </style>
+
+  <div id="ddSandIntro" role="dialog" aria-label="Daivik Dental Sand Logo Intro">
+    <canvas id="ddSandCanvas"></canvas>
+    <div class="dd-sand-stage">
+      <div class="dd-logo-frame">
+        <img id="ddIntroLogoImg" src="./1000120388.png" alt="Daivik Dental Logo" />
+      </div>
+      <div class="dd-brand-side">
+        <div class="dd-brand-title" aria-label="Daivik Dental">
+          <span>D</span><span>a</span><span>i</span><span>v</span><span>i</span><span>k</span>
+          <span class="sp">&nbsp;</span>
+          <span>D</span><span>e</span><span>n</span><span>t</span><span>a</span><span>l</span>
+        </div>
+        <div class="dd-brand-sub">Clinic &amp; Implant Centre</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const LOGO_SRC = "./1000120388.png";
+
+      // 1. Remove any older intro overlay so only the sand + logo intro runs
+      ["daivikIntro", "daivikVideoEntry"].forEach((id) => {
+        const old = document.getElementById(id);
+        if (old) old.remove();
+      });
+
+      // 2. Replace existing website logos with the uploaded Daivik Dental logo
+      document.querySelectorAll("header img, .hero-card img, .hero-logo-box img, footer img").forEach((img) => {
+        img.src = LOGO_SRC;
+        img.alt = "Daivik Dental Logo";
+      });
+
+      // 3. Bottom-up golden sand particles animation on canvas
+      const intro = document.getElementById("ddSandIntro");
+      const canvas = document.getElementById("ddSandCanvas");
+      if (!intro || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (intro) intro.remove();
+        return;
+      }
+
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 150 }, () => ({
+        x: Math.random() * w,
+        y: h + Math.random() * h * 0.45,
+        r: 0.9 + Math.random() * 2.4,
+        vy: 1.6 + Math.random() * 3.8,
+        vx: (Math.random() - 0.5) * 1.1,
+        alpha: 0.25 + Math.random() * 0.75,
+        targetY: h * (0.28 + Math.random() * 0.46)
+      }));
+
+      document.documentElement.style.overflow = "hidden";
+      const startTime = performance.now();
+      const duration = 3100;
+      let rafId;
+
+      function drawSand(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (const p of particles) {
+          if (progress < 0.55) {
+            p.y -= p.vy;
+            p.x += p.vx + Math.sin(elapsed * 0.005 + p.r) * 0.35;
+          } else {
+            p.y += (p.targetY - p.y) * 0.03;
+            p.x += (w * 0.42 - p.x) * 0.012;
+          }
+
+          if (p.y < -10 && progress < 0.45) {
+            p.y = h + 12;
+            p.x = Math.random() * w;
+          }
+
+          const fade = progress > 0.75 ? Math.max(0, 1 - (progress - 0.75) / 0.25) : 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(236, 208, 142, ${p.alpha * fade})`;
+          ctx.fill();
+        }
+
+        if (elapsed < duration) {
+          rafId = requestAnimationFrame(drawSand);
+        } else {
+          intro.classList.add("is-done");
+          document.documentElement.style.overflow = "";
+          setTimeout(() => {
+            cancelAnimationFrame(rafId);
+            intro.remove();
+          }, 500);
+        }
+      }
+
+      rafId = requestAnimationFrame(drawSand);
+    })();
+  </script>
+</div>
