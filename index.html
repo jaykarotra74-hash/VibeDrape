@@ -682,19 +682,109 @@
   </script>
 </body>
 </html>
-<!-- Daivik Dental Add-on: Paste at the very bottom of index.html -->
-<div id="ddMidAddon" style="display:none;">
+<!-- Daivik Dental Final Add-on: Full-Site 4-Color Theme + 8 Working Dental Photos + Clean 2-Pin Satellite Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style id="ddFullThemeOverride">
+  :root {
+    --ink: #0F0F0F;
+    --cream: #FCFCF5;
+    --slate: #6D6D6D;
+    --mist: #F2F2F2;
+    --bg: #FCFCF5;
+    --surface: #F2F2F2;
+    --card: #FCFCF5;
+    --text: #0F0F0F;
+    --muted: #6D6D6D;
+    --gold: #0F0F0F;
+    --gold-bright: #0F0F0F;
+    --gold-soft: rgba(109, 109, 109, 0.25);
+    --border: rgba(15, 15, 15, 0.16);
+  }
+
+  /* Apply 4-color palette across the ENTIRE website */
+  html, body {
+    background: #FCFCF5 !important;
+    color: #0F0F0F !important;
+  }
+
+  header {
+    background: #0F0F0F !important;
+    border-bottom: 1px solid #6D6D6D !important;
+  }
+  header .brand strong,
+  header .nav-links a {
+    color: #FCFCF5 !important;
+  }
+  header .brand small {
+    color: #F2F2F2 !important;
+    opacity: 0.85;
+  }
+
+  main section {
+    background: #FCFCF5 !important;
+    color: #0F0F0F !important;
+  }
+  main section:nth-of-type(even) {
+    background: #F2F2F2 !important;
+  }
+
+  h1, h2, h3, strong, summary {
+    color: #0F0F0F !important;
+  }
+  p, li, small, .lead, .muted {
+    color: #6D6D6D !important;
+  }
+
+  .card, .panel, .stat, details, .hero-card, .steps li, .form-box {
+    background: #FCFCF5 !important;
+    color: #0F0F0F !important;
+    border: 1.5px solid #0F0F0F !important;
+    box-shadow: 5px 5px 0 #6D6D6D !important;
+  }
+
+  .tag, .eyebrow {
+    background: #F2F2F2 !important;
+    color: #0F0F0F !important;
+    border: 1px solid #6D6D6D !important;
+  }
+
+  .btn-gold, .btn-dark, button[type="submit"] {
+    background: #0F0F0F !important;
+    color: #FCFCF5 !important;
+    border: 1.5px solid #0F0F0F !important;
+  }
+  .btn-ghost, .btn-light {
+    background: #FCFCF5 !important;
+    color: #0F0F0F !important;
+    border: 1.5px solid #0F0F0F !important;
+  }
+
+  input, select, textarea {
+    background: #FCFCF5 !important;
+    color: #0F0F0F !important;
+    border: 1.5px solid #6D6D6D !important;
+  }
+
+  footer {
+    background: #0F0F0F !important;
+    color: #F2F2F2 !important;
+    border-top: 1px solid #6D6D6D !important;
+  }
+  footer strong, footer small, footer div {
+    color: #FCFCF5 !important;
+  }
+</style>
+
+<div id="ddMidAddonHolder" style="display:none;">
   <style>
     #ddMidSection {
-      --dd-ink: #0F0F0F;
-      --dd-cream: #FCFCF5;
-      --dd-slate: #6D6D6D;
-      --dd-mist: #F2F2F2;
-      background: var(--dd-mist);
-      color: var(--dd-ink);
-      padding: 40px 16px;
-      border-top: 1px solid rgba(15, 15, 15, 0.14);
-      border-bottom: 1px solid rgba(15, 15, 15, 0.14);
+      background: #F2F2F2 !important;
+      color: #0F0F0F !important;
+      padding: 44px 16px;
+      border-top: 1.5px solid #0F0F0F;
+      border-bottom: 1.5px solid #0F0F0F;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     }
 
@@ -707,7 +797,7 @@
       max-width: 920px;
       margin: 0 auto;
       display: grid;
-      gap: 28px;
+      gap: 30px;
     }
 
     #ddMidSection .dd-tag {
@@ -716,32 +806,32 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--dd-slate);
+      color: #6D6D6D;
       margin-bottom: 4px;
     }
 
     #ddMidSection h2 {
       margin: 0 0 12px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(24px, 3.6vw, 34px);
-      color: var(--dd-ink);
+      font-size: clamp(26px, 4vw, 36px);
+      color: #0F0F0F;
       line-height: 1.15;
     }
 
-    /* Stacked Photo Slider (Button Controlled) */
+    /* Photo Slider (Stacked, Button Controlled, 8 Real Photos) */
     #ddMidSection .dd-slider-box {
-      background: var(--dd-cream);
-      border: 1.5px solid var(--dd-ink);
+      background: #FCFCF5;
+      border: 1.5px solid #0F0F0F;
       border-radius: 16px;
       padding: 10px;
-      box-shadow: 5px 5px 0 var(--dd-slate);
+      box-shadow: 6px 6px 0 #6D6D6D;
     }
 
     #ddMidSection .dd-viewport {
       width: 100%;
       overflow: hidden;
       border-radius: 10px;
-      background: var(--dd-ink);
+      background: #0F0F0F;
     }
 
     #ddMidSection .dd-track {
@@ -756,10 +846,10 @@
 
     #ddMidSection .dd-slide img {
       width: 100%;
-      height: clamp(200px, 42vw, 320px);
+      height: clamp(210px, 45vw, 360px);
       object-fit: cover;
       display: block;
-      background: var(--dd-mist);
+      background: #F2F2F2;
     }
 
     #ddMidSection .dd-controls {
@@ -767,13 +857,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 4px 2px;
+      padding: 12px 4px 2px;
     }
 
     #ddMidSection .dd-info {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--dd-ink);
+      font-weight: 700;
+      color: #0F0F0F;
     }
 
     #ddMidSection .dd-btns {
@@ -782,13 +872,13 @@
     }
 
     #ddMidSection .dd-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
-      border: 1.5px solid var(--dd-ink);
-      background: var(--dd-ink);
-      color: var(--dd-cream);
-      font-size: 18px;
+      border: 1.5px solid #0F0F0F;
+      background: #0F0F0F;
+      color: #FCFCF5;
+      font-size: 20px;
       line-height: 1;
       cursor: pointer;
       display: grid;
@@ -796,17 +886,17 @@
     }
 
     #ddMidSection .dd-btn:hover {
-      background: var(--dd-slate);
-      border-color: var(--dd-slate);
+      background: #6D6D6D;
+      border-color: #6D6D6D;
     }
 
-    /* Stacked Satellite Google Map */
+    /* Clean Satellite Map (ONLY Daivik Dental Pins, Zero Restaurants/Other Hospitals) */
     #ddMidSection .dd-map-box {
-      background: var(--dd-ink);
-      border: 1.5px solid var(--dd-ink);
+      background: #0F0F0F;
+      border: 1.5px solid #0F0F0F;
       border-radius: 16px;
       padding: 10px;
-      box-shadow: 5px 5px 0 var(--dd-slate);
+      box-shadow: 6px 6px 0 #6D6D6D;
     }
 
     #ddMidSection .dd-map-top {
@@ -816,60 +906,71 @@
       justify-content: space-between;
       gap: 8px;
       padding: 2px 4px 10px;
-      color: var(--dd-cream);
+      color: #FCFCF5;
       font-size: 12px;
     }
 
     #ddMidSection .dd-badge {
-      background: var(--dd-cream);
-      color: var(--dd-ink);
-      padding: 3px 10px;
+      background: #FCFCF5;
+      color: #0F0F0F;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
     }
 
-    #ddMidSection .dd-map-top a {
-      color: var(--dd-cream);
-      text-decoration: none;
-      border: 1px solid var(--dd-slate);
-      padding: 4px 10px;
-      border-radius: 6px;
+    #ddMidSection .dd-branch-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    #ddMidSection iframe {
+    #ddMidSection .dd-branch-btn {
+      background: #6D6D6D;
+      color: #FCFCF5;
+      border: 1px solid #FCFCF5;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #ddMidSection .dd-branch-btn:hover,
+    #ddMidSection .dd-branch-btn.active {
+      background: #FCFCF5;
+      color: #0F0F0F;
+    }
+
+    #ddCleanSatMap {
       width: 100%;
-      height: clamp(220px, 40vw, 320px);
-      border: 0;
+      height: clamp(240px, 44vw, 350px);
       border-radius: 10px;
-      display: block;
+      overflow: hidden;
+      background: #0F0F0F;
     }
   </style>
 
   <section id="ddMidSection" aria-label="Dental Photos and Satellite Map">
     <div class="dd-wrap">
-      <!-- 1) Photos Slider (Top) -->
+      <!-- 1) 8 Dental Photos Slider -->
       <div>
-        <span class="dd-tag">Clinic Showcase</span>
+        <span class="dd-tag">Clinic Showcase · 8 Photos</span>
         <h2>Dental Photos</h2>
         <div class="dd-slider-box">
           <div class="dd-viewport">
             <div class="dd-track" id="ddSliderTrack">
-              <div class="dd-slide">
-                <img src="./dental_1.jpg" alt="Operatory Suite" onerror="this.src='./daivik_logo.png';" />
-              </div>
-              <div class="dd-slide">
-                <img src="./dental_2.jpg" alt="3D Implant Zone" onerror="this.src='./daivik_logo.png';" />
-              </div>
-              <div class="dd-slide">
-                <img src="./dental_3.jpg" alt="Sterilization Bay" onerror="this.src='./daivik_logo.png';" />
-              </div>
-              <div class="dd-slide">
-                <img src="./dental_4.jpg" alt="Patient Lounge" onerror="this.src='./daivik_logo.png';" />
-              </div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" alt="Modern Dental Clinic Room" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80" alt="Dental Checkup Chair" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Precision Dental Care" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=80" alt="Smile Consultation" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80" alt="Sterilization Equipment" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1000&q=80" alt="Implant Operatory Suite" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=1000&q=80" alt="Digital Dental Diagnostics" /></div>
+              <div class="dd-slide"><img loading="lazy" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1000&q=80" alt="Healthy Smile Result" /></div>
             </div>
           </div>
           <div class="dd-controls">
-            <div class="dd-info" id="ddSlideLabel">1 / 4 — Operatory Suite</div>
+            <div class="dd-info" id="ddSlideLabel">1 / 8 — Modern Dental Clinic</div>
             <div class="dd-btns">
               <button class="dd-btn" type="button" id="ddPrevBtn" aria-label="Previous photo">‹</button>
               <button class="dd-btn" type="button" id="ddNextBtn" aria-label="Next photo">›</button>
@@ -878,29 +979,19 @@
         </div>
       </div>
 
-      <!-- 2) Google Map Satellite Mode (Bottom, Stacked) -->
+      <!-- 2) Clean Satellite Map (ONLY Daivik Dental Branches) -->
       <div>
-        <span class="dd-tag">Satellite Location</span>
-        <h2>Google Map — Ahmedabad</h2>
+        <span class="dd-tag">Satellite View · Only Daivik Dental</span>
+        <h2>Daivik Dental Locations</h2>
         <div class="dd-map-box">
           <div class="dd-map-top">
-            <span class="dd-badge">Satellite Mode</span>
-            <a
-              id="ddExtMapLink"
-              href="https://www.google.com/maps/search/?api=1&query=Daivik+Dental+Clinic+Ahmedabad"
-              target="_blank"
-              rel="noopener"
-            >
-              Google Maps में खोलें
-            </a>
+            <span class="dd-badge">Satellite Mode (Clean Map)</span>
+            <div class="dd-branch-btns">
+              <button type="button" class="dd-branch-btn active" id="ddBtnBranch1">Branch 1</button>
+              <button type="button" class="dd-branch-btn" id="ddBtnBranch2">Branch 2</button>
+            </div>
           </div>
-          <iframe
-            id="ddSatMapFrame"
-            title="Daivik Dental Clinic Satellite Map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Daivik%20Dental%20Clinic%20Ahmedabad&t=k&z=18&output=embed"
-          ></iframe>
+          <div id="ddCleanSatMap"></div>
         </div>
       </div>
     </div>
@@ -909,61 +1000,103 @@
 
 <script>
   (function () {
-    const holder = document.getElementById("ddMidAddon");
-    if (!holder) return;
-
-    // 1. Place the section in the MIDDLE of the page (not at the bottom)
-    const section = holder.querySelector("#ddMidSection");
-    const target =
-      document.querySelector("#treatments") ||
-      document.querySelector("main section:nth-of-type(2)") ||
-      document.querySelector("main section");
-
-    if (target && target.parentNode) {
-      target.parentNode.insertBefore(section, target.nextSibling);
-    } else {
-      const footer = document.querySelector("footer");
-      if (footer && footer.parentNode) {
-        footer.parentNode.insertBefore(section, footer);
+    // 1. Move section into the MIDDLE of the website
+    const holder = document.getElementById("ddMidAddonHolder");
+    const section = holder && holder.querySelector("#ddMidSection");
+    if (section) {
+      const target =
+        document.querySelector("#treatments") ||
+        document.querySelector("main section:nth-of-type(2)") ||
+        document.querySelector("main section");
+      if (target && target.parentNode) {
+        target.parentNode.insertBefore(section, target.nextSibling);
       } else {
-        document.body.appendChild(section);
+        const footer = document.querySelector("footer");
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
+        else document.body.appendChild(section);
       }
+      holder.style.display = "block";
     }
-    holder.style.display = "block";
 
-    // 2. Button-controlled Photo Slider
+    // 2. 8-Photo Slider with Prev / Next buttons
     const track = document.getElementById("ddSliderTrack");
     const label = document.getElementById("ddSlideLabel");
     const prevBtn = document.getElementById("ddPrevBtn");
     const nextBtn = document.getElementById("ddNextBtn");
     const titles = [
-      "Operatory Suite",
-      "3D Implant Zone",
-      "Sterilization Bay",
-      "Patient Lounge"
+      "Modern Dental Clinic",
+      "Dental Checkup Chair",
+      "Precision Dental Care",
+      "Smile Consultation",
+      "Sterilization Equipment",
+      "Implant Operatory Suite",
+      "Digital Dental Diagnostics",
+      "Healthy Smile Result"
     ];
     let idx = 0;
 
     function updateSlide() {
+      if (!track || !label) return;
       track.style.transform = `translateX(-${idx * 100}%)`;
       label.textContent = `${idx + 1} / ${titles.length} — ${titles[idx]}`;
     }
 
-    prevBtn.addEventListener("click", () => {
-      idx = (idx - 1 + titles.length) % titles.length;
-      updateSlide();
-    });
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener("click", () => {
+        idx = (idx - 1 + titles.length) % titles.length;
+        updateSlide();
+      });
+      nextBtn.addEventListener("click", () => {
+        idx = (idx + 1) % titles.length;
+        updateSlide();
+      });
+    }
 
-    nextBtn.addEventListener("click", () => {
-      idx = (idx + 1) % titles.length;
-      updateSlide();
-    });
+    // 3. Clean Satellite Map (Esri Satellite — NO restaurant/hospital labels!)
+    // Change lat/lng below to your exact 2 Daivik Dental branch coordinates
+    const branches = [
+      { name: "Daivik Dental Clinic — Branch 1", lat: 23.0225, lng: 72.5714 },
+      { name: "Daivik Dental Clinic — Branch 2", lat: 23.0469, lng: 72.5313 }
+    ];
 
-    // 3. Edit exact clinic address/coordinates here if needed
-    const clinicQuery = "Daivik Dental Clinic Ahmedabad";
-    document.getElementById("ddSatMapFrame").src =
-      `https://maps.google.com/maps?q=${encodeURIComponent(clinicQuery)}&t=k&z=18&output=embed`;
-    document.getElementById("ddExtMapLink").href =
-      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicQuery)}`;
+    function initCleanMap() {
+      if (typeof L === "undefined" || !document.getElementById("ddCleanSatMap")) {
+        setTimeout(initCleanMap, 200);
+        return;
+      }
+
+      const map = L.map("ddCleanSatMap", { zoomControl: true }).setView(
+        [branches[0].lat, branches[0].lng],
+        15
+      );
+
+      // Pure Satellite Imagery (no Google POI/restaurants/other hospitals)
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 19, attribution: "Satellite View" }
+      ).addTo(map);
+
+      const markers = branches.map((b) =>
+        L.marker([b.lat, b.lng])
+          .addTo(map)
+          .bindPopup(`<strong style="color:#0F0F0F;">${b.name}</strong>`)
+      );
+      markers[0].openPopup();
+
+      const btn1 = document.getElementById("ddBtnBranch1");
+      const btn2 = document.getElementById("ddBtnBranch2");
+
+      function focusBranch(i) {
+        map.setView([branches[i].lat, branches[i].lng], 17);
+        markers[i].openPopup();
+        btn1.classList.toggle("active", i === 0);
+        btn2.classList.toggle("active", i === 1);
+      }
+
+      btn1.addEventListener("click", () => focusBranch(0));
+      btn2.addEventListener("click", () => focusBranch(1));
+    }
+
+    initCleanMap();
   })();
 </script>
