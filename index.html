@@ -1100,10 +1100,10 @@
     initCleanMap();
   })();
 </script>
-<!-- Davic Dental Add-on v4: 10x Sand "Davic Dental" + Crown Logo + Exact Branch Map Config (Paste at bottom of index.html) -->
-<div id="ddSandAddonV4">
+<!-- Daivik Dental Add-on v5: Clean D-Tooth Logo (No Text) + Sand Intro + Branch Zoom Google Satellite Map (Paste at bottom of index.html) -->
+<div id="ddSandAddonV5">
   <style>
-    #ddSandIntroV4 {
+    #ddSandIntroV5 {
       position: fixed;
       inset: 0;
       z-index: 999999;
@@ -1113,12 +1113,12 @@
       overflow: hidden;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    #ddSandIntroV4.is-done {
+    #ddSandIntroV5.is-done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    #ddSandCanvasV4 {
+    #ddSandCanvasV5 {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1127,12 +1127,13 @@
       image-rendering: pixelated;
     }
 
-    /* Header / Brand / Hero Logo Box Styling */
+    /* Clean logo slots across Header, Hero, Footer */
     header .brand-mark,
     header .brand-logo,
     header a[href="#top"] > div:first-child,
     header a[href="#top"] > span:first-child,
-    .hero-logo-box {
+    .hero-logo-box,
+    footer .brand-mark {
       background: #FCFCF5 !important;
       border: 1.5px solid #6D6D6D !important;
       border-radius: 10px !important;
@@ -1145,7 +1146,8 @@
     header .brand-logo img,
     header a[href="#top"] img,
     .hero-logo-box img,
-    .hero-card img {
+    .hero-card img,
+    footer img {
       width: 100% !important;
       height: 100% !important;
       object-fit: contain !important;
@@ -1154,116 +1156,164 @@
       visibility: visible !important;
     }
 
-    /* Keep existing map container in its exact position */
-    #ddMidSection .dd-map-box,
-    #ddCleanSatMap {
+    /* Remove Leaflet bottom attribution / flag bar completely */
+    .leaflet-control-attribution,
+    .leaflet-bottom.leaflet-right,
+    .leaflet-bottom.leaflet-left .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    /* Keep existing map box in its exact position */
+    #ddMidSection .dd-map-box {
       position: relative;
+      background: #0F0F0F !important;
+      border: 1.5px solid #0F0F0F !important;
+      border-radius: 16px !important;
+      padding: 10px !important;
+      box-shadow: 6px 6px 0 #6D6D6D !important;
+    }
+    #ddGoogleSatFrame {
+      width: 100%;
+      height: clamp(240px, 44vw, 360px);
+      border: 0;
+      border-radius: 10px;
+      display: block;
+      background: #0F0F0F;
+    }
+    #ddMidSection .dd-branch-btn.active {
+      background: #FCFCF5 !important;
+      color: #0F0F0F !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #ddSandIntroV4 { display: none !important; }
+      #ddSandIntroV5 { display: none !important; }
     }
   </style>
 
-  <div id="ddSandIntroV4" role="dialog" aria-label="Davic Dental 10x Sand Formation Intro">
-    <canvas id="ddSandCanvasV4"></canvas>
+  <div id="ddSandIntroV5" role="dialog" aria-label="Davic Dental Sand Logo Intro">
+    <canvas id="ddSandCanvasV5"></canvas>
   </div>
 
   <script>
     (function () {
       // =====================================================================
-      // EDIT HERE: Put exact coordinates of BOTH Davic Dental hospitals
+      // EDIT HERE: Exact queries/coordinates for Branch 1 & Branch 2
       // =====================================================================
-      const DAVIC_BRANCHES = [
-        { name: "Davic Dental Clinic — Branch 1", lat: 23.0225, lng: 72.5714 },
-        { name: "Davic Dental Clinic — Branch 2", lat: 23.0469, lng: 72.5313 }
+      const BRANCHES = [
+        {
+          label: "Branch 1",
+          query: "Daivik Dental Clinic Ahmedabad",
+          lat: 23.0225,
+          lng: 72.5714,
+          zoom: 17
+        },
+        {
+          label: "Branch 2",
+          query: "Daivik Dental Clinic Implant Centre Ahmedabad",
+          lat: 23.0469,
+          lng: 72.5313,
+          zoom: 17
+        }
       ];
-      window.DD_BRANCHES = DAVIC_BRANCHES;
 
       const BRAND_TEXT = "Davic Dental";
 
-      // Clean previous sand overlays
-      ["daivikIntro", "daivikVideoEntry", "ddSandAddon", "ddSandAddonSafe", "ddSandAddonV3"].forEach((id) => {
+      // Clean older sand overlays
+      ["daivikIntro", "daivikVideoEntry", "ddSandAddon", "ddSandAddonSafe", "ddSandAddonV3", "ddSandAddonV4"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el && el.id !== "ddSandAddonV4") el.remove();
+        if (el && el.id !== "ddSandAddonV5") el.remove();
       });
 
-      // Signature Crown + DD Monogram Logo (replaces the 2-tooth fallback everywhere)
-      function buildSignatureLogoDataUrl() {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180">
+      // Clean D + Tooth mark SVG (text removed from uploaded image)
+      function buildCleanLogoDataUrl() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
           <defs>
-            <linearGradient id="ddGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FCEAB2"/>
-              <stop offset="48%" stop-color="#CFA042"/>
-              <stop offset="100%" stop-color="#7B5614"/>
+            <linearGradient id="gMark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E7C472"/>
+              <stop offset="55%" stop-color="#C89B3C"/>
+              <stop offset="100%" stop-color="#8C6318"/>
             </linearGradient>
           </defs>
-          <rect width="360" height="180" rx="26" fill="#0F0F0F"/>
-          <rect x="6" y="6" width="348" height="168" rx="22" fill="none" stroke="url(#ddGold)" stroke-width="2.5" opacity="0.8"/>
-          <path d="M180 28 L204 54 L238 44 L224 78 L180 68 L136 78 L122 44 L156 54 Z" fill="url(#ddGold)"/>
-          <text x="180" y="124" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700" letter-spacing="6" fill="url(#ddGold)">DD</text>
-          <line x1="92" y1="142" x2="268" y2="142" stroke="url(#ddGold)" stroke-width="2" opacity="0.75"/>
+          <rect width="220" height="220" rx="28" fill="#FCFCF5"/>
+          <path d="M92 38 C144 38, 178 68, 178 112 C178 156, 144 184, 92 184 L62 184 L62 156 L92 156 C126 156, 148 138, 148 112 C148 86, 126 68, 92 68 L62 68 L62 38 Z" fill="url(#gMark)"/>
+          <path d="M68 78 C68 62, 86 58, 102 64 C118 58, 136 62, 136 78 C136 96, 124 106, 119 138 C117 152, 109 152, 106 134 C104 122, 102 118, 102 118 C102 118, 100 122, 98 134 C95 152, 87 152, 85 138 C80 106, 68 96, 68 78 Z" fill="#FCFCF5" stroke="url(#gMark)" stroke-width="7"/>
         </svg>`;
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       }
 
-      const SIGNATURE_LOGO_URL = buildSignatureLogoDataUrl();
+      const CLEAN_LOGO_URL = buildCleanLogoDataUrl();
 
-      function applySignatureLogo() {
-        const slots = document.querySelectorAll(
-          "header .brand-mark, header .brand-logo, header a[href='#top'] > div:first-child, header a[href='#top'] > span:first-child, .hero-logo-box, .hero-card, footer .brand-mark"
+      // Apply exact same logo everywhere (Header, Hero, Footer)
+      function applyLogoEverywhere() {
+        const boxes = document.querySelectorAll(
+          "header .brand-mark, header .brand-logo, header a[href='#top'] > div:first-child, header a[href='#top'] > span:first-child, .hero-logo-box, footer .brand-mark"
         );
-        slots.forEach((box) => {
+        boxes.forEach((box) => {
           let img = box.querySelector("img");
           if (!img) {
             img = document.createElement("img");
-            img.alt = "Davic Dental Logo";
             box.innerHTML = "";
             box.appendChild(img);
           }
-          img.src = SIGNATURE_LOGO_URL;
+          img.src = CLEAN_LOGO_URL;
           img.alt = "Davic Dental Logo";
         });
 
         document.querySelectorAll("header img, .hero-card img, .hero-logo-box img, footer img").forEach((img) => {
-          img.src = SIGNATURE_LOGO_URL;
+          img.src = CLEAN_LOGO_URL;
           img.alt = "Davic Dental Logo";
         });
       }
+      applyLogoEverywhere();
 
-      applySignatureLogo();
+      // Restore original Google Maps Satellite system inside the existing map box + Branch 1 / Branch 2 zoom
+      function setupBranchSatelliteMap() {
+        const mapBox = document.querySelector("#ddMidSection .dd-map-box");
+        if (!mapBox) return;
 
-      // Update Leaflet map branch coordinates in-place if already initialized
-      function syncMapBranches() {
-        const mapEl = document.getElementById("ddCleanSatMap");
-        if (!mapEl || typeof L === "undefined") return;
+        // Remove Leaflet container & any bottom flag/attribution if present
+        const leafletDiv = document.getElementById("ddCleanSatMap");
+        if (leafletDiv) leafletDiv.remove();
+        mapBox.querySelectorAll(".leaflet-control-container, .leaflet-bottom").forEach((el) => el.remove());
+
+        let iframe = document.getElementById("ddGoogleSatFrame");
+        if (!iframe) {
+          iframe = document.createElement("iframe");
+          iframe.id = "ddGoogleSatFrame";
+          iframe.title = "Davic Dental Google Satellite Map";
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = "no-referrer-when-downgrade";
+          mapBox.appendChild(iframe);
+        }
 
         const btn1 = document.getElementById("ddBtnBranch1");
         const btn2 = document.getElementById("ddBtnBranch2");
-        if (btn1) btn1.textContent = DAVIC_BRANCHES[0].name.replace("Davic Dental Clinic — ", "");
-        if (btn2) btn2.textContent = DAVIC_BRANCHES[1].name.replace("Davic Dental Clinic — ", "");
 
-        // Re-sync markers only if Leaflet instance is exposed or rebuild cleanly inside same box
-        if (mapEl._leaflet_id && window.__ddLeafletMap) {
-          const map = window.__ddLeafletMap;
-          map.setView([DAVIC_BRANCHES[0].lat, DAVIC_BRANCHES[0].lng], 16);
-          if (Array.isArray(window.__ddLeafletMarkers)) {
-            window.__ddLeafletMarkers.forEach((m, i) => {
-              if (DAVIC_BRANCHES[i]) {
-                m.setLatLng([DAVIC_BRANCHES[i].lat, DAVIC_BRANCHES[i].lng]);
-                m.bindPopup(`<strong style="color:#0F0F0F;">${DAVIC_BRANCHES[i].name}</strong>`);
-              }
-            });
-          }
+        function setBranch(index) {
+          const b = BRANCHES[index] || BRANCHES[0];
+          const q = b.query ? b.query : `${b.lat},${b.lng}`;
+          const z = b.zoom || 17;
+          iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=k&z=${z}&output=embed`;
+          if (btn1) btn1.classList.toggle("active", index === 0);
+          if (btn2) btn2.classList.toggle("active", index === 1);
         }
+
+        if (btn1) {
+          btn1.textContent = BRANCHES[0].label;
+          btn1.onclick = () => setBranch(0);
+        }
+        if (btn2) {
+          btn2.textContent = BRANCHES[1].label;
+          btn2.onclick = () => setBranch(1);
+        }
+
+        setBranch(0);
       }
 
-      // Hook Leaflet map creation so branches stay exact in their existing slot
-      const origInit = window.setTimeout;
-      setTimeout(syncMapBranches, 600);
-      setTimeout(syncMapBranches, 1500);
+      setTimeout(setupBranchSatelliteMap, 120);
+      setTimeout(setupBranchSatelliteMap, 900);
 
-      // 10x Pixel Sand Particle Formation for Logo + "Davic Dental"
+      // 10x Sand Particle Formation: Clean D-Tooth Logo + "Davic Dental" text on side
       function sampleSandTargets(logoImg, w, h) {
         const off = document.createElement("canvas");
         const ow = Math.min(820, Math.max(360, Math.floor(w * 0.84)));
@@ -1273,20 +1323,19 @@
         const octx = off.getContext("2d");
         octx.clearRect(0, 0, ow, oh);
 
-        const logoW = Math.min(oh * 1.15, ow * 0.24);
-        const logoH = logoW * 0.56;
-        const logoX = ow * 0.08;
-        const logoY = (oh - logoH) / 2;
+        const logoSize = Math.min(oh * 0.78, ow * 0.22);
+        const logoX = ow * 0.1;
+        const logoY = (oh - logoSize) / 2;
 
         if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-          octx.drawImage(logoImg, logoX, logoY, logoW, logoH);
+          octx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
         }
 
         const fontSize = Math.max(28, Math.min(62, Math.floor(oh * 0.36)));
         octx.fillStyle = "#F5DA96";
         octx.font = `700 ${fontSize}px Georgia, "Times New Roman", serif`;
         octx.textBaseline = "middle";
-        octx.fillText(BRAND_TEXT, logoX + logoW + Math.max(16, ow * 0.03), oh * 0.52);
+        octx.fillText(BRAND_TEXT, logoX + logoSize + Math.max(18, ow * 0.035), oh * 0.52);
 
         let data;
         try {
@@ -1296,7 +1345,7 @@
         }
 
         const targets = [];
-        const step = 2; // Dense 10-bit pixel sampling
+        const step = 2;
         const offsetX = (w - ow) / 2;
         const offsetY = (h - oh) / 2;
 
@@ -1308,7 +1357,8 @@
               const r = data[idx];
               const g = data[idx + 1];
               const b = data[idx + 2];
-              if (a > 65 && !(r < 28 && g < 28 && b < 28)) {
+              const isWhiteBg = r > 238 && g > 238 && b > 238;
+              if (a > 65 && !isWhiteBg) {
                 targets.push({
                   tx: offsetX + x,
                   ty: offsetY + y,
@@ -1319,7 +1369,6 @@
           }
         }
 
-        // 10x particle budget (up to ~11,000 grains depending on screen)
         const maxDots = w < 640 ? 5500 : 11000;
         if (targets.length > maxDots) {
           const stride = Math.ceil(targets.length / maxDots);
@@ -1328,8 +1377,8 @@
         return targets;
       }
 
-      const intro = document.getElementById("ddSandIntroV4");
-      const canvas = document.getElementById("ddSandCanvasV4");
+      const intro = document.getElementById("ddSandIntroV5");
+      const canvas = document.getElementById("ddSandCanvasV5");
       if (!intro || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (intro) intro.remove();
         return;
@@ -1344,7 +1393,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const logoImg = new Image();
-      logoImg.src = SIGNATURE_LOGO_URL;
+      logoImg.src = CLEAN_LOGO_URL;
 
       let grains = [];
       const rebuildGrains = () => {
@@ -1354,7 +1403,7 @@
           y: h + 12 + Math.random() * h * 0.75,
           tx: p.tx,
           ty: p.ty,
-          size: 1.8, // Crisp 10-bit sand grain
+          size: 1.8,
           color: p.color,
           delay: Math.random() * 0.24
         }));
