@@ -34,142 +34,156 @@
       overflow-x: hidden;
     }
 
-    /* ===== Video-Inspired Entry Animation (2s-5s Flow) ===== */
-    #daivikVideoEntry {
+    /* ===== New 3-Second Daivik Dental Entry Animation ===== */
+    #daivikIntro {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #06080c;
+      background: radial-gradient(circle at center, #111824 0%, #05070b 70%);
       display: grid;
       place-items: center;
       overflow: hidden;
-      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), visibility 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
-    #daivikVideoEntry.is-exit {
+    #daivikIntro.is-done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .dve-backdrop {
-      position: absolute;
-      inset: -12%;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(240, 236, 226, 0.22), rgba(16, 22, 32, 0.88) 55%, #05070b 100%);
-      filter: blur(18px);
-      opacity: 0;
-      animation: dveBgFade 3.8s ease forwards;
+    .intro-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      transform-origin: center center;
+      animation: stageZoomOut 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .dve-bokeh span {
-      position: absolute;
-      border-radius: 6px;
-      background: rgba(245, 240, 228, 0.16);
-      border: 1px solid rgba(214, 178, 104, 0.28);
-      backdrop-filter: blur(2px);
-      opacity: 0;
-      animation: dveBokehFloat 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .dve-bokeh span:nth-child(1) { width: 54px; height: 54px; top: 18%; left: 16%; animation-delay: 0.05s; }
-    .dve-bokeh span:nth-child(2) { width: 34px; height: 34px; top: 26%; right: 20%; animation-delay: 0.18s; }
-    .dve-bokeh span:nth-child(3) { width: 66px; height: 66px; bottom: 18%; left: 24%; animation-delay: 0.12s; }
-    .dve-bokeh span:nth-child(4) { width: 42px; height: 42px; bottom: 24%; right: 16%; animation-delay: 0.28s; }
-    .dve-bokeh span:nth-child(5) { width: 28px; height: 28px; top: 58%; left: 11%; animation-delay: 0.22s; }
-    .dve-bokeh span:nth-child(6) { width: 48px; height: 48px; top: 52%; right: 11%; animation-delay: 0.34s; }
-
-    .dve-arcs {
-      position: absolute;
-      width: 290px;
-      height: 290px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: rgba(255, 255, 255, 0.85);
-      border-right-color: rgba(214, 178, 104, 0.72);
-      box-shadow: 0 0 38px rgba(255, 255, 255, 0.22);
-      opacity: 0;
-      animation: dveArcSpin 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .dve-icon-card {
-      position: relative;
-      z-index: 4;
-      width: min(290px, 78vw);
-      height: 176px;
-      border-radius: 34px;
+    .intro-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
       background: #ffffff;
-      border: 1px solid rgba(214, 178, 104, 0.55);
-      padding: 14px 20px;
+      border: 1.5px solid rgba(214, 178, 104, 0.65);
+      padding: 10px;
       display: grid;
       place-items: center;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.14);
-      opacity: 0;
-      animation: dveCardSequence 3.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      flex-shrink: 0;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(214, 178, 104, 0.22);
+      /* Start dead-center by offsetting half the text width, then slide left */
+      animation: logoCenterToSide 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .dve-icon-card img {
+    .intro-logo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
 
-    .dve-fallback {
+    .intro-logo-fallback {
       display: none;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.08em;
       color: #9d7329;
     }
 
-    .dve-icon-card.is-missing img { display: none; }
-    .dve-icon-card.is-missing .dve-fallback { display: block; }
+    .intro-logo.is-missing img { display: none; }
+    .intro-logo.is-missing .intro-logo-fallback { display: block; }
 
-    .dve-caption {
-      position: relative;
-      z-index: 4;
-      margin-top: 18px;
-      text-align: center;
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .intro-wordmark {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 5.2vw, 58px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: var(--gold-bright);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .intro-wordmark span {
+      display: inline-block;
       opacity: 0;
-      animation: dveCaptionFade 3.5s ease forwards;
+      transform: translateY(115%);
+      animation: letterRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes dveBgFade {
-      0% { opacity: 0; transform: scale(1.1); }
-      35% { opacity: 1; transform: scale(1.02); }
-      85% { opacity: 0.85; }
-      100% { opacity: 0; transform: scale(1); }
+    .intro-wordmark .space {
+      width: 0.32em;
     }
 
-    @keyframes dveBokehFloat {
-      0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.75); }
-      40% { opacity: 0.9; }
-      100% { opacity: 0; transform: translate3d(0, -24px, 0) scale(1.15); }
+    /* Staggered letter rise from 1.0s to ~2.05s */
+    .intro-wordmark span:nth-child(1)  { animation-delay: 0.95s; }
+    .intro-wordmark span:nth-child(2)  { animation-delay: 1.03s; }
+    .intro-wordmark span:nth-child(3)  { animation-delay: 1.11s; }
+    .intro-wordmark span:nth-child(4)  { animation-delay: 1.19s; }
+    .intro-wordmark span:nth-child(5)  { animation-delay: 1.27s; }
+    .intro-wordmark span:nth-child(6)  { animation-delay: 1.35s; }
+    .intro-wordmark span:nth-child(7)  { animation-delay: 1.43s; }
+    .intro-wordmark span:nth-child(8)  { animation-delay: 1.51s; }
+    .intro-wordmark span:nth-child(9)  { animation-delay: 1.59s; }
+    .intro-wordmark span:nth-child(10) { animation-delay: 1.67s; }
+    .intro-wordmark span:nth-child(11) { animation-delay: 1.75s; }
+    .intro-wordmark span:nth-child(12) { animation-delay: 1.83s; }
+    .intro-wordmark span:nth-child(13) { animation-delay: 1.91s; }
+
+    @keyframes logoCenterToSide {
+      0% {
+        opacity: 0;
+        transform: translateX(140px) scale(0.75);
+      }
+      18% {
+        opacity: 1;
+        transform: translateX(140px) scale(1.06);
+      }
+      28% {
+        opacity: 1;
+        transform: translateX(140px) scale(1);
+      }
+      44%, 100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
     }
 
-    @keyframes dveArcSpin {
-      0% { opacity: 0; transform: rotate(-110deg) scale(0.72); }
-      55% { opacity: 1; transform: rotate(150deg) scale(1.03); }
-      100% { opacity: 0; transform: rotate(240deg) scale(1.25); }
+    @keyframes letterRise {
+      0% {
+        opacity: 0;
+        transform: translateY(115%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    @keyframes dveCardSequence {
-      0% { opacity: 0; transform: scale(0.72) translateY(10px); border-radius: 22px; }
-      32% { opacity: 1; transform: scale(1.04) translateY(0); border-radius: 34px; }
-      68% { opacity: 1; transform: scale(0.84) translateY(0); border-radius: 40px; background: #0d131d; }
-      86% { opacity: 1; transform: scale(0.78) translate3d(-12vw, -10vh, 0); }
-      100% { opacity: 0; transform: scale(0.65) translate3d(-24vw, -22vh, 0); }
+    @keyframes stageZoomOut {
+      0%, 78% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.55);
+      }
     }
 
-    @keyframes dveCaptionFade {
-      0%, 25% { opacity: 0; transform: translateY(6px); }
-      55%, 78% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-6px); }
+    @media (max-width: 600px) {
+      .intro-stage { gap: 12px; }
+      .intro-logo { width: 78px; height: 78px; border-radius: 16px; padding: 8px; }
+      @keyframes logoCenterToSide {
+        0% { opacity: 0; transform: translateX(92px) scale(0.78); }
+        18% { opacity: 1; transform: translateX(92px) scale(1.04); }
+        28% { opacity: 1; transform: translateX(92px) scale(1); }
+        44%, 100% { opacity: 1; transform: translateX(0) scale(1); }
+      }
     }
 
     /* ===== Header ===== */
@@ -445,29 +459,27 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #daivikVideoEntry { display: none !important; }
+      #daivikIntro { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Entry Sequence -->
-  <div id="daivikVideoEntry" role="dialog" aria-label="Daivik Dental Entry">
-    <div class="dve-backdrop"></div>
-    <div class="dve-bokeh" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="dve-arcs" aria-hidden="true"></div>
-    <div style="display:flex;flex-direction:column;align-items:center;">
-      <div class="dve-icon-card" id="dveIconCard">
+  <!-- 3-Second Daivik Dental Intro -->
+  <div id="daivikIntro" role="dialog" aria-label="Daivik Dental Intro">
+    <div class="intro-stage">
+      <div class="intro-logo" id="introLogoBox">
         <img
-          id="dveLogoImg"
           src="./daivik_logo.png"
-          alt="Daivik Dental Clinic Logo"
+          alt="Daivik Dental Logo"
           onerror="this.parentElement.classList.add('is-missing');"
         />
-        <div class="dve-fallback">DAIVIK DENTAL</div>
+        <span class="intro-logo-fallback">DD</span>
       </div>
-      <div class="dve-caption">Daivik Dental Clinic &amp; Implant Centre</div>
+      <div class="intro-wordmark" aria-label="Daivik Dental">
+        <span>D</span><span>a</span><span>i</span><span>v</span><span>i</span><span>k</span>
+        <span class="space">&nbsp;</span>
+        <span>D</span><span>e</span><span>n</span><span>t</span><span>a</span><span>l</span>
+      </div>
     </div>
   </div>
 
@@ -645,20 +657,16 @@
     (function () {
       document.getElementById("yr").textContent = new Date().getFullYear();
 
-      const entry = document.getElementById("daivikVideoEntry");
-      if (entry && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const intro = document.getElementById("daivikIntro");
+      if (intro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.style.overflow = "hidden";
-        let closed = false;
-        const closeEntry = () => {
-          if (closed) return;
-          closed = true;
-          entry.classList.add("is-exit");
+        setTimeout(() => {
+          intro.classList.add("is-done");
           document.documentElement.style.overflow = "";
-          setTimeout(() => entry.remove(), 700);
-        };
-        setTimeout(closeEntry, 3900);
-      } else if (entry) {
-        entry.remove();
+          setTimeout(() => intro.remove(), 450);
+        }, 3000);
+      } else if (intro) {
+        intro.remove();
       }
 
       const form = document.getElementById("apptForm");
