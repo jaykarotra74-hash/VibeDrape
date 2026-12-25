@@ -1100,252 +1100,307 @@
     initCleanMap();
   })();
 </script>
-<!-- Daivik Dental Sand-Particle Logo Intro + Logo Replacement Add-on (Paste at very bottom of index.html) -->
-<div id="ddSandAddon">
+<!-- Daivik Dental Add-on v3: Pixel-Formed Sand Logo + Header Logo Fix (Paste at bottom of index.html) -->
+<div id="ddSandAddonV3">
   <style>
-    #ddSandIntro {
+    #ddSandIntroV3 {
       position: fixed;
       inset: 0;
-      z-index: 99999;
-      background: radial-gradient(circle at 50% 60%, #1c1914 0%, #0F0F0F 72%);
+      z-index: 999999;
+      background: #0F0F0F;
       display: grid;
       place-items: center;
       overflow: hidden;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-
-    #ddSandIntro.is-done {
+    #ddSandIntroV3.is-done {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-
-    #ddSandCanvas {
+    #ddSandCanvasV3 {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
+      image-rendering: pixelated;
     }
-
-    .dd-sand-stage {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 18px;
-      transform-origin: center center;
-      animation: ddSandStageExit 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Header white box fix next to "Daivik Dental Clinic" */
+    header .brand-mark,
+    header .brand-logo,
+    header a[href="#top"] > div:first-child,
+    header a[href="#top"] > span:first-child {
+      background: #FCFCF5 !important;
+      border: 1px solid #6D6D6D !important;
+      border-radius: 8px !important;
+      padding: 3px !important;
+      display: grid !important;
+      place-items: center !important;
+      overflow: hidden !important;
     }
-
-    .dd-logo-frame {
-      width: clamp(118px, 24vw, 175px);
-      height: clamp(86px, 17vw, 128px);
-      border-radius: 20px;
-      background: #FCFCF5;
-      border: 1.5px solid #d6b268;
-      padding: 8px 12px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 26px rgba(214, 178, 104, 0.32);
-      opacity: 0;
-      transform: translateY(28px) scale(0.86);
-      animation: ddLogoReveal 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    header .brand-mark img,
+    header .brand-logo img,
+    header a[href="#top"] img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
-
-    .dd-logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .dd-brand-side {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .dd-brand-title {
-      display: flex;
-      flex-wrap: nowrap;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(30px, 5.4vw, 56px);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #FCFCF5;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .dd-brand-title span {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(115%);
-      animation: ddLetterUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .dd-brand-title .sp { width: 0.32em; }
-
-    .dd-brand-title span:nth-child(1)  { animation-delay: 0.95s; }
-    .dd-brand-title span:nth-child(2)  { animation-delay: 1.02s; }
-    .dd-brand-title span:nth-child(3)  { animation-delay: 1.09s; }
-    .dd-brand-title span:nth-child(4)  { animation-delay: 1.16s; }
-    .dd-brand-title span:nth-child(5)  { animation-delay: 1.23s; }
-    .dd-brand-title span:nth-child(6)  { animation-delay: 1.30s; }
-    .dd-brand-title span:nth-child(7)  { animation-delay: 1.37s; }
-    .dd-brand-title span:nth-child(8)  { animation-delay: 1.44s; }
-    .dd-brand-title span:nth-child(9)  { animation-delay: 1.51s; }
-    .dd-brand-title span:nth-child(10) { animation-delay: 1.58s; }
-    .dd-brand-title span:nth-child(11) { animation-delay: 1.65s; }
-    .dd-brand-title span:nth-child(12) { animation-delay: 1.72s; }
-    .dd-brand-title span:nth-child(13) { animation-delay: 1.79s; }
-
-    .dd-brand-sub {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #F2F2F2;
-      opacity: 0;
-      animation: ddSubFade 1.5s ease 1.35s forwards;
-    }
-
-    @keyframes ddLogoReveal {
-      0% { opacity: 0; transform: translateY(34px) scale(0.84); }
-      28% { opacity: 1; transform: translateY(0) scale(1.03); }
-      42%, 100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes ddLetterUp {
-      0% { opacity: 0; transform: translateY(115%); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes ddSubFade {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 0.85; transform: translateY(0); }
-    }
-
-    @keyframes ddSandStageExit {
-      0%, 78% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.48); }
-    }
-
-    @media (max-width: 600px) {
-      .dd-sand-stage { gap: 12px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      #ddSandIntro { display: none !important; }
+      #ddSandIntroV3 { display: none !important; }
     }
   </style>
 
-  <div id="ddSandIntro" role="dialog" aria-label="Daivik Dental Sand Logo Intro">
-    <canvas id="ddSandCanvas"></canvas>
-    <div class="dd-sand-stage">
-      <div class="dd-logo-frame">
-        <img id="ddIntroLogoImg" src="./1000120388.png" alt="Daivik Dental Logo" />
-      </div>
-      <div class="dd-brand-side">
-        <div class="dd-brand-title" aria-label="Daivik Dental">
-          <span>D</span><span>a</span><span>i</span><span>v</span><span>i</span><span>k</span>
-          <span class="sp">&nbsp;</span>
-          <span>D</span><span>e</span><span>n</span><span>t</span><span>a</span><span>l</span>
-        </div>
-        <div class="dd-brand-sub">Clinic &amp; Implant Centre</div>
-      </div>
-    </div>
+  <div id="ddSandIntroV3" role="dialog" aria-label="Daivik Dental Sand Formation Intro">
+    <canvas id="ddSandCanvasV3"></canvas>
   </div>
 
   <script>
     (function () {
-      const LOGO_SRC = "./1000120388.png";
+      const CANDIDATE_LOGOS = [
+        "./1000120388.png",
+        "1000120388.png",
+        "./assets/1000120388.png",
+        "./images/1000120388.png",
+        "./daivik_logo.png"
+      ];
 
-      // 1. Remove any older intro overlay so only the sand + logo intro runs
-      ["daivikIntro", "daivikVideoEntry"].forEach((id) => {
-        const old = document.getElementById(id);
-        if (old) old.remove();
+      // Clean any older intro overlays
+      ["daivikIntro", "daivikVideoEntry", "ddSandAddon", "ddSandAddonSafe"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.id !== "ddSandAddonV3") el.remove();
       });
 
-      // 2. Replace existing website logos with the uploaded Daivik Dental logo
-      document.querySelectorAll("header img, .hero-card img, .hero-logo-box img, footer img").forEach((img) => {
-        img.src = LOGO_SRC;
-        img.alt = "Daivik Dental Logo";
-      });
-
-      // 3. Bottom-up golden sand particles animation on canvas
-      const intro = document.getElementById("ddSandIntro");
-      const canvas = document.getElementById("ddSandCanvas");
-      if (!intro || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        if (intro) intro.remove();
-        return;
+      function buildFallbackLogoDataUrl() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6E2A6"/>
+              <stop offset="50%" stop-color="#C89B3C"/>
+              <stop offset="100%" stop-color="#7D5813"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" rx="22" fill="#FCFCF5"/>
+          <path d="M58 84 C58 38, 114 26, 160 38 C206 26, 262 38, 262 84 C262 118, 228 132, 212 158 C204 172, 186 168, 178 144 C170 124, 164 114, 160 114 C156 114, 150 124, 142 144 C134 168, 116 172, 108 158 C92 132, 58 118, 58 84 Z"
+                fill="none" stroke="url(#g)" stroke-width="9"/>
+          <text x="160" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="700" fill="url(#g)">Dental</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       }
 
-      const ctx = canvas.getContext("2d");
-      let w = (canvas.width = window.innerWidth);
-      let h = (canvas.height = window.innerHeight);
+      function resolveLogoUrl(cb) {
+        let i = 0;
+        const next = () => {
+          if (i >= CANDIDATE_LOGOS.length) {
+            cb(buildFallbackLogoDataUrl(), false);
+            return;
+          }
+          const url = CANDIDATE_LOGOS[i++];
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => cb(url, true);
+          img.onerror = next;
+          img.src = url;
+        };
+        next();
+      }
 
-      window.addEventListener("resize", () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
+      function applyLogoToHeaderAndSlots(logoUrl) {
+        const targets = document.querySelectorAll(
+          "header a[href='#top'], header .brand, .brand-mark, .brand-logo, .hero-card, .hero-logo-box, footer"
+        );
+        targets.forEach((box) => {
+          let img = box.querySelector("img");
+          if (!img) {
+            const slot = box.matches("header a[href='#top'], header .brand")
+              ? (box.firstElementChild && box.firstElementChild.tagName !== "DIV" ? box.firstElementChild : null)
+              : null;
+            img = document.createElement("img");
+            img.alt = "Daivik Dental Logo";
+            img.style.width = "100%";
+            img.style.height = "100%";
+            img.style.objectFit = "contain";
+            if (slot && slot.children.length === 0) {
+              slot.appendChild(img);
+            } else if (box.matches(".brand-mark, .brand-logo, .hero-logo-box")) {
+              box.appendChild(img);
+            }
+          }
+          if (img) {
+            img.src = logoUrl;
+            img.onerror = function () {
+              this.onerror = null;
+              this.src = buildFallbackLogoDataUrl();
+            };
+          }
+        });
+      }
 
-      const particles = Array.from({ length: 150 }, () => ({
-        x: Math.random() * w,
-        y: h + Math.random() * h * 0.45,
-        r: 0.9 + Math.random() * 2.4,
-        vy: 1.6 + Math.random() * 3.8,
-        vx: (Math.random() - 0.5) * 1.1,
-        alpha: 0.25 + Math.random() * 0.75,
-        targetY: h * (0.28 + Math.random() * 0.46)
-      }));
+      function samplePixelTargets(logoImg, w, h) {
+        const off = document.createElement("canvas");
+        const ow = Math.min(640, Math.max(320, Math.floor(w * 0.72)));
+        const oh = Math.min(220, Math.max(120, Math.floor(h * 0.28)));
+        off.width = ow;
+        off.height = oh;
+        const octx = off.getContext("2d");
+        octx.clearRect(0, 0, ow, oh);
 
-      document.documentElement.style.overflow = "hidden";
-      const startTime = performance.now();
-      const duration = 3100;
-      let rafId;
+        const logoSize = Math.min(oh * 0.84, ow * 0.24);
+        const logoX = ow * 0.14;
+        const logoY = (oh - logoSize) / 2;
 
-      function drawSand(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+        if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+          octx.drawImage(logoImg, logoX, logoY, logoSize * 1.35, logoSize);
+        }
 
-        ctx.clearRect(0, 0, w, h);
+        // Render "Daivik Dental" into offscreen buffer to sample exact sand-grain coordinates
+        const fontSize = Math.max(26, Math.min(54, Math.floor(oh * 0.42)));
+        octx.fillStyle = "#F2D28B";
+        octx.font = `700 ${fontSize}px Georgia, "Times New Roman", serif`;
+        octx.textBaseline = "middle";
+        octx.fillText("Daivik Dental", logoX + logoSize * 1.48, oh * 0.52);
 
-        for (const p of particles) {
-          if (progress < 0.55) {
-            p.y -= p.vy;
-            p.x += p.vx + Math.sin(elapsed * 0.005 + p.r) * 0.35;
+        let data;
+        try {
+          data = octx.getImageData(0, 0, ow, oh).data;
+        } catch (e) {
+          data = null;
+        }
+
+        const targets = [];
+        const step = 4; // 10-bit / crisp pixel sampling step
+        const offsetX = (w - ow) / 2;
+        const offsetY = (h - oh) / 2;
+
+        if (data) {
+          for (let y = 0; y < oh; y += step) {
+            for (let x = 0; x < ow; x += step) {
+              const idx = (y * ow + x) * 4;
+              const a = data[idx + 3];
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              // Skip pure white background of uploaded logo; keep gold/dark strokes & text
+              const isWhiteBg = r > 238 && g > 238 && b > 238;
+              if (a > 70 && !isWhiteBg) {
+                targets.push({
+                  tx: offsetX + x,
+                  ty: offsetY + y,
+                  color: `rgb(${Math.min(255, Math.max(185, r))},${Math.min(235, Math.max(145, g))},${Math.min(180, Math.max(70, b))})`
+                });
+              }
+            }
+          }
+        }
+
+        // Guaranteed fallback grid if CORS taints canvas
+        if (targets.length < 120) {
+          for (let i = 0; i < 420; i++) {
+            const angle = (i / 420) * Math.PI * 2;
+            targets.push({
+              tx: w * 0.5 + Math.cos(angle) * 110 + ((i % 14) - 7) * 12,
+              ty: h * 0.5 + Math.sin(angle) * 45 + (Math.floor(i / 14) - 15) * 4,
+              color: "#E3BC6A"
+            });
+          }
+        }
+
+        const maxDots = 1100;
+        if (targets.length > maxDots) {
+          const stride = Math.ceil(targets.length / maxDots);
+          return targets.filter((_, idx) => idx % stride === 0);
+        }
+        return targets;
+      }
+
+      resolveLogoUrl((resolvedUrl) => {
+        applyLogoToHeaderAndSlots(resolvedUrl);
+
+        const intro = document.getElementById("ddSandIntroV3");
+        const canvas = document.getElementById("ddSandCanvasV3");
+        if (!intro || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          if (intro) intro.remove();
+          return;
+        }
+
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const logoImg = new Image();
+        logoImg.crossOrigin = "anonymous";
+        logoImg.src = resolvedUrl;
+
+        let grains = [];
+        const initGrains = () => {
+          const pts = samplePixelTargets(logoImg, w, h);
+          grains = pts.map((p) => ({
+            x: Math.random() * w,
+            y: h + 16 + Math.random() * h * 0.55,
+            tx: p.tx,
+            ty: p.ty,
+            size: 2.5, // crisp 10-bit pixel grain
+            color: p.color,
+            delay: Math.random() * 0.28
+          }));
+        };
+
+        logoImg.onload = initGrains;
+        logoImg.onerror = initGrains;
+        initGrains();
+
+        document.documentElement.style.overflow = "hidden";
+        const start = performance.now();
+        const totalMs = 3400;
+        let raf;
+
+        function frame(now) {
+          const t = Math.min((now - start) / totalMs, 1);
+          ctx.fillStyle = "#0F0F0F";
+          ctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < grains.length; i++) {
+            const g = grains[i];
+            const localT = Math.max(0, Math.min(1, (t - g.delay) / (0.62 - g.delay)));
+            const ease = 1 - Math.pow(1 - localT, 3);
+
+            const riseY = h - (h - g.ty) * ease;
+            const driftX = g.x + (g.tx - g.x) * ease;
+            const jitter = t < 0.72 ? (Math.sin(now * 0.02 + i) * (1 - ease) * 2.2) : 0;
+
+            const px = Math.round((driftX + jitter) / 2) * 2;
+            const py = Math.round(riseY / 2) * 2;
+
+            ctx.globalAlpha = t > 0.84 ? Math.max(0, 1 - (t - 0.84) / 0.16) : 0.96;
+            ctx.fillStyle = g.color;
+            ctx.fillRect(px, py, g.size, g.size);
+          }
+          ctx.globalAlpha = 1;
+
+          if (t < 1) {
+            raf = requestAnimationFrame(frame);
           } else {
-            p.y += (p.targetY - p.y) * 0.03;
-            p.x += (w * 0.42 - p.x) * 0.012;
+            intro.classList.add("is-done");
+            document.documentElement.style.overflow = "";
+            setTimeout(() => {
+              cancelAnimationFrame(raf);
+              intro.remove();
+            }, 480);
           }
-
-          if (p.y < -10 && progress < 0.45) {
-            p.y = h + 12;
-            p.x = Math.random() * w;
-          }
-
-          const fade = progress > 0.75 ? Math.max(0, 1 - (progress - 0.75) / 0.25) : 1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(236, 208, 142, ${p.alpha * fade})`;
-          ctx.fill();
         }
 
-        if (elapsed < duration) {
-          rafId = requestAnimationFrame(drawSand);
-        } else {
-          intro.classList.add("is-done");
-          document.documentElement.style.overflow = "";
-          setTimeout(() => {
-            cancelAnimationFrame(rafId);
-            intro.remove();
-          }, 500);
-        }
-      }
+        raf = requestAnimationFrame(frame);
+      });
+    })();
+  </script>
+</div>
 
       rafId = requestAnimationFrame(drawSand);
     })();
