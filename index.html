@@ -1693,3 +1693,144 @@
     })();
   </script>
 </div>
+<!-- Daivik Dental Map Fix Add-on: Restore Original Google Satellite Map + Full Zoom (Paste at bottom of index.html) -->
+<div id="ddMapRestoreAddon">
+  <style>
+    #ddMidSection .dd-map-box,
+    #ddMidSection .dd-map-box * {
+      pointer-events: auto !important;
+    }
+
+    #ddMidSection .dd-map-box {
+      position: relative !important;
+      z-index: 2 !important;
+      background: #0F0F0F !important;
+      border: 1.5px solid #0F0F0F !important;
+      border-radius: 16px !important;
+      padding: 10px !important;
+      box-shadow: 6px 6px 0 #6D6D6D !important;
+      overflow: hidden !important;
+    }
+
+    #ddMidSection .dd-map-top {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      padding: 2px 4px 10px !important;
+      color: #FCFCF5 !important;
+      font-size: 12px !important;
+    }
+
+    #ddMidSection .dd-badge {
+      background: #FCFCF5 !important;
+      color: #0F0F0F !important;
+      padding: 4px 10px !important;
+      border-radius: 999px !important;
+      font-weight: 700 !important;
+    }
+
+    #ddMidSection .dd-branch-btns {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+
+    #ddMidSection .dd-branch-btn {
+      background: #6D6D6D !important;
+      color: #FCFCF5 !important;
+      border: 1px solid #FCFCF5 !important;
+      border-radius: 6px !important;
+      padding: 4px 10px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+    }
+
+    #ddMidSection .dd-branch-btn.active,
+    #ddMidSection .dd-branch-btn:hover {
+      background: #FCFCF5 !important;
+      color: #0F0F0F !important;
+    }
+
+    #ddOriginalGoogleSatMap {
+      width: 100% !important;
+      height: clamp(250px, 46vw, 380px) !important;
+      border: 0 !important;
+      border-radius: 10px !important;
+      display: block !important;
+      background: #0F0F0F !important;
+      touch-action: manipulation !important;
+    }
+
+    /* Hide any leftover Leaflet attribution/flag layers */
+    .leaflet-control-attribution,
+    .leaflet-bottom {
+      display: none !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      // =====================================================================
+      // EDIT HERE: Branch 1 & Branch 2 queries/zoom for Google Satellite Map
+      // =====================================================================
+      const MAP_BRANCHES = [
+        { label: "Branch 1", query: "Daivik Dental Clinic Ahmedabad", zoom: 17 },
+        { label: "Branch 2", query: "Daivik Dental Clinic Implant Centre Ahmedabad", zoom: 17 }
+      ];
+
+      function restoreGoogleSatelliteMap() {
+        const mapBox = document.querySelector("#ddMidSection .dd-map-box");
+        if (!mapBox) return;
+
+        // Remove stuck Leaflet/custom map nodes if present
+        ["ddCleanSatMap", "ddGoogleSatFrame"].forEach((id) => {
+          const old = document.getElementById(id);
+          if (old) old.remove();
+        });
+        mapBox.querySelectorAll(".leaflet-container, .leaflet-control-container").forEach((el) => el.remove());
+
+        let iframe = document.getElementById("ddOriginalGoogleSatMap");
+        if (!iframe) {
+          iframe = document.createElement("iframe");
+          iframe.id = "ddOriginalGoogleSatMap";
+          iframe.title = "Daivik Dental Clinic Google Satellite Map";
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = "no-referrer-when-downgrade";
+          iframe.allowFullscreen = true;
+          mapBox.appendChild(iframe);
+        }
+
+        const btn1 = document.getElementById("ddBtnBranch1");
+        const btn2 = document.getElementById("ddBtnBranch2");
+
+        function loadBranch(idx) {
+          const b = MAP_BRANCHES[idx] || MAP_BRANCHES[0];
+          const url = `https://maps.google.com/maps?q=${encodeURIComponent(b.query)}&t=k&z=${b.zoom}&output=embed`;
+          if (iframe.getAttribute("src") !== url) {
+            iframe.setAttribute("src", url);
+          }
+          if (btn1) btn1.classList.toggle("active", idx === 0);
+          if (btn2) btn2.classList.toggle("active", idx === 1);
+        }
+
+        if (btn1) {
+          btn1.textContent = MAP_BRANCHES[0].label;
+          btn1.onclick = () => loadBranch(0);
+        }
+        if (btn2) {
+          btn2.textContent = MAP_BRANCHES[1].label;
+          btn2.onclick = () => loadBranch(1);
+        }
+
+        loadBranch(0);
+      }
+
+      restoreGoogleSatelliteMap();
+      setTimeout(restoreGoogleSatelliteMap, 400);
+      setTimeout(restoreGoogleSatelliteMap, 1400);
+    })();
+  </script>
+</div>
