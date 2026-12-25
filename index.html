@@ -1456,3 +1456,240 @@
     })();
   </script>
 </div>
+<!-- Daivik Dental Add-on v6: Entry Animation Only (Paste at bottom of index.html) -->
+<div id="ddSandAddonV6">
+  <style>
+    #ddSandIntroV6 {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: #0F0F0F;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #ddSandIntroV6.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #ddSandCanvasV6 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ddSandIntroV6 { display: none !important; }
+    }
+  </style>
+
+  <div id="ddSandIntroV6" role="dialog" aria-label="Daivik Dental Sand Entry Animation">
+    <canvas id="ddSandCanvasV6"></canvas>
+  </div>
+
+  <script>
+    (function () {
+      const BRAND_TEXT = "Daivik Dental";
+
+      // 1. Remove ALL previous entry overlays so only this animation runs
+      [
+        "daivikIntro",
+        "daivikVideoEntry",
+        "ddSandAddon",
+        "ddSandAddonSafe",
+        "ddSandAddonV3",
+        "ddSandAddonV4",
+        "ddSandAddonV5"
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      });
+
+      // Clean D + Tooth mark (no text) for sand formation
+      function buildCleanLogoDataUrl() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+          <defs>
+            <linearGradient id="gMarkV6" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2D388"/>
+              <stop offset="55%" stop-color="#C89B3C"/>
+              <stop offset="100%" stop-color="#8C6318"/>
+            </linearGradient>
+          </defs>
+          <path d="M92 38 C144 38, 178 68, 178 112 C178 156, 144 184, 92 184 L62 184 L62 156 L92 156 C126 156, 148 138, 148 112 C148 86, 126 68, 92 68 L62 68 L62 38 Z" fill="url(#gMarkV6)"/>
+          <path d="M68 78 C68 62, 86 58, 102 64 C118 58, 136 62, 136 78 C136 96, 124 106, 119 138 C117 152, 109 152, 106 134 C104 122, 102 118, 102 118 C102 118, 100 122, 98 134 C95 152, 87 152, 85 138 C80 106, 68 96, 68 78 Z" fill="#0F0F0F" stroke="url(#gMarkV6)" stroke-width="7"/>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      const intro = document.getElementById("ddSandIntroV6");
+      const canvas = document.getElementById("ddSandCanvasV6");
+      if (!intro || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (intro) intro.remove();
+        return;
+      }
+
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Measure & fit BOTH logo + full "Daivik Dental" inside viewport (mobile & desktop)
+      function sampleDenseSand(logoImg) {
+        const off = document.createElement("canvas");
+        const baseFont = 64;
+        const meas = document.createElement("canvas").getContext("2d");
+        meas.font = `700 ${baseFont}px Georgia, "Times New Roman", serif`;
+        const textW = meas.measureText(BRAND_TEXT).width;
+
+        const logoSize = 72;
+        const gap = 22;
+        const contentW = logoSize + gap + textW;
+        const contentH = Math.max(logoSize, baseFont * 1.25);
+
+        const padX = Math.max(20, w * 0.06);
+        const fitScale = Math.min((w - padX * 2) / contentW, (h * 0.42) / contentH, 1.45);
+
+        const ow = Math.max(260, Math.ceil(contentW * fitScale) + 24);
+        const oh = Math.max(110, Math.ceil(contentH * fitScale) + 24);
+        off.width = ow;
+        off.height = oh;
+
+        const octx = off.getContext("2d");
+        octx.clearRect(0, 0, ow, oh);
+
+        const drawLogo = logoSize * fitScale;
+        const drawGap = gap * fitScale;
+        const drawFont = Math.max(16, Math.floor(baseFont * fitScale));
+        const totalDrawnW = drawLogo + drawGap + meas.measureText(BRAND_TEXT).width * fitScale;
+        const startX = (ow - totalDrawnW) / 2;
+        const centerY = oh / 2;
+
+        if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+          octx.drawImage(logoImg, startX, centerY - drawLogo / 2, drawLogo, drawLogo);
+        }
+
+        octx.fillStyle = "#F5DA96";
+        octx.font = `700 ${drawFont}px Georgia, "Times New Roman", serif`;
+        octx.textBaseline = "middle";
+        octx.fillText(BRAND_TEXT, startX + drawLogo + drawGap, centerY + drawFont * 0.04);
+
+        let data;
+        try {
+          data = octx.getImageData(0, 0, ow, oh).data;
+        } catch (e) {
+          data = null;
+        }
+
+        const targets = [];
+        const step = 1; // Ultra-dense 10x sand grain sampling
+        const offsetX = (w - ow) / 2;
+        const offsetY = (h - oh) / 2;
+
+        if (data) {
+          for (let y = 0; y < oh; y += step) {
+            for (let x = 0; x < ow; x += step) {
+              const idx = (y * ow + x) * 4;
+              const a = data[idx + 3];
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              if (a > 75 && !(r < 24 && g < 24 && b < 24)) {
+                targets.push({
+                  tx: offsetX + x,
+                  ty: offsetY + y,
+                  color: `rgb(${Math.min(255, Math.max(205, r))},${Math.min(242, Math.max(160, g))},${Math.min(190, Math.max(82, b))})`
+                });
+              }
+            }
+          }
+        }
+
+        const maxGrains = w < 640 ? 14000 : 28000;
+        if (targets.length > maxGrains) {
+          const stride = Math.ceil(targets.length / maxGrains);
+          return targets.filter((_, i) => i % stride === 0);
+        }
+        return targets;
+      }
+
+      const logoImg = new Image();
+      logoImg.src = buildCleanLogoDataUrl();
+
+      let grains = [];
+      const grainSize = w < 640 ? 1.15 : 1.35;
+
+      const rebuild = () => {
+        const pts = sampleDenseSand(logoImg);
+        grains = pts.map((p) => ({
+          x: Math.random() * w,
+          y: h + 10 + Math.random() * h * 0.9,
+          tx: p.tx,
+          ty: p.ty,
+          color: p.color,
+          delay: Math.random() * 0.25
+        }));
+      };
+
+      logoImg.onload = rebuild;
+      rebuild();
+
+      window.addEventListener("resize", () => {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rebuild();
+      });
+
+      document.documentElement.style.overflow = "hidden";
+      const start = performance.now();
+      const totalMs = 3600;
+      let raf;
+
+      function frame(now) {
+        const t = Math.min((now - start) / totalMs, 1);
+        ctx.fillStyle = "#0F0F0F";
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < grains.length; i++) {
+          const g = grains[i];
+          const localT = Math.max(0, Math.min(1, (t - g.delay) / (0.66 - g.delay)));
+          const ease = 1 - Math.pow(1 - localT, 3);
+
+          const curY = h - (h - g.ty) * ease;
+          const curX = g.x + (g.tx - g.x) * ease;
+          const shimmer = t < 0.75 ? Math.sin(now * 0.03 + i * 0.9) * (1 - ease) * 2.2 : 0;
+
+          const px = Math.round(curX + shimmer);
+          const py = Math.round(curY);
+
+          ctx.globalAlpha = t > 0.86 ? Math.max(0, 1 - (t - 0.86) / 0.14) : 0.95;
+          ctx.fillStyle = g.color;
+          ctx.fillRect(px, py, grainSize, grainSize);
+        }
+        ctx.globalAlpha = 1;
+
+        if (t < 1) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          intro.classList.add("is-done");
+          document.documentElement.style.overflow = "";
+          setTimeout(() => {
+            cancelAnimationFrame(raf);
+            intro.remove();
+          }, 480);
+        }
+      }
+
+      raf = requestAnimationFrame(frame);
+    })();
+  </script>
+</div>
