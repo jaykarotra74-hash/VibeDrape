@@ -682,3 +682,242 @@
   </script>
 </body>
 </html>
+<!-- Daivik Dental Add-on: Color Palette + Horizontal Dental Gallery + Satellite Map -->
+<section id="daivik-palette-addon" class="dd-addon-wrap" aria-label="Dental Gallery and Satellite Location">
+  <style>
+    #daivik-palette-addon {
+      --dd-ink: #0F0F0F;
+      --dd-cream: #FCFCF5;
+      --dd-slate: #6D6D6D;
+      --dd-mist: #F2F2F2;
+      background: linear-gradient(180deg, var(--dd-mist) 0%, var(--dd-cream) 55%, var(--dd-mist) 100%);
+      color: var(--dd-ink);
+      padding: 56px 20px;
+      border-top: 1px solid rgba(15, 15, 15, 0.14);
+      border-bottom: 1px solid rgba(15, 15, 15, 0.14);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    #daivik-palette-addon .dd-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 36px;
+    }
+
+    #daivik-palette-addon .dd-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #daivik-palette-addon .dd-kicker {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dd-slate);
+      font-weight: 700;
+    }
+
+    #daivik-palette-addon h2 {
+      margin: 4px 0 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      color: var(--dd-ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    #daivik-palette-addon .dd-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--dd-slate);
+    }
+
+    /* Stylish Basic Horizontal Scroll Gallery */
+    #daivik-palette-addon .dd-scroll-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 4px 16px;
+      scrollbar-color: var(--dd-slate) var(--dd-mist);
+      scrollbar-width: thin;
+    }
+
+    #daivik-palette-addon .dd-photo-frame {
+      flex: 0 0 min(340px, 82vw);
+      scroll-snap-align: start;
+      background: var(--dd-cream);
+      border: 1.5px solid var(--dd-ink);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 6px 6px 0 var(--dd-slate);
+      transition: transform 0.25s ease;
+    }
+
+    #daivik-palette-addon .dd-photo-frame:hover {
+      transform: translateY(-3px);
+    }
+
+    #daivik-palette-addon .dd-photo-frame img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: var(--dd-mist);
+    }
+
+    #daivik-palette-addon .dd-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 4px 2px;
+      font-size: 13px;
+      color: var(--dd-ink);
+      font-weight: 600;
+    }
+
+    #daivik-palette-addon .dd-caption span {
+      color: var(--dd-slate);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    /* Stylish Basic Satellite Map Frame */
+    #daivik-palette-addon .dd-map-frame {
+      background: var(--dd-ink);
+      border: 1.5px solid var(--dd-ink);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 8px 8px 0 var(--dd-slate);
+    }
+
+    #daivik-palette-addon .dd-map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 6px 12px;
+      color: var(--dd-cream);
+      font-size: 13px;
+    }
+
+    #daivik-palette-addon .dd-map-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--dd-mist);
+      color: var(--dd-ink);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    #daivik-palette-addon .dd-map-link {
+      color: var(--dd-cream);
+      text-decoration: none;
+      border: 1px solid var(--dd-slate);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    #daivik-palette-addon .dd-map-link:hover {
+      background: var(--dd-cream);
+      color: var(--dd-ink);
+    }
+
+    #daivik-palette-addon iframe {
+      width: 100%;
+      height: 390px;
+      border: 0;
+      border-radius: 13px;
+      display: block;
+      background: var(--dd-ink);
+    }
+  </style>
+
+  <div class="dd-inner">
+    <div>
+      <div class="dd-head">
+        <div>
+          <div class="dd-kicker">Clinic Showcase</div>
+          <h2>Dental Gallery</h2>
+        </div>
+        <p class="dd-sub">साइड में स्क्रॉल करें — इंटीरियर, इम्प्लांट और चेयरसाइड सेटअप</p>
+      </div>
+
+      <div class="dd-scroll-track" id="ddGalleryTrack">
+        <figure class="dd-photo-frame">
+          <img src="./dental_1.jpg" alt="Daivik Dental Operatory" onerror="this.src='./daivik_logo.png';" />
+          <figcaption class="dd-caption">Operatory Suite <span>01</span></figcaption>
+        </figure>
+        <figure class="dd-photo-frame">
+          <img src="./dental_2.jpg" alt="3D Implant Diagnostics" onerror="this.src='./daivik_logo.png';" />
+          <figcaption class="dd-caption">3D Implant Zone <span>02</span></figcaption>
+        </figure>
+        <figure class="dd-photo-frame">
+          <img src="./dental_3.jpg" alt="Sterilization & Hygiene" onerror="this.src='./daivik_logo.png';" />
+          <figcaption class="dd-caption">Sterilization Bay <span>03</span></figcaption>
+        </figure>
+        <figure class="dd-photo-frame">
+          <img src="./dental_4.jpg" alt="Patient Lounge" onerror="this.src='./daivik_logo.png';" />
+          <figcaption class="dd-caption">Patient Lounge <span>04</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div>
+      <div class="dd-head" style="margin-bottom:14px;">
+        <div>
+          <div class="dd-kicker">Satellite Location</div>
+          <h2>Google Map — Ahmedabad</h2>
+        </div>
+        <p class="dd-sub">Satellite View Active</p>
+      </div>
+
+      <div class="dd-map-frame">
+        <div class="dd-map-bar">
+          <span class="dd-map-badge">Satellite Mode</span>
+          <a
+            id="ddMapsExternalLink"
+            class="dd-map-link"
+            href="https://www.google.com/maps/search/?api=1&query=Daivik+Dental+Clinic+Ahmedabad"
+            target="_blank"
+            rel="noopener"
+          >
+            Google Maps में खोलें
+          </a>
+        </div>
+        <!-- t=k forces Satellite mode in Google Maps embed -->
+        <iframe
+          id="ddSatelliteFrame"
+          title="Daivik Dental Clinic Satellite Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Daivik%20Dental%20Clinic%20Ahmedabad&t=k&z=18&output=embed"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Edit clinic query or coordinates here before pasting if needed
+      const clinicQuery = "Daivik Dental Clinic Ahmedabad";
+      const iframe = document.getElementById("ddSatelliteFrame");
+      const extLink = document.getElementById("ddMapsExternalLink");
+      if (iframe) {
+        iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(clinicQuery)}&t=k&z=18&output=embed`;
+      }
+      if (extLink) {
+        extLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicQuery)}`;
+      }
+    })();
+  </script>
+</section>
