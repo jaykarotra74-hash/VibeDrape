@@ -1834,3 +1834,153 @@
     })();
   </script>
 </div>
+<!-- Daivik Dental Exact Branch-Zoom Add-on (Paste BELOW the previous code at the bottom of index.html) -->
+<div id="ddExactBranchZoomAddon">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    #ddMidSection .dd-map-box {
+      position: relative !important;
+      z-index: 5 !important;
+      background: #0F0F0F !important;
+      border: 1.5px solid #0F0F0F !important;
+      border-radius: 16px !important;
+      padding: 10px !important;
+      box-shadow: 6px 6px 0 #6D6D6D !important;
+      pointer-events: auto !important;
+    }
+
+    #ddExactSatelliteMap {
+      width: 100% !important;
+      height: clamp(260px, 46vw, 390px) !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      background: #0F0F0F !important;
+      touch-action: manipulation !important;
+    }
+
+    /* Hide any attribution/flags so only Daivik Dental pins remain */
+    .leaflet-control-attribution,
+    .leaflet-bottom {
+      display: none !important;
+    }
+
+    #ddMidSection .dd-branch-btn.dd-active {
+      background: #FCFCF5 !important;
+      color: #0F0F0F !important;
+    }
+  </style>
+
+  <script>
+    (function () {
+      // =====================================================================
+      // EDIT HERE: Exact coordinates of Branch 1 & Branch 2 (no text search!)
+      // =====================================================================
+      const EXACT_BRANCHES = [
+        {
+          id: 0,
+          buttonText: "Branch 1",
+          title: "Daivik Dental — Branch 1",
+          lat: 23.0225,
+          lng: 72.5714,
+          zoom: 18
+        },
+        {
+          id: 1,
+          buttonText: "Branch 2",
+          title: "Daivik Dental — Branch 2",
+          lat: 23.0469,
+          lng: 72.5313,
+          zoom: 18
+        }
+      ];
+
+      let mapInstance = null;
+      let branchMarkers = [];
+
+      function mountExactSatelliteMap() {
+        const mapBox = document.querySelector("#ddMidSection .dd-map-box");
+        if (!mapBox || typeof L === "undefined") return;
+
+        // Remove Google iframe or older stuck map containers inside dd-map-box
+        mapBox
+          .querySelectorAll("iframe, #ddCleanSatMap, #ddGoogleSatFrame, #ddOriginalGoogleSatMap, .leaflet-container")
+          .forEach((el) => {
+            if (el.id !== "ddExactSatelliteMap") el.remove();
+          });
+
+        let container = document.getElementById("ddExactSatelliteMap");
+        if (!container) {
+          container = document.createElement("div");
+          container.id = "ddExactSatelliteMap";
+          mapBox.appendChild(container);
+        }
+
+        if (!mapInstance) {
+          mapInstance = L.map(container, {
+            center: [EXACT_BRANCHES[0].lat, EXACT_BRANCHES[0].lng],
+            zoom: EXACT_BRANCHES[0].zoom,
+            zoomControl: true,
+            scrollWheelZoom: true,
+            dragging: true
+          });
+
+          // Pure satellite imagery (no POI / restaurants / other hospitals)
+          L.tileLayer(
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            { maxZoom: 19 }
+          ).addTo(mapInstance);
+
+          branchMarkers = EXACT_BRANCHES.map((b) =>
+            L.marker([b.lat, b.lng])
+              .addTo(mapInstance)
+              .bindPopup(`<strong style="color:#0F0F0F;">${b.title}</strong>`)
+          );
+          branchMarkers[0].openPopup();
+        }
+
+        const btn1 = document.getElementById("ddBtnBranch1");
+        const btn2 = document.getElementById("ddBtnBranch2");
+
+        function zoomToBranch(index) {
+          const b = EXACT_BRANCHES[index] || EXACT_BRANCHES[0];
+          if (!mapInstance) return;
+          mapInstance.flyTo([b.lat, b.lng], b.zoom, { duration: 0.7 });
+          if (branchMarkers[index]) branchMarkers[index].openPopup();
+          if (btn1) btn1.classList.toggle("dd-active", index === 0);
+          if (btn2) btn2.classList.toggle("dd-active", index === 1);
+        }
+
+        if (btn1) {
+          btn1.textContent = EXACT_BRANCHES[0].buttonText;
+          btn1.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zoomToBranch(0);
+          };
+        }
+
+        if (btn2) {
+          btn2.textContent = EXACT_BRANCHES[1].buttonText;
+          btn2.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zoomToBranch(1);
+          };
+        }
+
+        if (btn1) btn1.classList.add("dd-active");
+        setTimeout(() => mapInstance && mapInstance.invalidateSize(), 250);
+      }
+
+      const timer = setInterval(() => {
+        if (typeof L !== "undefined" && document.querySelector("#ddMidSection .dd-map-box")) {
+          mountExactSatelliteMap();
+          clearInterval(timer);
+        }
+      }, 200);
+      setTimeout(() => clearInterval(timer), 8000);
+    })();
+  </script>
+</div>
