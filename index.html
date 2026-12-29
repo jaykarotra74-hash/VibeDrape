@@ -1214,3 +1214,560 @@
   </script>
 </body>
 </html>
+<!-- MANTO Upgrade Add-on: 100 Clothing Types + Search/Filter Grid + Quick View + Wishlist (Paste at very bottom of index.html) -->
+<div id="manto100Addon">
+  <style>
+    .m100-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 28px 90px;
+      border-top: 1px solid rgba(18, 18, 18, 0.14);
+    }
+
+    .m100-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .m100-head h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .m100-controls {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .m100-input, .m100-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(18, 18, 18, 0.22);
+      background: #ffffff;
+      color: #121212;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .m100-input:focus, .m100-select:focus {
+      border-color: #121212;
+    }
+
+    .m100-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .m100-pill {
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(18, 18, 18, 0.16);
+      background: #ffffff;
+      color: #121212;
+      cursor: pointer;
+    }
+
+    .m100-pill.is-active {
+      background: #121212;
+      color: #ffffff;
+      border-color: #121212;
+    }
+
+    .m100-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .m100-card {
+      background: #ffffff;
+      border: 1px solid rgba(18, 18, 18, 0.14);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .m100-card:hover {
+      transform: translateY(-4px);
+      border-color: #121212;
+    }
+
+    .m100-swatch {
+      height: 170px;
+      background: #f6f5f2;
+      border: 1px solid rgba(18, 18, 18, 0.1);
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .m100-wish {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 18, 18, 0.18);
+      background: #ffffff;
+      color: #121212;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .m100-wish.is-saved {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .m100-cat {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+
+    .m100-title {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .m100-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .m100-sizes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .m100-sz {
+      padding: 5px 0;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid rgba(18, 18, 18, 0.16);
+      background: #f6f5f2;
+      cursor: pointer;
+    }
+
+    .m100-sz.is-selected {
+      background: #121212;
+      color: #ffffff;
+      border-color: #121212;
+    }
+
+    .m100-add {
+      width: 100%;
+      padding: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: #121212;
+      color: #ffffff;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .m100-add:hover {
+      background: #b91c1c;
+    }
+
+    /* Quick View Modal */
+    .m100-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 160;
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .m100-modal-bg.is-open {
+      display: grid;
+    }
+
+    .m100-modal {
+      width: min(760px, 100%);
+      background: #ffffff;
+      border: 1px solid #121212;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .m100-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(18, 18, 18, 0.2);
+      background: #f6f5f2;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .m100-section { padding: 28px 16px 72px; }
+      .m100-controls { grid-template-columns: 1fr; }
+      .m100-modal { grid-template-columns: 1fr; }
+      .m100-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+  </style>
+
+  <section class="m100-section" id="manto100Catalog" aria-label="Full 100-Piece Archive">
+    <div class="m100-head">
+      <div>
+        <div class="m100-cat">Archive Directory · Complete Collection</div>
+        <h2>100 Clothing Pieces</h2>
+      </div>
+      <div class="m100-cat" id="m100ResultCount">Showing 100 of 100 items</div>
+    </div>
+
+    <div class="m100-controls">
+      <input class="m100-input" id="m100Search" type="search" placeholder="Search 100 items (jacket, shirt, linen, coat, dress, denim...)" />
+      <select class="m100-select" id="m100Sort">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
+      <select class="m100-select" id="m100WishFilter">
+        <option value="all">View: All Items</option>
+        <option value="wish">View: Wishlist Only</option>
+      </select>
+    </div>
+
+    <div class="m100-pills" id="m100Pills"></div>
+    <div class="m100-grid" id="m100Grid"></div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="m100-modal-bg" id="m100ModalBg" role="dialog" aria-modal="true" aria-label="Product Quick View">
+    <div class="m100-modal" id="m100ModalContent"></div>
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        "Outerwear",
+        "Shirts",
+        "Knitwear",
+        "Trousers",
+        "Denim",
+        "Tailoring",
+        "Dresses",
+        "Streetwear",
+        "Footwear",
+        "Accessories"
+      ];
+
+      const PALETTE = [
+        ["#26282a", "#111213"],
+        ["#4a5335", "#2d3320"],
+        ["#7c4727", "#4c2914"],
+        ["#c5b49b", "#8f7e67"],
+        ["#2f4868", "#19293d"],
+        ["#6b1624", "#3b0912"],
+        ["#d9e1eb", "#9fb0c4"],
+        ["#5b4336", "#36251c"],
+        ["#3e4a47", "#1f2624"],
+        ["#8d7b68", "#594c3f"]
+      ];
+
+      const ITEM_NAMES = {
+        Outerwear: [
+          "Trench Overcoat", "Waxed Field Jacket", "Double-Breasted Wool Coat", "Cropped Bomber Jacket", "Utility Chore Coat",
+          "Quilted Liner Vest", "Leather Moto Jacket", "Belted Car Coat", "Puffer Down Parka", "Harrington Zip Jacket"
+        ],
+        Shirts: [
+          "Crisp Poplin Shirt", "Relaxed Linen Shirt", "Oxford Button-Down", "Cuban Collar Shirt", "Oversized Utility Shirt",
+          "Striped Resort Shirt", "Brushed Flannel Shirt", "Mandarin Collar Shirt", "Heavyweight Twill Overshirt", "Silky Evening Shirt"
+        ],
+        Knitwear: [
+          "Merino Crewneck Sweater", "Espresso Knit Polo", "Cable-Knit Cardigan", "Cashmere Turtleneck", "Ribbed Fisherman Knit",
+          "Half-Zip Funnel Sweater", "Mohair Relaxed Jumper", "Sleeveless Knit Vest", "Waffle Thermal Pullover", "Chunky Roll-Neck"
+        ],
+        Trousers: [
+          "Wide Pleat Trouser", "Tapered Wool Pant", "Drawstring Linen Trouser", "Relaxed Cargo Pant", "High-Waist Chino",
+          "Tailored Flannel Trouser", "Relaxed Track Pant", "Cropped Ankle Pant", "Corduroy Straight Pant", "Belted Resort Trouser"
+        ],
+        Denim: [
+          "Relaxed Indigo Jean", "Raw Selvedge Straight", "Washed Black Denim", "Carpenter Work Jean", "Wide-Leg Ecru Jean",
+          "Distressed Vintage Jean", "Slim Tapered Jean", "Trucker Denim Jacket", "Bleached Resort Denim", "Pleated Denim Trouser"
+        ],
+        Tailoring: [
+          "Charcoal Cropped Blazer", "Single-Breasted Suit Jacket", "Double-Breasted Peak Blazer", "Relaxed Linen Blazer", "Tuxedo Shawl Jacket",
+          "Structured Vest Waistcoat", "Unstructured Soft Blazer", "Pinstripe Editorial Jacket", "Velvet Dinner Jacket", "Wool Suit Set"
+        ],
+        Dresses: [
+          "Cibeles Slip Dress", "Ribbed Midi Tank Dress", "Wrap Linen Dress", "Pleated Shirt Dress", "Backless Satin Gown",
+          "Belted Trench Dress", "Structured Knit Dress", "A-Line Cotton Dress", "Asymmetric Evening Dress", "Tiered Resort Maxi"
+        ],
+        Streetwear: [
+          "Heavyweight Boxy Hoodie", "Washed Graphic Tee", "Oversized Zip Hoodie", "Drop-Shoulder Sweatshirt", "Mesh Basketball Jersey",
+          "Nylon Windbreaker", "Fleece Quarter-Zip", "Longline Thermal Tee", "Pigment-Dyed Crewneck", "Utility Cargo Short"
+        ],
+        Footwear: [
+          "Leather Penny Loafer", "Chelsea Ankle Boot", "Minimalist Court Sneaker", "Suede Desert Boot", "Chunky Derby Shoe",
+          "Cross-Strap Leather Sandal", "Runner Retro Sneaker", "Monk Strap Dress Shoe", "Canvas High-Top", "Square-Toe Mule"
+        ],
+        Accessories: [
+          "Structured Leather Tote", "Crossbody Messenger Bag", "Cashmere Fringe Scarf", "Brushed Wool Beanie", "Full-Grain Leather Belt",
+          "Six-Panel Twill Cap", "Aviator Acetate Sunglasses", "Silver Signet Ring", "Braided Card Holder", "Canvas Weekender Duffle"
+        ]
+      };
+
+      const ITEMS_100 = [];
+      let counter = 1;
+      CATEGORIES.forEach((cat, cIdx) => {
+        ITEM_NAMES[cat].forEach((baseName, iIdx) => {
+          const [color, accent] = PALETTE[(cIdx + iIdx) % PALETTE.length];
+          ITEMS_100.push({
+            id: `m100-${counter}`,
+            code: String(counter).padStart(3, "0"),
+            title: baseName,
+            category: cat,
+            price: 85 + ((cIdx * 35 + iIdx * 28) % 440),
+            color,
+            accent,
+            sizes: cat === "Footwear" ? ["40", "41", "42", "43"] : cat === "Accessories" ? ["OS", "S", "M", "L"] : ["S", "M", "L", "XL"],
+            desc: `${baseName} crafted in a curated ${cat.toLowerCase()} silhouette from the MANTO 100-piece archive.`
+          });
+          counter += 1;
+        });
+      });
+
+      const state = {
+        cat: "All",
+        query: "",
+        sort: "default",
+        wishOnly: false,
+        wishlist: new Set(),
+        selectedSize: {}
+      };
+
+      ITEMS_100.forEach((item) => {
+        state.selectedSize[item.id] = item.sizes[1] || item.sizes[0];
+      });
+
+      const pillsEl = document.getElementById("m100Pills");
+      const gridEl = document.getElementById("m100Grid");
+      const countEl = document.getElementById("m100ResultCount");
+      const searchEl = document.getElementById("m100Search");
+      const sortEl = document.getElementById("m100Sort");
+      const wishFilterEl = document.getElementById("m100WishFilter");
+      const modalBg = document.getElementById("m100ModalBg");
+      const modalContent = document.getElementById("m100ModalContent");
+
+      function garmentSvg(item, size = 82) {
+        const h = Math.round(size * 1.25);
+        return `
+          <svg width="${size}" height="${h}" viewBox="0 0 78 104" fill="none" aria-hidden="true">
+            <path d="M24 12 L39 22 L54 12 L68 28 L59 42 L54 36 L54 94 L24 94 L24 36 L19 42 L10 28 Z"
+                  fill="${item.color}" stroke="${item.accent}" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="39" y1="22" x2="39" y2="94" stroke="${item.accent}" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </svg>
+        `;
+      }
+
+      function renderPills() {
+        const cats = ["All", ...CATEGORIES];
+        pillsEl.innerHTML = cats.map((c) => `
+          <button class="m100-pill ${state.cat === c ? "is-active" : ""}" data-m100-cat="${c}" type="button">${c}</button>
+        `).join("");
+      }
+
+      function getFiltered() {
+        let list = ITEMS_100.filter((item) => {
+          const matchCat = state.cat === "All" || item.category === state.cat;
+          const matchQuery = !state.query || `${item.title} ${item.category} ${item.code}`.toLowerCase().includes(state.query);
+          const matchWish = !state.wishOnly || state.wishlist.has(item.id);
+          return matchCat && matchQuery && matchWish;
+        });
+
+        if (state.sort === "low") list = [...list].sort((a, b) => a.price - b.price);
+        if (state.sort === "high") list = [...list].sort((a, b) => b.price - a.price);
+        if (state.sort === "az") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+        return list;
+      }
+
+      function renderGrid() {
+        const list = getFiltered();
+        countEl.textContent = `Showing ${list.length} of ${ITEMS_100.length} items`;
+
+        if (!list.length) {
+          gridEl.innerHTML = `<p style="grid-column:1/-1;color:#666666;">No matching items found. Clear filters to view all 100 pieces.</p>`;
+          return;
+        }
+
+        gridEl.innerHTML = list.map((item) => {
+          const saved = state.wishlist.has(item.id);
+          const sz = state.selectedSize[item.id];
+          return `
+            <article class="m100-card">
+              <div class="m100-swatch" data-m100-open="${item.id}">
+                ${garmentSvg(item)}
+                <button class="m100-wish ${saved ? "is-saved" : ""}" data-m100-wish="${item.id}" type="button" aria-label="Save to wishlist">
+                  ${saved ? "♥" : "♡"}
+                </button>
+              </div>
+              <div class="m100-cat">#${item.code} · ${item.category}</div>
+              <div class="m100-title" data-m100-open="${item.id}">${item.title}</div>
+              <div class="m100-meta">
+                <span>€${item.price}</span>
+                <span style="font-size:10px;color:#666666;">Size ${sz}</span>
+              </div>
+              <div class="m100-sizes">
+                ${item.sizes.map((s) => `
+                  <button class="m100-sz ${s === sz ? "is-selected" : ""}" data-m100-sz="${item.id}" data-val="${s}" type="button">${s}</button>
+                `).join("")}
+              </div>
+              <button class="m100-add" data-m100-add="${item.id}" type="button">Add to Bag</button>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function addToExistingBag(item) {
+        const size = state.selectedSize[item.id];
+        const countEl = document.getElementById("bagCount");
+        const toastEl = document.getElementById("toast");
+
+        if (countEl) {
+          countEl.textContent = String((parseInt(countEl.textContent || "0", 10) || 0) + 1);
+        }
+        if (toastEl) {
+          toastEl.textContent = `Added ${item.title} (${size})`;
+          toastEl.classList.add("is-visible");
+          clearTimeout(addToExistingBag._t);
+          addToExistingBag._t = setTimeout(() => toastEl.classList.remove("is-visible"), 1900);
+        }
+      }
+
+      function openQuickView(item) {
+        const sz = state.selectedSize[item.id];
+        modalContent.innerHTML = `
+          <button class="m100-close" id="m100CloseModal" type="button" aria-label="Close">✕</button>
+          <div style="background:#f6f5f2;border:1px solid rgba(18,18,18,0.12);min-height:280px;display:grid;place-items:center;">
+            ${garmentSvg(item, 130)}
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+            <div class="m100-cat">#${item.code} · ${item.category}</div>
+            <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.05;">${item.title}</h3>
+            <div style="font-size:20px;font-weight:700;">€${item.price}</div>
+            <p style="margin:0;color:#666666;font-size:13px;">${item.desc}</p>
+            <div class="m100-sizes">
+              ${item.sizes.map((s) => `
+                <button class="m100-sz ${s === sz ? "is-selected" : ""}" data-m100-sz="${item.id}" data-val="${s}" type="button">${s}</button>
+              `).join("")}
+            </div>
+            <button class="m100-add" data-m100-add="${item.id}" type="button">Add to Bag</button>
+          </div>
+        `;
+        modalBg.classList.add("is-open");
+      }
+
+      // Event Listeners
+      pillsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-m100-cat]");
+        if (!btn) return;
+        state.cat = btn.dataset.m100Cat;
+        renderPills();
+        renderGrid();
+      });
+
+      searchEl.addEventListener("input", (e) => {
+        state.query = e.target.value.trim().toLowerCase();
+        renderGrid();
+      });
+
+      sortEl.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderGrid();
+      });
+
+      wishFilterEl.addEventListener("change", (e) => {
+        state.wishOnly = e.target.value === "wish";
+        renderGrid();
+      });
+
+      document.addEventListener("click", (e) => {
+        const wishBtn = e.target.closest("[data-m100-wish]");
+        if (wishBtn) {
+          e.stopPropagation();
+          const id = wishBtn.dataset.m100Wish;
+          if (state.wishlist.has(id)) state.wishlist.delete(id);
+          else state.wishlist.add(id);
+          renderGrid();
+          return;
+        }
+
+        const szBtn = e.target.closest("[data-m100-sz]");
+        if (szBtn) {
+          state.selectedSize[szBtn.dataset.m100Sz] = szBtn.dataset.val;
+          renderGrid();
+          if (modalBg.classList.contains("is-open")) {
+            const openItem = ITEMS_100.find((x) => x.id === szBtn.dataset.m100Sz);
+            if (openItem) openQuickView(openItem);
+          }
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-m100-add]");
+        if (addBtn) {
+          const item = ITEMS_100.find((x) => x.id === addBtn.dataset.m100Add);
+          if (item) addToExistingBag(item);
+          return;
+        }
+
+        const openEl = e.target.closest("[data-m100-open]");
+        if (openEl && !e.target.closest("[data-m100-wish]")) {
+          const item = ITEMS_100.find((x) => x.id === openEl.dataset.m100Open);
+          if (item) openQuickView(item);
+          return;
+        }
+
+        if (e.target.id === "m100CloseModal" || e.target === modalBg) {
+          modalBg.classList.remove("is-open");
+        }
+      });
+
+      renderPills();
+      renderGrid();
+    })();
+  </script>
+</div>
